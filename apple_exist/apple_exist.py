@@ -14,7 +14,7 @@ openai_client = OpenAI(api_key=OPENAI_API_KEY)
 
 # ESP32-CAM 스트림 URL
 # ESP32 시리얼 모니터로 주소 확인하기
-stream_url = "http://*.*.*.*:81/stream"
+stream_url = "http://192.168.45.206:81/stream"
 
 # OpenCV VideoCapture로 스트림 읽기
 cap = cv2.VideoCapture(stream_url)
