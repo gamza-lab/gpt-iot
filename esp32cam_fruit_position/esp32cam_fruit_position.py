@@ -1,141 +1,174 @@
-#include "esp_camera.h"
-#include <WiFi.h>
-#include <ESPAsyncWebServer.h>
-#include <Servo.h> // 서보 모터를 사용하는 경우
+import cv2
+import numpy as np
+import aiohttp
+import asyncio
+import base64
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+import json
+from concurrent.futures import ThreadPoolExecutor
 
-// Wi-Fi 설정
-const char* ssid = "Your_SSID";
-const char* password = "Your_PASSWORD";
+# 환경 변수에서 OpenAI API 키 로드
+load_dotenv()
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+openai_client = OpenAI(api_key=OPENAI_API_KEY)
 
-// 스트리밍 서버 초기화
-AsyncWebServer server(80);
+# ESP32-CAM의 /stream 및 /motor URL
+stream_url = "http://192.168.35.206/stream"
+motor_url = "http://192.168.35.206/motor"
 
-// 서보 모터 핀 설정 (DC 모터의 경우 다른 방식으로 제어)
-Servo motor;
-const int motorPin = 14; // 서보 모터 핀 번호 (GPIO14)
+# 글로벌 변수
+latest_frame = None
 
-// 스트리밍 핸들러
-static esp_err_t stream_handler(httpd_req_t *req) {
-    camera_fb_t *fb = NULL;
-    esp_err_t res = ESP_OK;
-    size_t _jpg_buf_len;
-    uint8_t *_jpg_buf;
 
-    res = httpd_resp_set_type(req, "multipart/x-mixed-replace; boundary=frame");
-    if (res != ESP_OK) {
-        return res;
-    }
+async def fetch_frame(session):
+    """비동기식으로 /stream 엔드포인트에서 프레임 가져오기."""
+    global latest_frame
+    byte_data = b""
+    try:
+        async with session.get(stream_url) as response:
+            async for chunk in response.content.iter_chunked(1024):
+                byte_data += chunk
+                # JPEG 프레임의 끝을 찾음
+                a = byte_data.find(b"\xff\xd8")  # JPEG 시작
+                b = byte_data.find(b"\xff\xd9")  # JPEG 끝
+                if a != -1 and b != -1:
+                    jpg = byte_data[a : b + 2]
+                    byte_data = byte_data[b + 2 :]
+                    frame = cv2.imdecode(
+                        np.frombuffer(jpg, dtype=np.uint8), cv2.IMREAD_COLOR
+                    )
+                    if frame is not None:
+                        # 화면에 현재 프레임 표시
+                        cv2.imshow("ESP32-CAM Stream", frame)
+                        if cv2.waitKey(1) & 0xFF == ord("q"):
+                            break
 
-    while (true) {
-        fb = esp_camera_fb_get();
-        if (!fb) {
-            Serial.println("Camera capture failed");
-            return ESP_FAIL;
-        }
-        if (fb->format != PIXFORMAT_JPEG) {
-            bool jpeg_converted = frame2jpg(fb, 80, &_jpg_buf, &_jpg_buf_len);
-            esp_camera_fb_return(fb);
-            if (!jpeg_converted) {
-                Serial.println("JPEG compression failed");
-                return ESP_FAIL;
-            }
-        } else {
-            _jpg_buf_len = fb->len;
-            _jpg_buf = fb->buf;
-        }
+                        # 최신 프레임 저장
+                        latest_frame = frame
+    except aiohttp.ClientError as e:
+        print(f"Error fetching frame: {e}")
+    await asyncio.sleep(0.1)  # 재시도 간격
 
-        char part_buf[64];
-        size_t hlen = snprintf(part_buf, 64, "--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %zu\r\n\r\n", _jpg_buf_len);
-        res = httpd_resp_send_chunk(req, part_buf, hlen);
-        if (res == ESP_OK) {
-            res = httpd_resp_send_chunk(req, (const char *)_jpg_buf, _jpg_buf_len);
-        }
-        if (res == ESP_OK) {
-            res = httpd_resp_send_chunk(req, "\r\n", 2);
-        }
-        esp_camera_fb_return(fb);
-        if (res != ESP_OK) {
-            break;
-        }
-    }
-    return res;
-}
 
-// 모터 제어 핸들러
-void handleMotorRequest(AsyncWebServerRequest *request) {
-    if (request->hasParam("action")) {
-        String action = request->getParam("action")->value();
-        if (action == "rotate") {
-            motor.write(90); // 서보 모터를 90도로 회전
-            delay(1000);
-            motor.write(0);  // 서보 모터를 초기 위치로 복귀
-            request->send(200, "text/plain", "Motor rotated");
-        } else {
-            request->send(400, "text/plain", "Invalid action");
-        }
-    } else {
-        request->send(400, "text/plain", "Missing action parameter");
-    }
-}
+def encode_frame_to_base64(frame):
+    """OpenCV 프레임을 Base64 형식으로 인코딩."""
+    _, buffer = cv2.imencode(".jpg", frame)
+    return base64.b64encode(buffer).decode("utf-8")
 
-void setup() {
-    Serial.begin(115200);
 
-    // Wi-Fi 연결
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(1000);
-        Serial.println("Connecting to WiFi...");
-    }
-    Serial.println("Connected to WiFi");
-    Serial.println(WiFi.localIP());
+def send_frame_to_openai_sync(base64_image):
+    """OpenAI API를 사용하여 이미지 분석 (동기 호출)."""
+    SYSTEM_PROMPT = """
+    You are a computer vision assistant capable of analyzing images and providing detailed responses. Your task is to process images and identify objects within them. Respond only in JSON format.
+    """
+    USER_PROMPT = """
+    Analyze the attached image and determine if there is an apple present.
+    If an apple is present, determine whether it is located on the left or right side of the image.
+    Respond with "apple_detected": true, "position": "left" or "right".
+    If no apple is present, respond with "apple_detected": false.
+    """
+    try:
+        response = openai_client.chat.completions.create(
+            model="gpt-4o",
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": USER_PROMPT},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/jpeg;base64,{base64_image}"
+                            },
+                        },
+                    ],
+                },
+            ],
+            temperature=0.0,
+        )
+        result = json.loads(response.choices[0].message.content)
+        apple_detected = result.get("apple_detected", False)
+        position = result.get("position", None)
+        return apple_detected, position
+    except Exception as e:
+        print(f"Error communicating with OpenAI API: {e}")
+        return False, None
 
-    // 카메라 초기화
-    camera_config_t config;
-    config.ledc_channel = LEDC_CHANNEL_0;
-    config.ledc_timer = LEDC_TIMER_0;
-    config.pin_d0 = Y2_GPIO_NUM;
-    config.pin_d1 = Y3_GPIO_NUM;
-    config.pin_d2 = Y4_GPIO_NUM;
-    config.pin_d3 = Y5_GPIO_NUM;
-    config.pin_d4 = Y6_GPIO_NUM;
-    config.pin_d5 = Y7_GPIO_NUM;
-    config.pin_d6 = Y8_GPIO_NUM;
-    config.pin_d7 = Y9_GPIO_NUM;
-    config.pin_xclk = XCLK_GPIO_NUM;
-    config.pin_pclk = PCLK_GPIO_NUM;
-    config.pin_vsync = VSYNC_GPIO_NUM;
-    config.pin_href = HREF_GPIO_NUM;
-    config.pin_sccb_sda = SIOD_GPIO_NUM;
-    config.pin_sccb_scl = SIOC_GPIO_NUM;
-    config.pin_pwdn = PWDN_GPIO_NUM;
-    config.pin_reset = RESET_GPIO_NUM;
-    config.xclk_freq_hz = 20000000;
-    config.pixel_format = PIXFORMAT_JPEG;
-    config.frame_size = FRAMESIZE_SVGA;
-    config.jpeg_quality = 10;
-    config.fb_count = 2;
 
-    if (esp_camera_init(&config) != ESP_OK) {
-        Serial.println("Camera init failed");
-        return;
-    }
+async def analyze_frame(executor):
+    """글로벌 변수에서 프레임을 가져와 OpenAI로 분석."""
+    global latest_frame
+    while True:
+        if latest_frame is not None:
+            frame = latest_frame
+            base64_image = encode_frame_to_base64(frame)
+            loop = asyncio.get_event_loop()
+            apple_detected, position = await loop.run_in_executor(
+                executor, send_frame_to_openai_sync, base64_image
+            )
 
-    // 모터 초기화
-    motor.attach(motorPin);
-    motor.write(0);
+            if apple_detected:
+                print(f"Apple detected on the {position}.")
+                await send_motor_command(position)
+                cv2.putText(
+                    frame,
+                    f"Apple: {position}",
+                    (10, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1,
+                    (0, 255, 0),
+                    2,
+                )
+            else:
+                print("No apple detected.")
+                cv2.putText(
+                    frame,
+                    "No Apple",
+                    (10, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1,
+                    (0, 0, 255),
+                    2,
+                )
 
-    // HTTP 서버 설정
-    server.on("/stream", HTTP_GET, [](AsyncWebServerRequest *request) {
-        request->send(200, "text/plain", "Stream started");
-    });
+            # 분석된 프레임 결과를 화면에 표시
+            cv2.imshow("Analysis Result", frame)
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
 
-    server.on("/motor", HTTP_GET, handleMotorRequest);
+        await asyncio.sleep(1)  # 분석 주기
 
-    // 서버 시작
-    server.begin();
-}
 
-void loop() {
-    // 루프는 필요 없음. 비동기 처리로 작동
-}
+async def send_motor_command(direction):
+    """모터 제어 명령을 전송."""
+    try:
+        async with aiohttp.ClientSession() as session:
+            params = {"direction": direction}
+            async with session.get(motor_url, params=params) as response:
+                if response.status == 200:
+                    print(f"Motor moved {direction}.")
+                else:
+                    print(f"Failed to move motor: {await response.text()}")
+    except Exception as e:
+        print(f"Error sending motor command: {e}")
+
+
+async def main():
+    """프레임을 가져와 분석."""
+    executor = ThreadPoolExecutor()  # OpenAI API 동기 호출을 처리할 실행기
+
+    async with aiohttp.ClientSession() as session:
+        # 비동기 반복을 사용해 작업 실행
+        while True:
+            await asyncio.gather(
+                fetch_frame(session),
+                analyze_frame(executor),
+            )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
