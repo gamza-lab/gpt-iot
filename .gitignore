@@ -1,2 +1,4 @@
 .env
 wifi_credentials.h
+output.py
+__pycache__
