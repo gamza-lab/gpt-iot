@@ -59,7 +59,7 @@ class ImageAgent:
                     },
                     {
                         "type": "text",
-                        "text": "이 이미지에 있는 MNM의 색깔을 한 단어로만 대답해줘. (예: red, green, yellow, blue).white나 black, gray 같은 색은 없어. 그림자의 영향이 있을 수 있음을 감안해줘. 그리고 오로지 한 단어로만 답변해줘. 단어 말고 다른 문장 문장부호는 넣지마. 최대한 색을 구분하되, 아무것도 없다면 unknown을 출력해줘.",
+                        "text": "이 이미지에 있는 M&M's의 색깔을 한 단어로만 대답해줘. (예: red, green, yellow, blue).white나 black, gray 같은 색은 없어. 그림자의 영향이 있을 수 있음을 감안해줘. 그리고 오로지 한 단어로만 답변해줘. 단어 말고 다른 문장 문장부호는 넣지마. 최대한 색을 구분하되, 아무것도 없다면 unknown을 출력해줘.",
                     },
                 ]
             )
@@ -68,6 +68,7 @@ class ImageAgent:
         print("🧠 GPT-4o에게 분류 요청 중...")
         response = self.llm.invoke(messages)
         color = response.content.strip().lower()
+        print(response)
 
         # 색상 리스트 검증 (예: red, green, yellow, blue)
         valid_colors = ["red", "green", "yellow", "blue", "orange", "brown"]

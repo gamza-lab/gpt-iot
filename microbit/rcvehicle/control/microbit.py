@@ -25,7 +25,7 @@ class MicrobitController:
                 self.ser.write(f"{command}\n".encode())
                 print(f"명령 전송: {command}")
                 return True
-            except Exception as e:
+    except Exception as e:
                 print(f"명령 전송 실패: {e}")
                 return False
         return False
