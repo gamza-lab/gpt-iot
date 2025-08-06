@@ -35,18 +35,22 @@ SYSTEM_PROMPT = """
 
 
 class LLMImageAnalyzer:
-    def __init__(self, model="o4-mini"):
+    def __init__(self, model="gpt-4o"):
+        
         self.llm = ChatOpenAI(
             model=model,
             openai_api_key=os.getenv("OPENAI_API_KEY"),
             max_completion_tokens=512
         )
+        self.base_prompt_template = SYSTEM_PROMPT
+
 
     def encode_image(self, frame) -> str:
         import cv2
-        resized = cv2.resize(frame, (320, 240))  # 작은 해상도로 축소
-        _, buffer = cv2.imencode('.jpg', resized)
+        resized = cv2.resize(frame, (256, 256))  # 정사각형 해상도로 축소
+        _, buffer = cv2.imencode('.jpg', resized, [int(cv2.IMWRITE_JPEG_QUALITY), 60])
         return base64.b64encode(buffer).decode('utf-8')
+
 
     async def analyze(self, frame, prompt: str) -> str:
         """

@@ -2,3 +2,10 @@
 wifi_credentials.h
 output.py
 __pycache__
+
+*.jpg
+.vscode/*
+microbit/.DS_Store
+.DS_Store
+microbit/.DS_Store
+.DS_Store

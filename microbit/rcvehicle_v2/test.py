@@ -7,7 +7,7 @@ from llm.image_analyzer import LLMImageAnalyzer
 from microbit.controller import MicrobitController
 
 PROMPT = "이미지에 장애물이나 빨간 물체가 있으면 멈춰"
-STREAM_URL = "http://192.168.1.231:4747/video"
+STREAM_URL = "http://192.168.35.159:4747/video"
 
 async def analyze_and_control(analyzer, controller, frame, prompt):
     start_time = time.time()

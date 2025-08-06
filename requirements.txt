@@ -55,6 +55,7 @@ oauthlib==3.2.2
 openai==1.71.0
 opencv-python==4.11.0.86
 opt_einsum==3.4.0
+Pillow==11.0.0
 optree==0.14.1
 orjson==3.10.16
 packaging==24.2

@@ -45,7 +45,7 @@ class DroidCamWebReader:
 # 테스트
 if __name__ == "__main__":
 
-    reader = DroidCamWebReader("http://192.168.35.209:4747/video")  # DroidCam IP 주소로 변경
+    reader = DroidCamWebReader("http://192.168.1.231:4747/video")  # DroidCam IP 주소로 변경
     try:
         reader.connect()
         while True:
