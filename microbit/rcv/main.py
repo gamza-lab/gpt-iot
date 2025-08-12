@@ -136,6 +136,15 @@ display_frame = None
 display_lock = threading.Lock()
 frame_queue = queue.Queue(maxsize=5)  # 프레임을 메인 스레드로 전달하기 위한 큐
 
+# === JSON 파싱 유틸 ===
+def extract_first_json_object(text: str) -> str:
+    """임의의 텍스트에서 첫 번째 JSON 객체만 추출"""
+    start = text.find('{')
+    end = text.rfind('}')
+    if start == -1 or end == -1 or end <= start:
+        raise ValueError("JSON braces not found")
+    return text[start:end+1]
+
 def update_display_info(action, reason, frame):
     """시각화용 전역 변수 업데이트 및 디버그 이미지 저장 - 메인 스레드 안전"""
     global current_action, current_reason, display_frame
@@ -316,8 +325,10 @@ async def analyze_and_control(analyzer, controller, frame, prompt):
     try:
         analysis_result = await analyzer.analyze(frame, prompt)
         
+        # 1차 파싱 시도 (깨끗한 JSON 기대)
         try:
             clean_result = analysis_result.strip()
+            # 코드펜스 제거
             if clean_result.startswith("```json"):
                 clean_result = clean_result[7:]
             if clean_result.startswith("```"):
@@ -325,168 +336,179 @@ async def analyze_and_control(analyzer, controller, frame, prompt):
             if clean_result.endswith("```"):
                 clean_result = clean_result[:-3]
             clean_result = clean_result.strip()
+
+            # 중괄호 기반 추출 시도
+            if not (clean_result.startswith('{') and clean_result.endswith('}')):
+                clean_result = extract_first_json_object(clean_result)
             
             analysis_data = json.loads(clean_result)
-            action = analysis_data.get("action", "stop")
+        except Exception:
+            # 2차 재시도: 더 엄격한 지시 재전송
+            retry_instruction = prompt + "\n\nIMPORTANT: Return a SINGLE JSON object only. Do not include any commentary."
+            retry_result = await analyzer.analyze(frame, retry_instruction)
+            retry_text = retry_result.strip()
+            try:
+                if retry_text.startswith("```json"):
+                    retry_text = retry_text[7:]
+                if retry_text.startswith("```"):
+                    retry_text = retry_text[3:]
+                if retry_text.endswith("```"):
+                    retry_text = retry_text[:-3]
+                retry_text = retry_text.strip()
+                if not (retry_text.startswith('{') and retry_text.endswith('}')):
+                    retry_text = extract_first_json_object(retry_text)
+                analysis_data = json.loads(retry_text)
+            except Exception as e2:
+                reason = f"JSON 파싱 실패 - 응답 일부: {retry_text[:120]}..."
+                update_display_info("stop", reason, frame)
+                main_logger.info(f"🤖 분석 결과: stop (이유: {reason})")
+                return "stop"
+
+        action = analysis_data.get("action", "stop")
+        
+        # CoT 추론 단계별 정보 추출 (체크리스트 기반 화살표 분석)
+        step1_observation = analysis_data.get("step1_observation", "")
+        step2a_arrow_detection = analysis_data.get("step2a_arrow_detection", "")
+        step2b_tip_identification = analysis_data.get("step2b_tip_identification", "")
+        step2c_direction_determination = analysis_data.get("step2c_direction_determination", "")
+        step2d_verification_checklist = analysis_data.get("step2d_verification_checklist", {})
+        step2_arrow_direction = analysis_data.get("step2_arrow_direction", "")
+        step3_target_relative = analysis_data.get("step3_target_relative", "")
+        step4_reasoning = analysis_data.get("step4_reasoning", "")
+        
+        # reason은 step4_reasoning을 사용 (새 프롬프트 형식)
+        reason = step4_reasoning if step4_reasoning else "추론 정보 없음"
+        
+        # 8방향 화살표 정보
+        arrow_direction = analysis_data.get("arrow_direction", "unclear")
+        # 6방향 상대 위치 정보
+        target_relative_position = analysis_data.get("target_relative_position", "unclear")
+        # RC카 위치 (화살표 위치와 동일)
+        rc_car_position = analysis_data.get("rc_car_position", "unclear")
+        target_position = analysis_data.get("target_position", "unclear")
+        
+        # CoT 상세 분석 로그 (체크리스트 기반 화살표 분석)
+        print(f"\n🧠 === 체크리스트 기반 화살표 분석 결과 ===")
+        print(f"👀 1단계 - 관찰: {step1_observation}")
+        print(f"🔍 2A단계 - 화살표 탐지: {step2a_arrow_detection}")
+        print(f"📍 2B단계 - TIP 식별: {step2b_tip_identification}")
+        print(f"📏 2C단계 - 방향 결정: {step2c_direction_determination}")
+        
+        # 체크리스트 결과 상세 표시
+        if step2d_verification_checklist:
+            print(f"✅ 2D단계 - 검증 체크리스트:")
+            visual_check = step2d_verification_checklist.get("visual_check", "")
+            edge_check = step2d_verification_checklist.get("edge_check", "")
+            movement_check = step2d_verification_checklist.get("movement_check", "")
+            consistency_check = step2d_verification_checklist.get("consistency_check", "")
+            confidence_check = step2d_verification_checklist.get("confidence_check", "")
             
-            # CoT 추론 단계별 정보 추출 (체크리스트 기반 화살표 분석)
-            step1_observation = analysis_data.get("step1_observation", "")
-            step2a_arrow_detection = analysis_data.get("step2a_arrow_detection", "")
-            step2b_tip_identification = analysis_data.get("step2b_tip_identification", "")
-            step2c_direction_determination = analysis_data.get("step2c_direction_determination", "")
-            step2d_verification_checklist = analysis_data.get("step2d_verification_checklist", {})
-            step2_arrow_direction = analysis_data.get("step2_arrow_direction", "")
-            step3_target_relative = analysis_data.get("step3_target_relative", "")
-            step4_reasoning = analysis_data.get("step4_reasoning", "")
-            
-            # reason은 step4_reasoning을 사용 (새 프롬프트 형식)
-            reason = step4_reasoning if step4_reasoning else "추론 정보 없음"
-            
-            # 8방향 화살표 정보
-            arrow_direction = analysis_data.get("arrow_direction", "unclear")
-            # 6방향 상대 위치 정보
-            target_relative_position = analysis_data.get("target_relative_position", "unclear")
-            # RC카 위치 (화살표 위치와 동일)
-            rc_car_position = analysis_data.get("rc_car_position", "unclear")
-            target_position = analysis_data.get("target_position", "unclear")
-            
-            # CoT 상세 분석 로그 (체크리스트 기반 화살표 분석)
-            print(f"\n🧠 === 체크리스트 기반 화살표 분석 결과 ===")
-            print(f"👀 1단계 - 관찰: {step1_observation}")
-            print(f"🔍 2A단계 - 화살표 탐지: {step2a_arrow_detection}")
-            print(f"📍 2B단계 - TIP 식별: {step2b_tip_identification}")
-            print(f"📏 2C단계 - 방향 결정: {step2c_direction_determination}")
-            
-            # 체크리스트 결과 상세 표시
-            if step2d_verification_checklist:
-                print(f"✅ 2D단계 - 검증 체크리스트:")
-                visual_check = step2d_verification_checklist.get("visual_check", "")
-                edge_check = step2d_verification_checklist.get("edge_check", "")
-                movement_check = step2d_verification_checklist.get("movement_check", "")
-                consistency_check = step2d_verification_checklist.get("consistency_check", "")
-                confidence_check = step2d_verification_checklist.get("confidence_check", "")
-                
-                print(f"   📋 시각 확인: {visual_check}")
-                print(f"   📋 모서리 확인: {edge_check}")
-                print(f"   📋 움직임 확인: {movement_check}")
-                print(f"   📋 일관성 확인: {consistency_check}")
-                print(f"   📋 확신도 확인: {confidence_check}")
-            
-            print(f"🎯 2단계 - 최종 화살표 방향: {step2_arrow_direction}")
-            print(f"📍 3단계 - 타겟 상대위치: {step3_target_relative}")
-            print(f"🧮 4단계 - 추론: {step4_reasoning}")
-            print(f"=" * 70)
-            print(f"🎯 화살표 방향: {arrow_direction}")
-            print(f"📍 RC카 위치: {rc_car_position}")
-            print(f"🎯 타겟 위치: {target_position}")
-            print(f"🔄 타겟 상대위치: {target_relative_position}")
-            print(f"🚗 최종 행동: {action}")
-            print(f"💭 이유: {reason}")
-            print(f"=" * 70)
-            
-            # 화살표 방향 검증 로그 추가
-            print(f"🔍 === 화살표 방향 상세 검증 ===")
-            
-            # 각 단계별 검증
-            if step2a_arrow_detection:
-                if "clearly see" in step2a_arrow_detection.lower():
-                    print(f"✅ 2A - 화살표 탐지: 성공")
-                else:
-                    print(f"⚠️ 2A - 화살표 탐지: 문제 가능성")
-                print(f"   📝 {step2a_arrow_detection}")
-            
-            if step2b_tip_identification:
-                if "tip" in step2b_tip_identification.lower() or "point" in step2b_tip_identification.lower():
-                    print(f"✅ 2B - TIP 식별: 성공")
-                else:
-                    print(f"⚠️ 2B - TIP 식별: 불분명")
-                print(f"   📝 {step2b_tip_identification}")
-            
-            if step2c_direction_determination:
-                print(f"✅ 2C - 방향 결정:")
-                print(f"   📝 {step2c_direction_determination}")
-            
-            if step2d_verification_checklist:
-                print(f"✅ 2D - 검증 체크리스트:")
-                print(f"   📋 시각 확인: {visual_check}")
-                print(f"   📋 모서리 확인: {edge_check}")
-                print(f"   📋 움직임 확인: {movement_check}")
-                print(f"   📋 일관성 확인: {consistency_check}")
-                print(f"   📋 확신도 확인: {confidence_check}")
-            
-            # 최종 방향 검증 (체크리스트 기반)
-            if arrow_direction == "unclear" or "not clearly visible" in str(step2_arrow_direction):
-                print(f"⚠️  최종 화살표 인식 실패: {step2_arrow_direction}")
-                print(f"💡 문제점 진단:")
-                print(f"   1. 화살표가 실제로 보이지 않음")
-                print(f"   2. 화살표 크기가 너무 작음")
-                print(f"   3. 빨간색이 불분명함")
-                print(f"   4. 각도나 조명 문제")
-            elif arrow_direction in ["up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"]:
-                print(f"✅ 최종 방향 인식 성공: {arrow_direction}")
-                
-                # 체크리스트 검증 결과 분석
-                if step2d_verification_checklist:
-                    checklist_issues = []
-                    if visual_check.lower() != "yes":
-                        checklist_issues.append("시각 확인 실패")
-                    if edge_check.lower() not in ["top", "bottom", "left", "right"]:
-                        checklist_issues.append("모서리 확인 모호")
-                    if movement_check.lower() not in ["up", "down", "left", "right"]:
-                        checklist_issues.append("움직임 확인 모호")
-                    if consistency_check.lower() != "yes":
-                        checklist_issues.append("일관성 확인 실패")
-                    if confidence_check.lower() != "yes":
-                        checklist_issues.append("확신도 부족")
-                    
-                    if checklist_issues:
-                        print(f"⚠️  체크리스트 문제점: {', '.join(checklist_issues)}")
-                        print(f"💡 이 문제들이 방향 오인식을 일으킬 수 있습니다")
-                    else:
-                        print(f"✅ 모든 체크리스트 항목 통과")
-                
-                # 실제 이미지와 대조해서 확인할 수 있도록 도움말 제공
-                print(f"💡 검증 방법:")
-                print(f"   1. RC카 위 빨간 화살표의 삼각형 끝(tip) 확인")
-                print(f"   2. 삼각형 끝이 실제로 {arrow_direction} 방향을 가리키는지 확인")
-                print(f"   3. 만약 다르다면 LLM이 tip을 잘못 식별했을 가능성")
-                if step2d_verification_checklist:
-                    print(f"   4. 체크리스트 결과: 모서리={edge_check}, 움직임={movement_check}")
+            print(f"   📋 시각 확인: {visual_check}")
+            print(f"   📋 모서리 확인: {edge_check}")
+            print(f"   📋 움직임 확인: {movement_check}")
+            print(f"   📋 일관성 확인: {consistency_check}")
+            print(f"   📋 확신도 확인: {confidence_check}")
+        
+        print(f"🎯 2단계 - 최종 화살표 방향: {step2_arrow_direction}")
+        print(f"📍 3단계 - 타겟 상대위치: {step3_target_relative}")
+        print(f"🧮 4단계 - 추론: {step4_reasoning}")
+        print(f"=" * 70)
+        print(f"🎯 화살표 방향: {arrow_direction}")
+        print(f"📍 RC카 위치: {rc_car_position}")
+        print(f"🎯 타겟 위치: {target_position}")
+        print(f"🔄 타겟 상대위치: {target_relative_position}")
+        print(f"🚗 최종 행동: {action}")
+        print(f"💭 이유: {reason}")
+        print(f"=" * 70)
+        
+        # 화살표 방향 검증 로그 추가
+        print(f"🔍 === 화살표 방향 상세 검증 ===")
+        
+        # 각 단계별 검증
+        if step2a_arrow_detection:
+            if "clearly see" in step2a_arrow_detection.lower():
+                print(f"✅ 2A - 화살표 탐지: 성공")
             else:
-                print(f"❌ 잘못된 방향 형식: {arrow_direction}")
-                print(f"⚠️ 8방향 중 하나여야 함: up, down, left, right, up-left, up-right, down-left, down-right")
-            
-            print(f"=" * 70)
-            
-            # 요약 정보 로깅
-            main_logger.info(f"🎯 종합 결론:")
-            main_logger.info(f"   RC카 위치: {rc_car_position}")
-            main_logger.info(f"   목표 화면위치: {target_position}")
-            main_logger.info(f"   화살표 방향: {arrow_direction}")
-            main_logger.info(f"   방향 관계: {target_relative_position}")
-            main_logger.info(f"   선택된 행동: {action}")
-            
-            # 상세 이유 생성 (종합 정보 포함)
-            detailed_reason = f"{reason} | RC위치:{rc_car_position} | 화살표:{arrow_direction} | 관계:{target_relative_position}"
-            
-            update_display_info(action, detailed_reason, frame)
-            main_logger.info(f"🤖 최종 결과: {action} (이유: {reason})")
-            return action
-        except json.JSONDecodeError as e:
-            # OpenAI API 거부 응답 체크
-            if "I'm sorry, I can't assist" in analysis_result:
-                reason = "OpenAI API 거부 - 콘텐츠 정책 위반 가능성"
-                main_logger.error(f"🚨 OpenAI API 거부: {analysis_result}")
-                print(f"🚨 OpenAI API가 분석을 거부했습니다: {analysis_result}")
-                print("💡 해결 방법: 1) 이미지 확인 2) 프롬프트 단순화 3) API 키 확인")
+                print(f"⚠️ 2A - 화살표 탐지: 문제 가능성")
+            print(f"   📝 {step2a_arrow_detection}")
+        
+        if step2b_tip_identification:
+            if "tip" in step2b_tip_identification.lower() or "point" in step2b_tip_identification.lower():
+                print(f"✅ 2B - TIP 식별: 성공")
             else:
-                reason = f"JSON 파싱 실패 - 응답: {analysis_result[:100]}..."
-                main_logger.error(f"❌ JSON 파싱 오류: {e}")
-                main_logger.error(f"   원본 응답: {analysis_result}")
+                print(f"⚠️ 2B - TIP 식별: 불분명")
+            print(f"   📝 {step2b_tip_identification}")
+        
+        if step2c_direction_determination:
+            print(f"✅ 2C - 방향 결정:")
+            print(f"   📝 {step2c_direction_determination}")
+        
+        if step2d_verification_checklist:
+            print(f"✅ 2D - 검증 체크리스트:")
+            print(f"   📋 시각 확인: {visual_check}")
+            print(f"   📋 모서리 확인: {edge_check}")
+            print(f"   📋 움직임 확인: {movement_check}")
+            print(f"   📋 일관성 확인: {consistency_check}")
+            print(f"   📋 확신도 확인: {confidence_check}")
+        
+        # 최종 방향 검증 (체크리스트 기반)
+        if arrow_direction == "unclear" or "not clearly visible" in str(step2_arrow_direction):
+            print(f"⚠️  최종 화살표 인식 실패: {step2_arrow_direction}")
+            print(f"💡 문제점 진단:")
+            print(f"   1. 화살표가 실제로 보이지 않음")
+            print(f"   2. 화살표 크기가 너무 작음")
+            print(f"   3. 빨간색이 불분명함")
+            print(f"   4. 각도나 조명 문제")
+        elif arrow_direction in ["up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"]:
+            print(f"✅ 최종 방향 인식 성공: {arrow_direction}")
             
-            update_display_info("stop", reason, frame)
-            main_logger.info(f"🤖 분석 결과: stop (이유: {reason})")
-            return "stop"
+            # 체크리스트 검증 결과 분석
+            if step2d_verification_checklist:
+                checklist_issues = []
+                if visual_check.lower() != "yes":
+                    checklist_issues.append("시각 확인 실패")
+                if edge_check.lower() not in ["top", "bottom", "left", "right"]:
+                    checklist_issues.append("모서리 확인 모호")
+                if movement_check.lower() not in ["up", "down", "left", "right"]:
+                    checklist_issues.append("움직임 확인 모호")
+                if consistency_check.lower() != "yes":
+                    checklist_issues.append("일관성 확인 실패")
+                if confidence_check.lower() != "yes":
+                    checklist_issues.append("확신도 부족")
+                
+                if checklist_issues:
+                    print(f"⚠️  체크리스트 문제점: {', '.join(checklist_issues)}")
+                    print(f"💡 이 문제들이 방향 오인식을 일으킬 수 있습니다")
+                else:
+                    print(f"✅ 모든 체크리스트 항목 통과")
+            
+            # 실제 이미지와 대조해서 확인할 수 있도록 도움말 제공
+            print(f"💡 검증 방법:")
+            print(f"   1. RC카 위 빨간 화살표의 삼각형 끝(tip) 확인")
+            print(f"   2. 삼각형 끝이 실제로 {arrow_direction} 방향을 가리키는지 확인")
+            print(f"   3. 만약 다르다면 LLM이 tip을 잘못 식별했을 가능성")
+            if step2d_verification_checklist:
+                print(f"   4. 체크리스트 결과: 모서리={edge_check}, 움직임={movement_check}")
+        else:
+            print(f"❌ 잘못된 방향 형식: {arrow_direction}")
+            print(f"⚠️ 8방향 중 하나여야 함: up, down, left, right, up-left, up-right, down-left, down-right")
+        
+        print(f"=" * 70)
+        
+        # 요약 정보 로깅
+        main_logger.info(f"🎯 종합 결론:")
+        main_logger.info(f"   RC카 위치: {rc_car_position}")
+        main_logger.info(f"   목표 화면위치: {target_position}")
+        main_logger.info(f"   화살표 방향: {arrow_direction}")
+        main_logger.info(f"   방향 관계: {target_relative_position}")
+        main_logger.info(f"   선택된 행동: {action}")
+        
+        # 상세 이유 생성 (종합 정보 포함)
+        detailed_reason = f"{reason} | RC위치:{rc_car_position} | 화살표:{arrow_direction} | 관계:{target_relative_position}"
+        
+        update_display_info(action, detailed_reason, frame)
+        main_logger.info(f"🤖 최종 결과: {action} (이유: {reason})")
+        return action
     except Exception as e:
         reason = f"분석 에러 - {str(e)[:50]}..."
         update_display_info("stop", reason, frame)
@@ -554,7 +576,7 @@ async def main():
 
     # 사용자 프롬프트 입력 (관찰 카메라 시점)
     print("📹 관찰 카메라 모드: 외부에서 RC카를 관찰하는 시점입니다")
-    user_prompt = input("🤖 어떤 조건으로 주행할까요? (예: '노란색 물체를 향해 이동', '선을 따라 이동')\n> ")
+    user_prompt = input("🤖 Driving goal? (e.g., 'move toward the red arrow target', 'follow the line') / 주행 목표를 입력하세요\n> ")
     
     # 영상 표시 방법 선택
     print("📺 실시간 영상 표시 방법을 선택하세요:")

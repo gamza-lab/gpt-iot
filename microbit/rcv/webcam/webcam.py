@@ -5,7 +5,7 @@ import platform
 import os
 
 class Webcam:
-    def __init__(self, url="http://192.168.35.159:4747/video"):
+    def __init__(self, url="http://192.168.75.159:4747/video"):
         self.url = url
         self.cap = None
         self.latest_frame = None
