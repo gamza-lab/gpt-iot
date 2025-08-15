@@ -1,7 +1,6 @@
 import base64
 import cv2
-from langchain_openai import ChatOpenAI
-from openai import OpenAI
+import google.generativeai as genai
 import os
 import json
 
@@ -193,90 +192,79 @@ Based on arrow direction and target's 9-grid position, determine:
 Return only the JSON object.
 """
 
+
 class LLMImageAnalyzer:
     def __init__(self):
-        self.client = ChatOpenAI(
-            model="gpt-4o",
-            temperature=0.1,
-            max_tokens=900  # Increased for detailed verification checklist analysis
-        )
-        
+        genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+        self.model = genai.GenerativeModel("gemini-2.0-flash-exp")
+
         # 방향 추적을 위한 상태 저장
         self.last_action = None
         self.movement_history = []
         self.estimated_orientation = "unclear"
 
-    def _encode_image(self, frame):
-        """이미지를 base64로 인코딩"""
+    def _prepare_image(self, frame):
+        """이미지를 Gemini API 형식으로 준비"""
         try:
             # 이미지 크기 조정 (최고 해상도로 화살표 인식 극대화)
             resized = cv2.resize(frame, (1280, 1280))
-            _, buffer = cv2.imencode('.jpg', resized, [cv2.IMWRITE_JPEG_QUALITY, 95])
-            image_base64 = base64.b64encode(buffer).decode('utf-8')
-            return image_base64
+            _, buffer = cv2.imencode(".jpg", resized, [cv2.IMWRITE_JPEG_QUALITY, 95])
+            return buffer.tobytes()
         except Exception as e:
-            print(f"이미지 인코딩 오류: {e}")
+            print(f"이미지 준비 오류: {e}")
             return None
 
     async def analyze(self, frame, user_instruction):
         """CoT 기반 이미지 분석하여 행동 결정"""
         try:
-            image_base64 = self._encode_image(frame)
-            if not image_base64:
-                return '{"action": "stop", "reason": "Image encoding failed", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
+            image_data = self._prepare_image(frame)
+            if not image_data:
+                return '{"action": "stop", "reason": "Image preparation failed", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
 
             # 시스템 프롬프트에 사용자 지시사항 포함
             system_prompt = SYSTEM_PROMPT.format(user_instruction=user_instruction)
-            
+
             # 방향 컨텍스트 추가
             direction_context = ""
             if self.last_action:
                 direction_context = f"\n\nPrevious context: Last action was '{self.last_action}'. Use this to help with consistency."
-            
-            # ChatOpenAI로 분석 요청 - CoT 프롬프트 강화
-            response = await self.client.ainvoke([
-                {
-                    "role": "system", 
-                    "content": system_prompt + direction_context
-                },
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": "CRITICAL: Find the red arrow on RC car. Complete MANDATORY VERIFICATION CHECKLIST in step2d before determining direction. Use TRIANGULAR TIP identification method. Visual anchor: which screen edge does tip point toward? Complete ALL 5 checklist items (visual_check, edge_check, movement_check, consistency_check, confidence_check). Be systematic - no guessing! Use 9-GRID positions. Return JSON format only."
-                        },
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{image_base64}"
-                            }
-                        }
-                    ]
-                }
-            ])
 
-            return response.content.strip()
+            # Gemini로 분석 요청
+            prompt = (
+                system_prompt
+                + direction_context
+                + "\n\nCRITICAL: Find the red arrow on RC car. Complete MANDATORY VERIFICATION CHECKLIST in step2d before determining direction. Use TRIANGULAR TIP identification method. Visual anchor: which screen edge does tip point toward? Complete ALL 5 checklist items (visual_check, edge_check, movement_check, consistency_check, confidence_check). Be systematic - no guessing! Use 9-GRID positions. Return JSON format only."
+            )
+
+            response = await self.model.generate_content_async(
+                [prompt, {"mime_type": "image/jpeg", "data": image_data}]
+            )
+
+            return response.text.strip()
 
         except Exception as e:
             print(f"LLM 분석 오류: {e}")
-            # OpenAI API 거부 응답 체크
             error_msg = str(e)
-            if "I'm sorry, I can't assist" in error_msg:
-                print("🚨 OpenAI API가 요청을 거부했습니다. 이미지나 프롬프트를 확인해주세요.")
-                return '{"action": "stop", "reason": "OpenAI API rejection - content policy", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
-            
+            if (
+                "I'm sorry, I can't assist" in error_msg
+                or "content policy" in error_msg.lower()
+            ):
+                print(
+                    "🚨 Gemini API가 요청을 거부했습니다. 이미지나 프롬프트를 확인해주세요."
+                )
+                return '{"action": "stop", "reason": "Gemini API rejection - content policy", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
+
             return '{"action": "stop", "reason": "LLM analysis failed", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
 
     def update_movement_history(self, action):
         """이동 히스토리 업데이트"""
         self.last_action = action
         self.movement_history.append(action)
-        
+
         # 최근 5개 동작만 유지
         if len(self.movement_history) > 5:
             self.movement_history.pop(0)
-        
+
         # 간단한 방향 추정
         if "forward" in action:
             self.estimated_orientation = "moving_forward"
