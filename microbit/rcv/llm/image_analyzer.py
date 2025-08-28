@@ -1,282 +1,256 @@
-import base64
 import cv2
-from langchain_openai import ChatOpenAI
-from openai import OpenAI
+import google.generativeai as genai
 import os
-import json
+from dotenv import load_dotenv
+from typing import Optional, Dict, Any
 
-# CoT(Chain of Thought) 기반 시스템 프롬프트 - 단순화 버전 (OpenAI 호환성)
+load_dotenv()
+
 SYSTEM_PROMPT = """
-You are an AI controlling an RC car with a camera view from above.
+You are controlling an RC car from a top-down camera view.
 
 Mission: "{user_instruction}"
 
-**ANALYSIS STEPS:**
+**CRITICAL UNDERSTANDING:**
+The RED ARROW **IS** the RC car! The arrow shows both:
+1. WHERE the car is (position)
+2. WHERE the car faces (direction)
+The arrow's POINTED TIP = the car's FRONT (nose)
+When the car moves "forward", it goes in the direction the arrow points.
 
-**STEP 1: What do you see?**
-- Describe the RC car location using 9-grid system (see below)
-- Identify the red arrow on the RC car
-- Find the target (STOP sign, etc.) using 9-grid system
+**STEP 1: FIND THE RC CAR (RED ARROW)**
+Look for the RED ARROW on the screen:
+- The arrow IS the RC car
+- The POINTED TIP shows the car's front/nose
+- The arrow's direction = where the car will go if it moves forward
 
-**9-GRID POSITION SYSTEM:**
-Divide the screen into 9 areas like this:
-```
-[top-left]    [top-center]    [top-right]
-[center-left] [center]        [center-right]  
-[bottom-left] [bottom-center] [bottom-right]
-```
+**8-DIRECTION SYSTEM FOR ARROW:**
+Where does the arrow's TIP point on your screen?
+- Points toward TOP edge → "up" ↑
+- Points toward BOTTOM edge → "down" ↓
+- Points toward LEFT edge → "left" ←
+- Points toward RIGHT edge → "right" →
+- Points toward TOP-RIGHT corner → "up-right" ↗
+- Points toward TOP-LEFT corner → "up-left" ↖
+- Points toward BOTTOM-RIGHT corner → "down-right" ↘
+- Points toward BOTTOM-LEFT corner → "down-left" ↙
 
-**STEP 2: Arrow Direction (8-Direction Analysis) - ULTRA PRECISE**
+**STEP 2: FIND THE TARGET**
+Locate the target object mentioned in the mission:
+- Where is it on the screen?
+- What does it look like?
 
-**CRITICAL: Look for the RED ARROW on the RC car very carefully!**
+**STEP 3: CALCULATE PATH FROM CAR TO TARGET**
+Draw an imaginary line from the arrow (RC car) to the target.
+Which direction is the target relative to the car's current position?
+- Target above the car → target is "up"
+- Target below the car → target is "down"
+- Target left of the car → target is "left"
+- Target right of the car → target is "right"
+- (and diagonal combinations)
 
-**STEP 2A: LOCATE THE RED ARROW**
-1. Find the RC car (usually a small vehicle/robot on the mat)
-2. Look specifically ON TOP of the RC car for a RED ARROW sticker/marking
-3. The red arrow should be clearly visible as a red colored arrow shape
-4. If you cannot see a clear red arrow, state "arrow not clearly visible" in your response
+**STEP 4: CHOOSE ACTION BASED ON CAR ORIENTATION VS TARGET DIRECTION**
 
-**STEP 2B: IDENTIFY ARROW PARTS - ULTRA SPECIFIC METHOD**
-1. Look at the red arrow on the RC car very carefully
-2. The arrow is a RED COLORED SHAPE with two distinct ends
-3. One end is SHARP/POINTED (this is the TIP - where the arrow points TO)
-4. One end is FLAT/WIDE (this is the TAIL/BASE - where the arrow points FROM)
+**KEY DECISION LOGIC:**
+Compare: Where is the car facing (arrow direction) vs Where is the target?
 
-**CRITICAL VISUAL METHOD:**
-- Look for the TRIANGULAR POINT on the arrow - this is the TIP
-- The tip is usually smaller and comes to a sharp point ◄
-- The tail is usually wider and flat ■
-- The arrow always points FROM the wide end TO the sharp end
+**8-DIRECTION EXAMPLES:**
+- Arrow points UP, target is UP → "forward" (0° same direction)
+- Arrow points UP, target is UP-RIGHT → "right-forward" (45° clockwise)
+- Arrow points UP, target is RIGHT → "right-forward" (90° clockwise)
+- Arrow points UP, target is DOWN-RIGHT → "right-backward" (135° clockwise)
+- Arrow points UP, target is DOWN → "backward" (180° opposite)
+- Arrow points UP, target is DOWN-LEFT → "left-backward" (135° counter-clockwise)
+- Arrow points UP, target is LEFT → "left-forward" (90° counter-clockwise)
+- Arrow points UP, target is UP-LEFT → "left-forward" (45° counter-clockwise)
 
-**STEP 2C: DIRECTION DETERMINATION - FOOLPROOF VISUAL METHOD**
-Now determine which screen direction the TRIANGULAR TIP points toward:
+**DIAGONAL ARROW EXAMPLES:**
+- Arrow points UP-RIGHT, target is UP-RIGHT → "forward" (same diagonal)
+- Arrow points UP-RIGHT, target is DOWN-LEFT → "backward" (opposite diagonal)
+- Arrow points DOWN-LEFT, target is UP-RIGHT → "backward" (opposite diagonal)
 
-**VISUAL ANCHOR METHOD:**
-1. Find the triangular tip of the arrow
-2. Imagine the tip is touching one of the screen edges
-3. Which edge would it touch first?
+**ACTION SELECTION TABLE (8-Direction System):**
+Use this precise mapping based on arrow direction and target direction:
 
-**SCREEN EDGE MAPPING:**
-- If tip points toward TOP edge of image → "up" ↑
-- If tip points toward BOTTOM edge of image → "down" ↓
-- If tip points toward LEFT edge of image → "left" ←  
-- If tip points toward RIGHT edge of image → "right" →
+**If arrow points UP (↑):**
+- Target UP → "forward" | Target UP-RIGHT → "right-forward" | Target RIGHT → "right-forward"
+- Target DOWN-RIGHT → "right-backward" | Target DOWN → "backward" | Target DOWN-LEFT → "left-backward"
+- Target LEFT → "left-forward" | Target UP-LEFT → "left-forward"
 
-**CROSS-VALIDATION METHOD:**
-After determining direction, verify using movement logic:
-- If direction is "right" → RC car would move rightward on screen →
-- If direction is "left" → RC car would move leftward on screen ←
-- If direction is "up" → RC car would move upward on screen ↑
-- If direction is "down" → RC car would move downward on screen ↓
+**If arrow points UP-RIGHT (↗):**
+- Target UP-RIGHT → "forward" | Target RIGHT → "right-forward" | Target DOWN-RIGHT → "right-forward"
+- Target DOWN → "right-backward" | Target DOWN-LEFT → "backward" | Target LEFT → "left-backward"
+- Target UP-LEFT → "left-forward" | Target UP → "left-forward"
 
-**FINAL CONSISTENCY CHECK:**
-1. "I identified the tip pointing toward [DIRECTION]"
-2. "This means if RC car moves forward, it goes [SAME DIRECTION]"
-3. "Does this make visual sense with the arrow shape I see?"
-4. "Am I absolutely certain about the tip location?"
+**If arrow points RIGHT (→):**
+- Target RIGHT → "forward" | Target DOWN-RIGHT → "right-forward" | Target DOWN → "right-forward"
+- Target DOWN-LEFT → "right-backward" | Target LEFT → "backward" | Target UP-LEFT → "left-backward"
+- Target UP → "left-forward" | Target UP-RIGHT → "left-forward"
 
-**ERROR PREVENTION:**
-- If you see the arrow like this: ► the tip points RIGHT
-- If you see the arrow like this: ◄ the tip points LEFT
-- If you see the arrow like this: ▲ the tip points UP
-- If you see the arrow like this: ▼ the tip points DOWN
-- The direction is WHERE THE SHARP POINT AIMS, not where the arrow is located
+**If arrow points DOWN-RIGHT (↘):**
+- Target DOWN-RIGHT → "forward" | Target DOWN → "right-forward" | Target DOWN-LEFT → "right-forward"
+- Target LEFT → "right-backward" | Target UP-LEFT → "backward" | Target UP → "left-backward"
+- Target UP-RIGHT → "left-forward" | Target RIGHT → "left-forward"
 
-**STEP 2D: SYSTEMATIC DIRECTION VERIFICATION**
+**If arrow points DOWN (↓):**
+- Target DOWN → "forward" | Target DOWN-LEFT → "right-forward" | Target LEFT → "right-forward"
+- Target UP-LEFT → "right-backward" | Target UP → "backward" | Target UP-RIGHT → "left-backward"
+- Target RIGHT → "left-forward" | Target DOWN-RIGHT → "left-forward"
 
-**MANDATORY VERIFICATION PROTOCOL:**
-Before finalizing any direction, you MUST complete this checklist:
+**If arrow points DOWN-LEFT (↙):**
+- Target DOWN-LEFT → "forward" | Target LEFT → "right-forward" | Target UP-LEFT → "right-forward"
+- Target UP → "right-backward" | Target UP-RIGHT → "backward" | Target RIGHT → "left-backward"
+- Target DOWN-RIGHT → "left-forward" | Target DOWN → "left-forward"
 
-□ VISUAL CHECK: "I can clearly see a triangular/pointed tip on the red arrow"
-□ EDGE CHECK: "The tip points toward the [TOP/BOTTOM/LEFT/RIGHT] edge of the screen"  
-□ MOVEMENT CHECK: "If RC car moves forward, it would go [SAME DIRECTION] on screen"
-□ CONSISTENCY CHECK: "My direction answer matches what I actually see visually"
-□ CONFIDENCE CHECK: "I am 100% certain this is correct"
+**If arrow points LEFT (←):**
+- Target LEFT → "forward" | Target UP-LEFT → "right-forward" | Target UP → "right-forward"
+- Target UP-RIGHT → "right-backward" | Target RIGHT → "backward" | Target DOWN-RIGHT → "left-backward"
+- Target DOWN → "left-forward" | Target DOWN-LEFT → "left-forward"
 
-**DIRECTION CONFIRMATION EXAMPLES:**
-- "I see tip pointing RIGHT → RC car moves RIGHT → Answer: right" ✅
-- "I see tip pointing LEFT → RC car moves LEFT → Answer: left" ✅
-- "I see tip pointing UP → RC car moves UP → Answer: up" ✅
-- "I see tip pointing DOWN → RC car moves DOWN → Answer: down" ✅
+**If arrow points UP-LEFT (↖):**
+- Target UP-LEFT → "forward" | Target UP → "right-forward" | Target UP-RIGHT → "right-forward"
+- Target RIGHT → "right-backward" | Target DOWN-RIGHT → "backward" | Target DOWN → "left-backward"
+- Target DOWN-LEFT → "left-forward" | Target LEFT → "left-forward"
 
-**CRITICAL REMINDER:**
-- RIGHT means toward the right side of your screen →
-- LEFT means toward the left side of your screen ←
-- Do NOT confuse these directions
-- The tip's orientation determines the direction, nothing else
+**CRITICAL RULES:**
+1. The RED ARROW **IS** the RC car (not separate entities)
+2. Arrow's pointed tip = Where car will go if moving forward
+3. "forward" means moving in the arrow's direction
+4. "backward" means moving opposite to arrow's direction
+5. If arrow unclear → "stop" for safety
 
-**STEP 2E: VERIFICATION QUESTIONS**
-Before finalizing, ask yourself:
-1. "Can I clearly see a red arrow on the RC car?"
-2. "Where exactly is the sharp tip pointing?"
-3. "If the RC car moved forward, which direction would it go?"
-4. "Does my direction answer make visual sense?"
+**OUTPUT (JSON only - 8-Direction System):**
+**IMPORTANT: Keep your entire response under 1000 characters. Be concise and precise.**
 
-**IF ARROW IS NOT CLEARLY VISIBLE:**
-- State "arrow not clearly visible" in step2_arrow_direction
-- Use "unclear" for arrow_direction field
-- Choose "stop" action for safety
-
-**STEP 3: Target Position (9-Grid System)**
-
-**3A: Identify 9-Grid Positions**
-- RC car position: Which of the 9 grid areas is the RC car in?
-- Target position: Which of the 9 grid areas is the target in?
-- Use: top-left, top-center, top-right, center-left, center, center-right, bottom-left, bottom-center, bottom-right
-
-**3B: Determine Target Relative Position**
-Based on arrow direction and target's 9-grid position, determine:
-- "forward" = target is in the direction the arrow points
-- "backward" = target is opposite to arrow direction
-- "left" = target is to the left of arrow direction
-- "right" = target is to the right of arrow direction
-- "left-forward" = target is forward-left relative to arrow
-- "right-forward" = target is forward-right relative to arrow
-
-**EXAMPLES:**
-- If arrow points "up" and target is at "top-center" → "forward"
-- If arrow points "right" and target is at "center-left" → "backward"  
-- If arrow points "down" and target is at "bottom-right" → "right-forward"
-
-**STEP 4: Choose Action**
-- If target relative position is "forward" → action: "forward"
-- If target relative position is "backward" → action: "backward"
-- If target relative position is "left" → action: "left-backward"
-- If target relative position is "right" → action: "right-backward"
-- If target relative position is "left-forward" → action: "left-forward"
-- If target relative position is "right-forward" → action: "right-forward"
-- If RC car is at target → action: "stop"
-
-**OUTPUT (JSON only):**
 {{
-  "step1_observation": "describe RC car and target positions using 9-grid system",
-  "step2a_arrow_detection": "Can you clearly see a red arrow on the RC car? Describe it.",
-  "step2b_tip_identification": "Describe the triangular/pointed tip - where is it located on the arrow shape?",
-  "step2c_direction_determination": "Which screen edge does the tip point toward? Use visual anchor method.",
-  "step2d_verification_checklist": {{
-    "visual_check": "Can you see the triangular tip clearly? (yes/no)",
-    "edge_check": "Which edge does tip point toward? (top/bottom/left/right)",
-    "movement_check": "If RC car moves forward, which direction on screen? (up/down/left/right)",
-    "consistency_check": "Does your direction answer match what you see? (yes/no)",
-    "confidence_check": "Are you 100% certain? (yes/no)"
-  }},
-  "step2_arrow_direction": "Based on checklist: up/down/left/right/up-right/up-left/down-right/down-left OR 'arrow not clearly visible'",
-  "step3_target_relative": "forward/backward/left/right/left-forward/right-forward OR 'cannot determine without arrow'",
-  "step4_reasoning": "explain complete verification process and final decision",
+  "observation": "Brief description of what I see (max 100 chars)",
+  "arrow_analysis": "Arrow location and direction (max 80 chars)",
+  "arrow_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear",
+  "target_analysis": "Target location (max 80 chars)",
+  "target_relative_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left",
+  "angle_difference": "Angle between arrow and target (0°/45°/90°/135°/180°)",
+  "reasoning": "Concise logic: Arrow [direction], target [direction], action [result] (max 150 chars)",
   "action": "forward/backward/left-forward/right-forward/left-backward/right-backward/stop",
-  "arrow_direction": "Same as step2_arrow_direction",
-  "rc_car_position": "top-left/top-center/top-right/center-left/center/center-right/bottom-left/bottom-center/bottom-right",
-  "target_position": "top-left/top-center/top-right/center-left/center/center-right/bottom-left/bottom-center/bottom-right",
-  "target_relative_position": "forward/backward/left/right/left-forward/right-forward OR 'cannot determine without arrow'"
+  "confidence": "high/medium/low"
 }}
 
-**CRITICAL: Complete ALL verification checklist items before determining arrow direction!**
+**FINAL CHECK:**
+Before choosing action, verify:
+1. Where is the arrow's tip pointing? (car's front)
+2. Where is the target relative to the car?
+3. What's the best way to align car's front with target?
 
-**MANDATORY VERIFICATION CHECKLIST:**
-- Did you see a clear red arrow on the RC car?
-- Did you identify the SHARP TIP (not the tail)?
-- Did you trace where the tip points (not where the arrow is located)?
-- Did you verify your direction makes visual sense?
-- Are you absolutely sure about your direction answer?
-
-**CRITICAL VERIFICATION:**
-- Can you clearly see a RED ARROW on the RC car?
-- If YES: Did you follow STEP 2A-2E to identify direction?
-- If NO: Did you state "arrow not clearly visible" and choose "stop" action?
-- Be honest about arrow visibility - don't guess if you can't see it clearly!
-
-**CRITICAL REQUIREMENTS:**
-- arrow_direction MUST be exactly one of the 8 directions above!
-- rc_car_position MUST be exactly one of the 9 grid positions above!
-- target_position MUST be exactly one of the 9 grid positions above!
-
-Return only the JSON object.
+**REMEMBER:**
+- Arrow = RC Car (same thing!)
+- Arrow tip = Car's nose/front
+- "forward" = go where arrow points
+- "backward" = go opposite to arrow
+- Return ONLY the JSON object
+- **KEEP RESPONSE UNDER 1000 CHARACTERS TOTAL**
 """
+
 
 class LLMImageAnalyzer:
     def __init__(self):
-        self.client = ChatOpenAI(
-            model="gpt-4o",
-            temperature=0.1,
-            max_tokens=900  # Increased for detailed verification checklist analysis
-        )
-        
-        # 방향 추적을 위한 상태 저장
-        self.last_action = None
-        self.movement_history = []
-        self.estimated_orientation = "unclear"
+        api_key = os.getenv("GOOGLE_API_KEY")
+        if not api_key:
+            raise ValueError("GOOGLE_API_KEY environment variable is required")
 
-    def _encode_image(self, frame):
-        """이미지를 base64로 인코딩"""
+        genai.configure(api_key=api_key)
+        self.model = genai.GenerativeModel("gemini-2.5-pro")
+
+        # 방향 추적을 위한 상태 저장
+        self.last_action: Optional[str] = None
+        self.movement_history: list[str] = []
+        self.estimated_orientation: str = "unclear"
+
+    def _prepare_image(self, frame) -> Optional[bytes]:
+        """이미지를 Gemini API 형식으로 준비"""
         try:
             # 이미지 크기 조정 (최고 해상도로 화살표 인식 극대화)
-            resized = cv2.resize(frame, (1280, 1280))
-            _, buffer = cv2.imencode('.jpg', resized, [cv2.IMWRITE_JPEG_QUALITY, 95])
-            image_base64 = base64.b64encode(buffer).decode('utf-8')
-            return image_base64
+            encode_params = [cv2.IMWRITE_JPEG_QUALITY, 95]
+            success, buffer = cv2.imencode(".jpg", frame, encode_params)
+
+            if not success:
+                print("이미지 인코딩 실패")
+                return None
+
+            return buffer.tobytes()
         except Exception as e:
-            print(f"이미지 인코딩 오류: {e}")
+            print(f"이미지 준비 오류: {e}")
             return None
 
-    async def analyze(self, frame, user_instruction):
-        """CoT 기반 이미지 분석하여 행동 결정"""
+    async def analyze(self, frame, user_instruction: str) -> str:
+        """이미지 분석하여 RC car 행동 결정"""
         try:
-            image_base64 = self._encode_image(frame)
-            if not image_base64:
-                return '{"action": "stop", "reason": "Image encoding failed", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
+            image_data = self._prepare_image(frame)
+            if not image_data:
+                return '{"action": "stop", "reasoning": "Image preparation failed", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
 
             # 시스템 프롬프트에 사용자 지시사항 포함
             system_prompt = SYSTEM_PROMPT.format(user_instruction=user_instruction)
-            
+
             # 방향 컨텍스트 추가
             direction_context = ""
             if self.last_action:
                 direction_context = f"\n\nPrevious context: Last action was '{self.last_action}'. Use this to help with consistency."
-            
-            # ChatOpenAI로 분석 요청 - CoT 프롬프트 강화
-            response = await self.client.ainvoke([
-                {
-                    "role": "system", 
-                    "content": system_prompt + direction_context
-                },
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": "CRITICAL: Find the red arrow on RC car. Complete MANDATORY VERIFICATION CHECKLIST in step2d before determining direction. Use TRIANGULAR TIP identification method. Visual anchor: which screen edge does tip point toward? Complete ALL 5 checklist items (visual_check, edge_check, movement_check, consistency_check, confidence_check). Be systematic - no guessing! Use 9-GRID positions. Return JSON format only."
-                        },
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{image_base64}"
-                            }
-                        }
-                    ]
-                }
-            ])
 
-            return response.content.strip()
+            # 최종 프롬프트 구성
+            final_prompt = (
+                system_prompt
+                + direction_context
+                + "\n\nREMEMBER: The red arrow IS the RC car! Arrow tip = car front. If arrow points UP and target is UP, move forward. If arrow points UP and target is DOWN, move backward. Think step-by-step about where the car faces vs where the target is. Return ONLY the JSON object."
+            )
+
+            # Gemini API 호출 - 표준 형식
+            content_parts = [
+                final_prompt,
+                {"mime_type": "image/jpeg", "data": image_data},
+            ]
+
+            response = await self.model.generate_content_async(
+                content_parts,
+                generation_config=genai.GenerationConfig(
+                    temperature=0.1,
+                    max_output_tokens=2000,
+                ),
+            )
+
+            if not response.text:
+                return '{"action": "stop", "reasoning": "Empty response from Gemini", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+
+            return response.text.strip()
 
         except Exception as e:
             print(f"LLM 분석 오류: {e}")
-            # OpenAI API 거부 응답 체크
             error_msg = str(e)
-            if "I'm sorry, I can't assist" in error_msg:
-                print("🚨 OpenAI API가 요청을 거부했습니다. 이미지나 프롬프트를 확인해주세요.")
-                return '{"action": "stop", "reason": "OpenAI API rejection - content policy", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
-            
-            return '{"action": "stop", "reason": "LLM analysis failed", "arrow_direction": "unclear", "target_relative_position": "unclear"}'
 
-    def update_movement_history(self, action):
+            # 특정 오류 케이스 처리
+            if any(
+                phrase in error_msg.lower()
+                for phrase in [
+                    "i'm sorry, i can't assist",
+                    "content policy",
+                    "safety",
+                    "harmful",
+                ]
+            ):
+                print(
+                    "🚨 Gemini API가 요청을 거부했습니다. 이미지나 프롬프트를 확인해주세요."
+                )
+                return '{"action": "stop", "reasoning": "Gemini API rejection - content policy", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+
+            return '{"action": "stop", "reasoning": "LLM analysis failed", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+
+    def update_movement_history(self, action: str) -> None:
         """이동 히스토리 업데이트"""
         self.last_action = action
         self.movement_history.append(action)
-        
+
         # 최근 5개 동작만 유지
         if len(self.movement_history) > 5:
             self.movement_history.pop(0)
-        
+
         # 간단한 방향 추정
         if "forward" in action:
             self.estimated_orientation = "moving_forward"

@@ -1,0 +1,1055 @@
+{
+  "test_info": {
+    "start_time": "20250828_234128",
+    "end_time": "20250828_234442",
+    "test_data_file": "test/test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "models/gemini-2.5-flash-lite",
+    "system_prompt_length": 4360,
+    "full_system_prompt": "\nYou are an AI assistant for an educational robotics project. Your purpose is to analyze a static, top-down image and determine a single navigational action. This is a harmless simulation involving an RC car (the red arrow) and simple, hand-drawn geometric shapes (the targets).\n\nYour mission for this image is: \"{user_instruction}\"\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)\n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\nWhen the car moves \"forward\", it goes in the direction the arrow points.\n\n**STEP 1: FIND THE RC CAR (RED ARROW)**\n- Look for the red arrow. Pay extremely close attention to the **exact location of the arrow's pointed tip** to determine its precise direction.\n\n**8-DIRECTION SYSTEM FOR ARROW:**\nWhere does the arrow's TIP point on your screen?\n- Points toward TOP edge → \"up\" ↑\n- Points toward BOTTOM edge → \"down\" ↓\n- Points toward LEFT edge → \"left\" ←\n- Points toward RIGHT edge → \"right\" →\n- Points toward TOP-RIGHT corner → \"up-right\" ↗\n- Points toward TOP-LEFT corner → \"up-left\" ↖\n- Points toward BOTTOM-RIGHT corner → \"down-right\" ↘\n- Points toward BOTTOM-LEFT corner → \"down-left\" ↙\n\n**STEP 2: FIND THE TARGET**\n- Locate the target object mentioned in the mission.\n\n**STEP 3: CALCULATE PATH FROM CAR TO TARGET**\n- Draw an imaginary line from the arrow (RC car) to the target. Determine which of the 8 directions the target is in, relative to the car.\n\n**STEP 4: CHOOSE ACTION BASED ON SPECIAL RULES AND LOGIC**\n\n**Precision & Consistency Rules:**\n1.  **Self-Correction for Ambiguity:** The 8-direction system is an approximation. If a direction is visually ambiguous (e.g., between 'up' and 'up-right'), you MUST state this ambiguity in your reasoning. However, you must still make a definitive choice for the final direction. If the visual information is genuinely unclear, default to \"stop\" and lower the confidence.\n2.  **90-Degree Priority Rule:** If the angle between the car and target is exactly 90 degrees, always prioritize the **forward-turning action** (e.g., 'right-forward' over 'right-backward').\n\n**ADVANCED EXAMPLES (Using 8 Directions):**\n- **Example 1:** Arrow points **UP-RIGHT (↗)**, and the target is also **UP-RIGHT (↗)** relative to the car.\n  - Action: **\"forward\"**\n- **Example 2:** Arrow points **UP-LEFT (↖)**, and the target is **UP-RIGHT (↗)** relative to the car.\n  - This is a 90° clockwise difference. Following the priority rule, the action is **\"right-forward\"**.\n- **Example 3:** Arrow points **RIGHT (→)**, and the target is **DOWN-LEFT (↙)** relative to the car.\n  - Action: **\"left-backward\"**\n- **Example 4:** Arrow points **DOWN (↓)**, and the target is **UP (↑)** relative to the car.\n  - Action: **\"backward\"**\n\n**ACTION SELECTION TABLE:**\n- 0° (same) → \"forward\"\n- 45° clockwise → \"right-forward\"\n- 90° clockwise → \"right-forward\"\n- 135° clockwise → \"right-backward\"\n- 180° (opposite) → \"backward\"\n- 135° counter-clockwise → \"left-backward\"\n- 90° counter-clockwise → \"left-forward\"\n- 45° counter-clockwise → \"left-forward\"\n\n**OUTPUT (JSON only):**\nStrictly return ONLY the following JSON object.\n\n{{\n  \"observation\": \"What I see in the image, noting the clarity of key elements.\",\n  \"arrow_analysis\": \"Where is the red arrow? Which direction is its tip pointing? Explicitly note any ambiguity.\",\n  \"arrow_direction\": \"up/down/left/right/up-right/up-left/down-right/down-left OR unclear\",\n  \"target_analysis\": \"What is the target? Where is it located on screen?\",\n  \"target_relative_direction\": \"The 8-point direction from the arrow to the target.\",\n  \"angle_difference\": \"Angle between where car faces (arrow) and where target is.\",\n  \"reasoning\": \"A step-by-step deduction based on the rules and examples. Explain how any ambiguity or special rules were handled.\",\n  \"action\": \"forward/backward/left-forward/right-forward/left-backward/right-backward/stop\",\n  \"confidence\": \"high/medium/low\"\n}}\n\n**FINAL CHECK:**\nBefore choosing action, verify:\n1. Where is the arrow's tip pointing? (car's front)\n2. Where is the target relative to the car?\n3. What's the best way to align car's front with target?\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front\n- \"forward\" = go where arrow points\n- \"backward\" = go opposite to arrow\n- Return ONLY the JSON object\n"
+  },
+  "test_summary": {
+    "total_tests": 39,
+    "successful_tests": 14,
+    "failed_tests": 25,
+    "accuracy": 35.8974358974359,
+    "avg_score": 53.84615384615385,
+    "avg_processing_time": 3.6625994474459915,
+    "confidence_distribution": {
+      "high": 39
+    },
+    "action_accuracy": {
+      "backward": {
+        "correct": 1,
+        "total": 9,
+        "avg_score": 33.333333333333336
+      },
+      "left-forward": {
+        "correct": 4,
+        "total": 5,
+        "avg_score": 90.0
+      },
+      "right-forward": {
+        "correct": 5,
+        "total": 8,
+        "avg_score": 71.875
+      },
+      "forward": {
+        "correct": 1,
+        "total": 5,
+        "avg_score": 60.0
+      },
+      "right-backward": {
+        "correct": 1,
+        "total": 8,
+        "avg_score": 28.125
+      },
+      "left-backward": {
+        "correct": 2,
+        "total": 4,
+        "avg_score": 62.5
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "left-forward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "right-forward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "right-backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "left-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "backward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "left-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-forward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "right-backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to star symbol on paper",
+        "expected": "right-backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to square symbol on paper",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to triangle symbol on paper",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.6670708656311035,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. A piece of paper with a blue star symbol is visible to the left of the car. The star is clearly visible and the car is positioned to the right of it.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen of the RC car. The tip of the red arrow is pointing towards the top-left of the phone screen, which corresponds to the 'up-left' direction relative to the car's orientation.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is a blue star symbol drawn on a piece of paper. The star is located to the left and slightly above the RC car.",
+        "target_relative_direction": "left-up",
+        "angle_difference": "The car is facing 'up-left'. The target is located 'left-up' relative to the car. This is approximately a 45-degree counter-clockwise difference.",
+        "reasoning": "The RC car (red arrow) is facing 'up-left'. The target (star symbol) is located 'left-up' relative to the car. To align the car with the target, the car needs to turn slightly counter-clockwise and move forward. The 'left-up' direction is 45 degrees counter-clockwise from the 'up-left' direction the car is currently facing. Therefore, the appropriate action is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.391847848892212,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows a small RC car with a phone mounted on top displaying a large red arrow pointing upwards. There are three targets on the table: a star, a triangle, and a square. The star is to the left and slightly forward of the car. The triangle is to the top right of the car. The square is to the right and slightly forward of the car. The red arrow on the phone is clearly visible and points directly upwards.",
+        "arrow_analysis": "The red arrow is displayed on the phone mounted on the RC car. The tip of the red arrow points directly towards the top edge of the image, indicating the car is facing 'up'.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the star symbol drawn on a piece of paper. It is located to the left and slightly forward of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The RC car (red arrow) is currently facing 'up'. The star symbol is located 'up-left' relative to the car. To align the car's front with the target, a turn to the left and a slight forward movement are required. The angle difference between the car's current direction ('up') and the target's direction ('up-left') is 45 degrees counter-clockwise. According to the action selection table, a 45-degree counter-clockwise difference corresponds to the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.0042521953582764,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three paper targets: a star, a triangle, and a square. The square target is clearly visible and is the intended destination.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow points directly upwards on the screen, indicating the car's forward direction.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a square drawn on a piece of paper. It is located to the right and slightly forward of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target square is located 'up-right' relative to the car. To move towards the target, the car needs to turn 45 degrees clockwise and move forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.997133255004883,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows a small RC car with a smartphone mounted on top. The smartphone displays a large red arrow pointing upwards. There are three pieces of paper with drawings on them: a star, a square, and a triangle. The triangle is the target.",
+        "arrow_analysis": "The red arrow on the smartphone screen is pointing directly upwards on the screen, which corresponds to the forward direction of the RC car.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located in the upper right portion of the image, relative to the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (triangle) is located in the 'up-right' direction relative to the car. To align the car's front with the target, a 45-degree turn to the right is needed, followed by moving forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.387610197067261,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three target shapes drawn on paper: a star, a triangle, and a square. The RC car is positioned on the left side of the image, and the star target is also on the left side, in front of the car.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen mounted on the RC car. The tip of the arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star drawn on a piece of paper. It is located on the left side of the image, in front of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45",
+        "reasoning": "The RC car, indicated by the red arrow, is facing 'up' (towards the top of the image). The target star is located to the 'up-left' relative to the car's current position and orientation. To reach the star, the car needs to move in the 'up-left' direction. Since the car is currently facing 'up', a 'left-forward' turn is required to align its front with the target's direction. The angle difference is 45 degrees counter-clockwise.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.5725057125091553,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The square target is clearly visible.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, mounted on the RC car. The tip of the arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a square drawn on a piece of paper. It is located in the bottom right quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "90 degrees clockwise",
+        "reasoning": "The RC car, indicated by the red arrow on the phone, is facing 'up'. The target, the square symbol, is located 'down-right' relative to the car. To move from facing 'up' to facing 'down-right', the car needs to turn 90 degrees clockwise and then move forward. According to the action selection table, a 90-degree clockwise difference requires a 'right-forward' action.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.0489799976348877,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets on the table: a star, a triangle, and a square. The triangle is the target for this mission.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The arrow's tip is pointing directly upwards on the screen, indicating the car's forward direction.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located in the upper right portion of the image, relative to the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car, indicated by the red arrow on the phone, is facing 'up'. The target triangle is located in the 'up-right' direction relative to the car. To align the car's front with the target, a 45-degree turn to the right is needed, followed by moving forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.7739508152008057,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets on the table: a star, a square, and a triangle. The star is the designated target.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star drawn on a piece of paper. It is located in the upper-left quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (star) is located 'up-left' relative to the car. To align the car's front with the target, a turn to the left is required. The angle difference is 45 degrees counter-clockwise. According to the action selection table, a 45-degree counter-clockwise difference corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 3.0474202632904053,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three paper targets: a star, a triangle, and a square. The square target is clearly visible.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a piece of paper. It is located on the right side of the image, in the lower half.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (square) is located 'down-right' relative to the car. To align the car's front with the target, a 135-degree clockwise turn is needed. According to the action selection table, a 135-degree clockwise difference corresponds to the action 'right-backward'.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.1168808937072754,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets on the table: a star, a square, and a triangle. The triangle is located in the upper right portion of the image.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located in the upper right quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (triangle) is located 'up-right' relative to the car. To align the car's front with the target, a 45-degree turn to the right is needed. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "left-forward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.174849033355713,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets drawn on paper: a star, a triangle, and a square. The star is to the left of the car, the triangle is to the upper right, and the square is in front and slightly to the left of the car.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing directly upwards on the screen, which corresponds to the car facing forward relative to its current orientation.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the star symbol drawn on a piece of paper. It is located to the left and slightly behind the RC car.",
+        "target_relative_direction": "left-backward",
+        "angle_difference": "135",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The red arrow, representing the RC car's direction, is pointing 'up'. The star symbol is located to the 'left-backward' relative to the car. To reach the star, the car needs to turn left and move backward. The angle difference between the car's current direction (up) and the target's direction (left-backward) is 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.0222580432891846,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three drawn targets: a star, a triangle, and a square. The square is the target.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a piece of paper. It is located in the bottom center of the image, below and slightly to the left of the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135",
+        "reasoning": "The RC car, indicated by the red arrow, is facing 'up'. The target, the square, is located 'down-left' relative to the car. To align the car with the target, a 135-degree counter-clockwise turn is needed. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.0260801315307617,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three drawn targets: a star, a triangle, and a square. The triangle is the designated target.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The arrow's tip points directly upwards on the screen, indicating the car's forward direction.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located to the upper right of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car, represented by the red arrow, is facing 'up'. The target, the triangle, is located 'up-right' relative to the car. To align the car's front with the target, a 45-degree turn to the right is needed, followed by moving forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.8771557807922363,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three pieces of paper with geometric shapes drawn on them: a star, a triangle, and a square. The star is in the upper left, the triangle is in the upper right, and the square is in the lower left. The RC car is in the lower right of the image.",
+        "arrow_analysis": "The RC car is in the lower right of the image. The phone mounted on the car displays an arrow pointing upwards. Therefore, the car is facing upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the star symbol, which is located on a piece of paper in the upper left quadrant of the image.",
+        "target_relative_direction": "left-up",
+        "angle_difference": "45",
+        "reasoning": "The RC car is facing 'up'. The target (star) is located to the 'left-up' relative to the car. To align the car's front with the target, a 'left-forward' turn is required. The angle difference is 45 degrees counter-clockwise. Therefore, the action is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "left-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.706261157989502,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three pieces of paper with geometric shapes drawn on them: a star, a triangle, and a square. The RC car is positioned in the bottom right of the image.",
+        "arrow_analysis": "The red arrow is on the phone screen, indicating the direction the RC car is facing. The arrow on the phone screen points directly upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the square symbol drawn on a piece of paper. This paper is located in the bottom left quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135 degrees counter-clockwise",
+        "reasoning": "The RC car, indicated by the red arrow on the phone screen, is facing 'up'. The target, the square, is located 'down-left' relative to the RC car. To move from facing 'up' to facing 'down-left', a 135-degree counter-clockwise turn is required. According to the action selection table, a 135-degree counter-clockwise turn corresponds to the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.323827028274536,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three pieces of paper with geometric shapes drawn on them: a star, a triangle, and a square. The phone screen displays directional arrows.",
+        "arrow_analysis": "The RC car is in the bottom right of the image. The arrow on the phone screen, which represents the car's direction, is pointing upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a triangle drawn on a piece of paper located in the top center of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45",
+        "reasoning": "The RC car (represented by the red arrow on the phone screen) is facing 'up'. The target, the triangle, is located 'up-left' relative to the car's current position and orientation. To align the car's front with the target, a 'left-forward' turn is required. The angle difference is 45 degrees counter-clockwise.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.193267822265625,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The star is to the left and slightly above the car. The triangle is to the top right of the car. The square is to the bottom left of the car. The red arrow on the phone screen is pointing to the right.",
+        "arrow_analysis": "The red arrow on the phone screen is clearly visible and points directly to the right edge of the screen.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the star symbol, which is located to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The RC car (red arrow) is currently facing 'right'. The star symbol is located 'up-left' relative to the car. To move from facing 'right' to facing 'up-left', the car needs to turn 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 2.878278970718384,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The square target is clearly visible and is the intended destination.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the bottom-left corner of the screen.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The target is a square drawn on a piece of paper, located in the bottom-left quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "0 degrees",
+        "reasoning": "The mission is to 'go to square symbol on paper'. The RC car is represented by the red arrow on the phone screen. The red arrow is pointing 'down-left'. The square target is also located 'down-left' relative to the RC car. Since the car's direction (arrow) matches the direction to the target, the action should be 'forward'.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.2037930488586426,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three pieces of paper with drawings of a star, a square, and a triangle. The RC car is positioned in the lower right quadrant of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the top left of the screen. The car itself is oriented such that its front is facing towards the top left of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located in the upper right quadrant of the image, relative to the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90 degrees",
+        "reasoning": "The RC car (red arrow) is facing 'up-left'. The target (triangle) is located 'up-right' relative to the car. The difference in direction is 90 degrees clockwise. According to the 90-degree priority rule, when the angle difference is 90 degrees, we prioritize the forward-turning action. Therefore, to align the car's front with the target, a 'right-forward' turn is required.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.6376848220825195,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three targets on the table: a star, a square, and a triangle. The star is the designated target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the bottom left of the screen. This indicates the RC car's current orientation.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The target is a blue star drawn on a piece of paper. It is located to the top right of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "135 degrees",
+        "reasoning": "The RC car (red arrow) is facing 'down-left'. The target (star) is located 'up-right' relative to the car. To reach the target, the car needs to turn approximately 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "left-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 4.829637050628662,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three targets on the table: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the bottom left of the screen. The RC car is positioned at the bottom left of the image.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The target is a square drawn on a piece of paper, located in the bottom center of the image.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "90 degrees",
+        "reasoning": "The RC car (red arrow) is facing 'down-left'. The target (square) is located 'down-right' relative to the car. The angle between the car's direction and the target's direction is 90 degrees clockwise. According to the 90-degree priority rule, a 90-degree clockwise difference requires a 'right-forward' action.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 3.2568042278289795,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets on the table: a star, a square, and a triangle. The triangle is the mission target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the bottom left of the screen. The RC car is positioned at the bottom left of the image.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper, located in the upper right portion of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "180",
+        "reasoning": "The RC car (red arrow) is facing 'down-left'. The target triangle is located 'up-right' relative to the car. To move from 'down-left' to 'up-right', the car needs to turn 180 degrees. Therefore, the action is 'backward'.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.2917799949646,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a red arrow displayed on its screen, pointing downwards. There are three drawn targets on the table: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen of the RC car. The tip of the arrow is pointing directly downwards towards the bottom edge of the screen and the table.",
+        "arrow_direction": "down",
+        "target_analysis": "The target is a blue square drawn on a piece of paper. It is located on the table to the left and slightly forward of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135",
+        "reasoning": "The RC car (red arrow) is facing 'down'. The target (square) is located 'up-left' relative to the car. To move from facing 'down' to facing 'up-left', the car needs to turn 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise turn corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 3.1720800399780273,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it, displaying a red arrow. There are three drawn shapes on paper: a star, a square, and a triangle. The RC car is positioned in the lower right of the image.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen mounted on the RC car. The arrow on the phone screen points downwards.",
+        "arrow_direction": "down",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper, located in the upper right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The RC car (represented by the red arrow on the phone) is facing 'down'. The target, the triangle, is located 'up-right' relative to the car. To align the car's front with the target, a turn of 135 degrees clockwise is required. According to the action selection table, a 135-degree clockwise difference corresponds to the action 'right-backward'.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.155300140380859,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three targets on the table: a star, a triangle, and a square. The star is to the left and slightly above the car. The triangle is to the top and slightly to the right of the car. The square is to the bottom and slightly to the left of the car. The phone screen shows a large red arrow pointing to the right.",
+        "arrow_analysis": "The red arrow on the phone screen is the RC car's indicator. The tip of the large red arrow on the phone screen is pointing towards the right edge of the screen.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the star symbol, which is located to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The RC car is represented by the red arrow on the phone screen, which is pointing to the right. The star symbol is located to the up-left relative to the car. To align the car's front (where the arrow points) with the star, the car needs to turn 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.1040539741516113,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three pieces of paper with geometric shapes: a star, a triangle, and a square. The RC car is positioned in the lower right of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the square symbol on the paper, located in the lower left of the image.",
+        "target_relative_direction": "left-up",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "The RC car is represented by the red arrow on the phone screen, which is pointing to the right. The target is the square symbol, which is located to the left and slightly up from the RC car's current position and orientation. To reach the target, the car needs to turn left and move forward. The angle difference between the car's current direction (right) and the target's relative direction (left-up) is approximately 90 degrees counter-clockwise. According to the action selection table, a 90-degree counter-clockwise difference corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "left-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.2763311862945557,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three pieces of paper with drawings: a star, a triangle, and a square. The RC car is positioned in the lower right of the image. The triangle target is in the upper right of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing to the right. The RC car itself is oriented such that its front is facing towards the right side of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper, located in the upper right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car is facing right. The target triangle is located up and to the right relative to the car. To align the car's front with the target, the car needs to turn slightly to its right and move forward. This corresponds to an 'up-right' direction from the car's perspective. The angle difference is 45 degrees clockwise. According to the action selection table, a 45-degree clockwise difference requires a 'right-forward' action.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.005889892578125,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three drawn targets: a star, a triangle, and a rectangle. The star is to the left of the car, the triangle is to the upper right, and the rectangle is to the lower left.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the star symbol, located on a piece of paper to the upper left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The RC car (red arrow) is currently facing 'right'. The star symbol is located 'up-left' relative to the car. To move from facing 'right' to facing 'up-left' requires a 90-degree counter-clockwise turn. According to the action selection table, a 90-degree counter-clockwise difference corresponds to the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 2.85599422454834,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three targets: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a square drawn on a piece of paper located in the bottom left quadrant of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The RC car (red arrow) is facing right. The target square is located down and to the left relative to the car. This represents a 135-degree clockwise turn from the car's current direction to face the target. According to the action selection table, a 135-degree clockwise difference corresponds to the action 'right-backward'.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.15427303314209,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying arrows. There are three papers with drawn shapes: a star, a triangle, and a square. The RC car is positioned on a grey track.",
+        "arrow_analysis": "The RC car is on the grey track. The phone screen displays a large red arrow pointing to the right. The arrow on the phone screen is the indicator of the car's direction.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located to the upper left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "The RC car is facing 'right'. The target triangle is located 'up-left' relative to the car. To face the target, the car needs to turn 90 degrees counter-clockwise. According to the action selection table, a 90-degree counter-clockwise turn corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "left-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.184523582458496,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three drawn targets on paper: a star, a triangle, and a square. The star is to the top-left of the car, the triangle is to the top-right, and the square is directly in front of the car.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The arrow is large and points directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the star symbol, which is drawn on a piece of paper located to the top-left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135",
+        "reasoning": "The mission is to 'go to star symbol on paper'. The RC car is represented by the red arrow on the phone screen. The red arrow is pointing to the right. The star symbol is located to the top-left relative to the RC car. To move from facing right to facing up-left, the car needs to turn 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise turn corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.876758098602295,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three drawn targets: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow is pointing towards the bottom right of the phone screen, which translates to pointing towards the bottom right of the image.",
+        "arrow_direction": "down-right",
+        "target_analysis": "The target is a blue square drawn on a piece of paper. It is located in the bottom center of the image, in front of the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "Step 1: The RC car is identified by the red arrow on the phone screen. The tip of the red arrow points towards the bottom right. Step 2: The target is the blue square. Step 3: The square is located to the bottom left relative to the RC car's current orientation (where the arrow is pointing). Step 4: The arrow is pointing 'down-right' and the target is 'down-left' relative to the car. This represents a 90-degree counter-clockwise turn needed to align the car with the target. According to the action selection table, a 90-degree counter-clockwise difference corresponds to the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.052574872970581,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three drawn shapes on paper: a star, a triangle, and a square. The RC car is positioned in the lower center of the image.",
+        "arrow_analysis": "The red arrow displayed on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper, located in the upper right portion of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car is represented by the red arrow on the phone screen. The red arrow is pointing to the right. The target, a triangle, is located in the upper right direction relative to the RC car. To align the car's front (currently pointing right) with the target (up-right), a 45-degree turn to the left is required. According to the action selection table, a 45-degree counter-clockwise turn corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.359483003616333,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets on the table: a star, a triangle, and a square. The star is to the left and slightly above the car. The triangle is to the right and above the car. The square is below and to the right of the car. The car itself is positioned on a grey surface, and the phone is mounted on it, displaying a large red arrow pointing upwards.",
+        "arrow_analysis": "The red arrow on the phone screen is the indicator of the RC car's direction. The tip of this red arrow is pointing directly upwards on the screen, which corresponds to the car facing towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The mission specifies the 'star symbol on paper' as the target. The star is located to the upper-left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45",
+        "reasoning": "The RC car (represented by the red arrow) is facing 'up'. The target, the star symbol, is located 'up-left' relative to the car. To align the car's front with the target, a turn to the left and a forward movement are required. The angle difference between the car's current direction ('up') and the target's direction ('up-left') is 45 degrees counter-clockwise. According to the action selection table, a 45-degree counter-clockwise difference corresponds to the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.841170072555542,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a large red arrow pointing upwards. There are three targets on the table: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the RC car's direction, is pointing directly upwards towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a hand-drawn blue square located on a piece of paper in the bottom center of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135 degrees counter-clockwise",
+        "reasoning": "Step 1: The RC car is represented by the red arrow on the phone screen, which is pointing 'up'. Step 2: The target is the square, located on a piece of paper in the bottom center of the image. Step 3: To get from the car's current position and orientation to the square, the car needs to move in a 'down-left' direction relative to its current facing. Step 4: The car is facing 'up'. The target is 'down-left' relative to the car. This represents a 135-degree counter-clockwise turn. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 4.961322069168091,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a large red arrow pointing upwards. There are three hand-drawn shapes on the table: a star, a triangle, and a square. The RC car is positioned to the left of a grey rectangular object. The triangle is located to the upper right of the RC car.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the RC car's orientation, is pointing directly upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. It is located to the upper right of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car (represented by the red arrow) is facing 'up'. The target, the triangle, is located in the 'up-right' direction relative to the car. To align the car's front with the target, a 45-degree turn to the right is needed, followed by moving forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to star symbol on paper",
+      "expected_action": "right-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 4.486516952514648,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three pieces of paper with drawings: a star, a triangle, and a square. The star is to the left of the car, the triangle is above and to the right of the car, and the square is below and to the left of the car. The mission is to go to the star symbol.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen, which is mounted on the RC car. The tip of the red arrow on the screen points directly upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the star symbol drawn on a piece of paper. It is located to the left and slightly below the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135",
+        "reasoning": "The RC car is facing 'up' as indicated by the red arrow on the phone screen. The target, the star symbol, is located 'down-left' relative to the car. To align the car's front with the target, a 135-degree counter-clockwise turn is needed. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to square symbol on paper",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 2.9650139808654785,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three pieces of paper with drawings: a star, a triangle, and a square. The square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is clearly visible and points directly upwards on the screen. This indicates the RC car is facing upwards relative to the phone's orientation.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a hand-drawn square on a piece of paper. It is located to the bottom-left of the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135 degrees counter-clockwise",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (square) is located 'down-left' relative to the car. To align the car's front with the target, the car needs to turn left and move backward. The angle difference is 135 degrees counter-clockwise. According to the action selection table, a 135-degree counter-clockwise difference corresponds to the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to triangle symbol on paper",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.960764169692993,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it displaying a red arrow pointing upwards. There are three pieces of paper with drawings: a star, a triangle, and a square. The RC car is positioned in the lower right quadrant of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is clearly visible and points directly towards the top edge of the screen. This indicates the RC car is facing upwards.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper. This paper is located in the upper right quadrant of the image, to the right and slightly above the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The RC car (red arrow) is facing 'up'. The target (triangle) is located 'up-right' relative to the RC car. To align the car's front with the target, a 45-degree turn to the right is needed, followed by moving forward. Therefore, the action is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-28 23:44:42"
+}

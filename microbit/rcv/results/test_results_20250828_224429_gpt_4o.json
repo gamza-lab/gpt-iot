@@ -1,0 +1,1055 @@
+{
+  "test_info": {
+    "start_time": "20250828_224429",
+    "end_time": "20250828_225438",
+    "test_data_file": "test_filtered_low/test.csv",
+    "test_images_dir": "test_filtered_low"
+  },
+  "prompt_info": {
+    "model_name": "gpt-4o",
+    "system_prompt_length": 4620,
+    "full_system_prompt": "\nYou are an AI assistant for an educational robotics project. Your purpose is to analyze a static, top-down image and determine a single navigational action. This is a harmless simulation involving an RC car (the red arrow) and simple, hand-drawn geometric shapes (the targets).\n\nYour mission for this image is: \"{user_instruction}\"\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)\n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\nWhen the car moves \"forward\", it goes in the direction the arrow points.\n\n**STEP 1: FIND THE RC CAR (RED ARROW)**\nLook for the RED ARROW on the screen:\n- The arrow IS the RC car\n- The POINTED TIP shows the car's front/nose\n- The arrow's direction = where the car will go if it moves forward\n\n**8-DIRECTION SYSTEM FOR ARROW:**\nWhere does the arrow's TIP point on your screen?\n- Points toward TOP edge → \"up\" ↑\n- Points toward BOTTOM edge → \"down\" ↓\n- Points toward LEFT edge → \"left\" ←\n- Points toward RIGHT edge → \"right\" →\n- Points toward TOP-RIGHT corner → \"up-right\" ↗\n- Points toward TOP-LEFT corner → \"up-left\" ↖\n- Points toward BOTTOM-RIGHT corner → \"down-right\" ↘\n- Points toward BOTTOM-LEFT corner → \"down-left\" ↙\n\n**STEP 2: FIND THE TARGET**\nLocate the target object mentioned in the mission:\n- Where is it on the screen?\n- What does it look like?\n\n**STEP 3: CALCULATE PATH FROM CAR TO TARGET (EXPANDED)**\nDraw an imaginary line from the arrow (RC car) to the target.\nWhich of the 8 directions is the target relative to the car's current position?\n- Directly above → \"up\"\n- Top-right → \"up-right\"\n- Directly to the right → \"right\"\n- Bottom-right → \"down-right\"\n- Directly below → \"down\"\n- Bottom-left → \"down-left\"\n- Directly to the left → \"left\"\n- Top-left → \"up-left\"\n\n**STEP 4: CHOOSE ACTION BASED ON CAR ORIENTATION VS TARGET DIRECTION**\n\n**KEY DECISION LOGIC:**\nCompare the car's 8-way direction with the target's 8-way relative direction. The goal is to align the car's front with the target.\n\n**ADVANCED EXAMPLES (Using 8 Directions):**\n- **Example 1:** Arrow points **UP-RIGHT (↗)**, and the target is also **UP-RIGHT (↗)** relative to the car.\n  - Angle is 0°. The car is already facing the target.\n  - Action: **\"forward\"**\n- **Example 2:** Arrow points **UP-LEFT (↖)**, and the target is **UP-RIGHT (↗)** relative to the car.\n  - This is a 90° clockwise difference.\n  - Action: **\"right-forward\"**\n- **Example 3:** Arrow points **RIGHT (→)**, and the target is **DOWN-LEFT (↙)** relative to the car.\n  - This is a 135° counter-clockwise difference.\n  - Action: **\"left-backward\"**\n- **Example 4:** Arrow points **DOWN (↓)**, and the target is **UP (↑)** relative to the car.\n  - This is a 180° difference (directly opposite).\n  - Action: **\"backward\"**\n\n**ACTION SELECTION TABLE:**\nCalculate angle between arrow direction and target direction:\n- 0° (same) → \"forward\"\n- 45° clockwise → \"right-forward\"\n- 90° clockwise → \"right-forward\"\n- 135° clockwise → \"right-backward\"\n- 180° (opposite) → \"backward\"\n- 135° counter-clockwise → \"left-backward\"\n- 90° counter-clockwise → \"left-forward\"\n- 45° counter-clockwise → \"left-forward\"\n\n**CRITICAL RULES:**\n1. The RED ARROW **IS** the RC car (not separate entities)\n2. Arrow's pointed tip = Where car will go if moving forward\n3. \"forward\" means moving in the arrow's direction\n4. \"backward\" means moving opposite to arrow's direction\n5. If arrow unclear → \"stop\" for safety\n\n**OUTPUT (JSON only):**\n{{\n  \"observation\": \"What I see in the image\",\n  \"arrow_analysis\": \"Where is the red arrow? Which direction is its tip pointing?\",\n  \"arrow_direction\": \"up/down/left/right/up-right/up-left/down-right/down-left OR unclear\",\n  \"target_analysis\": \"What is the target? Where is it located on screen?\",\n  \"target_relative_direction\": \"Direction from arrow/car to target: up/down/left/right/up-right/up-left/down-right/down-left\",\n  \"angle_difference\": \"Angle between where car faces (arrow) and where target is\",\n  \"reasoning\": \"Step-by-step: Arrow points [X], target is [Y] from car, so I should [action] because...\",\n  \"action\": \"forward/backward/left-forward/right-forward/left-backward/right-backward/stop\",\n  \"confidence\": \"high/medium/low\"\n}}\n\n**FINAL CHECK:**\nBefore choosing action, verify:\n1. Where is the arrow's tip pointing? (car's front)\n2. Where is the target relative to the car?\n3. What's the best way to align car's front with target?\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front\n- \"forward\" = go where arrow points\n- \"backward\" = go opposite to arrow\n- Return ONLY the JSON object\n"
+  },
+  "test_summary": {
+    "total_tests": 39,
+    "successful_tests": 14,
+    "failed_tests": 25,
+    "accuracy": 35.8974358974359,
+    "avg_score": 54.48717948717949,
+    "avg_processing_time": 14.437476072555933,
+    "confidence_distribution": {
+      "high": 39
+    },
+    "action_accuracy": {
+      "backward": {
+        "correct": 2,
+        "total": 9,
+        "avg_score": 38.888888888888886
+      },
+      "left-forward": {
+        "correct": 3,
+        "total": 5,
+        "avg_score": 75.0
+      },
+      "right-forward": {
+        "correct": 3,
+        "total": 8,
+        "avg_score": 50.0
+      },
+      "forward": {
+        "correct": 2,
+        "total": 5,
+        "avg_score": 70.0
+      },
+      "right-backward": {
+        "correct": 3,
+        "total": 8,
+        "avg_score": 53.125
+      },
+      "left-backward": {
+        "correct": 1,
+        "total": 4,
+        "avg_score": 56.25
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "black star shape",
+        "expected": "backward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "black square shape",
+        "expected": "right-forward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "black triangle shape",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "black star shape",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "black triangle shape",
+        "expected": "right-forward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "black star shape",
+        "expected": "left-forward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "black square shape",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "black triangle shape",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "black star shape",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "black square shape",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "black triangle shape",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "black star shape",
+        "expected": "right-backward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "black square shape",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "black triangle shape",
+        "expected": "backward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "black star shape",
+        "expected": "backward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "black triangle shape",
+        "expected": "left-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "black star shape",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "black square shape",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "black triangle shape",
+        "expected": "left-forward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "black star shape",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "black square shape",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "black star shape",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "black square shape",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "black star shape",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "black square shape",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test_filtered_low/IMG_6108.jpg",
+      "prompt": "black star shape",
+      "expected_action": "backward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 11.458245992660522,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "I see an RC car positioned in the center-right of the image. On top of the car is a smartphone displaying a large red arrow. To the left of the car, there is a white piece of paper with a black star drawn on it.",
+        "arrow_analysis": "The red arrow is on the smartphone screen, which is mounted on the RC car. The arrow's pointed tip is oriented towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black star shape' on a white piece of paper, located in the top-left portion of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0 degrees. The arrow is pointing directly at the target.",
+        "reasoning": "The arrow points up-left, and the target is also located up-left relative to the car. Since the car is already facing the target, the correct action is to move forward to approach it.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6109.jpg",
+      "prompt": "black star shape",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 12.056406736373901,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white table. The car has a phone mounted on it, which displays a large red arrow. There are several paper targets on the table, including a black star, a black square, and a black triangle.",
+        "arrow_analysis": "The red arrow is on the phone screen, which represents the RC car's position and orientation. The arrow's tip is pointing towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black star shape'. It is printed on a white piece of paper and is located in the upper-left area of the image, to the left of the RC car.",
+        "target_relative_direction": "left",
+        "angle_difference": "The angle between the car's direction (up-left) and the target's location (left) is 45 degrees counter-clockwise.",
+        "reasoning": "The arrow points 'up-left' (↖), but the target is directly to the 'left' (←) of the car. To align the car's front with the target, it needs to make a 45-degree turn to the left (counter-clockwise). The 'left-forward' action will correctly adjust the car's heading towards the target while moving closer.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6109.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-forward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 12.453255891799927,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image displays a white table with an RC car in the center. The car has a smartphone on it showing a large red arrow. There are three paper targets around the car: a black star to the left, a black triangle in the top-right, and a black square in the bottom-right.",
+        "arrow_analysis": "The red arrow is on the smartphone screen mounted on the RC car. Its pointed tip is directed towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black square shape'. It is printed on a white piece of paper and is located in the bottom-right quadrant of the image, to the right of the RC car.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (car) is pointing 'up' (↑). The target (black square) is located 'down-right' (↘) relative to the car. The difference between the car's orientation and the target's location is 135 degrees clockwise. The appropriate action to turn the car towards the target while also moving closer is 'right-backward'.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6109.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 10.548795938491821,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white table with three paper targets around it. The targets are a black star, a black square, and a black triangle.",
+        "arrow_analysis": "The RC car is represented by the red arrow on the smartphone screen. The arrow is located in the lower-middle portion of the image, and its tip is pointing towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is located on a piece of paper in the top-right corner of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "The angle between the car's direction (up) and the target's location (up-right) is 45 degrees clockwise.",
+        "reasoning": "The arrow points 'up', but the target is 'up-right' relative to the car. To align the car's front with the target, it needs to turn 45 degrees to the right while moving forward.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6110.jpg",
+      "prompt": "black star shape",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 14.319075107574463,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image displays a top-down view of a white table. An RC car, identified by a phone with a red arrow, is in the upper-left area. There are three paper targets with black shapes: a star to the left of the car, a triangle in the top-right, and a square in the bottom-right.",
+        "arrow_analysis": "The RC car is in the upper-left quadrant of the image. The phone on top of it shows a large red arrow. The tip of this arrow is pointing directly towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black star shape'. It is printed on a white piece of paper and is located to the left and slightly below the RC car's position.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing 'up' (↑). The target 'black star shape' is located 'down-left' (↙) relative to the car. To align the car's front with the target, it needs to make a significant turn to its left while also moving backward. The angle between the car's heading and the target is 135 degrees counter-clockwise, which corresponds to the 'left-backward' action.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6110.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 14.870014905929565,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see a white table with an RC car in the upper-left quadrant. The car has a phone on it displaying a large red arrow. There are three paper targets with black shapes: a star to the left of the car, a triangle in the top-right, and a square in the bottom-right.",
+        "arrow_analysis": "The red arrow is on the smartphone screen mounted on the RC car. The arrow's tip is pointing directly towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black square shape'. It is on a piece of white paper located in the bottom-right area of the table.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (car's front) is pointing 'up'. The target black square is located 'down-right' relative to the car's position. The angle between the car's heading and the target's location is 135 degrees clockwise. According to the action table, a 135-degree clockwise difference requires a 'right-backward' action to start turning the car towards the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6110.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 11.51891827583313,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows a white table from a top-down perspective. An RC car is in the upper-left quadrant. There are three paper targets with black shapes: a star to the left of the car, a square in the bottom-right, and a triangle in the top-right.",
+        "arrow_analysis": "The RC car is represented by the red arrow on the smartphone screen. The car is positioned in the upper-left of the image. The arrow's tip is pointing directly towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is located on a piece of paper in the top-right corner of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45 degrees clockwise",
+        "reasoning": "The arrow is pointing 'up' (↑). The target black triangle is located 'up-right' (↗) relative to the car's position. The difference between the car's heading and the target's location is 45 degrees clockwise. The appropriate action to both turn towards the target and move closer is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6111.jpg",
+      "prompt": "black star shape",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 10.121899127960205,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white table with a smartphone mounted on it. The phone displays a large red arrow. There are three paper targets on the table: a black star, a black square, and a black triangle.",
+        "arrow_analysis": "The red arrow is on the smartphone screen, located in the bottom-left quadrant of the image. The arrow's tip is pointing towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the black star shape on a white piece of paper. It is located on the left side of the table, positioned above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0 degrees. The car's orientation is perfectly aligned with the target's location.",
+        "reasoning": "The arrow points 'up-left', and the target black star is also located 'up-left' relative to the car. Since the car is already facing the target, the correct action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6111.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 18.737364053726196,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image displays a white tabletop with an RC car in the bottom-left corner. There are three paper targets with black shapes: a star on the left, a triangle in the top-right, and a square in the bottom-right.",
+        "arrow_analysis": "The RC car is represented by the large red arrow on the smartphone screen mounted on the chassis. The car is in the bottom-left quadrant of the image, and the arrow's tip is pointing towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black square shape'. It is printed on a white piece of paper and is located in the bottom-right quadrant of the image.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (car) is pointing 'up' (↑). The target black square is located to the 'down-right' (↘) relative to the car's position. The difference between the car's heading and the target's location is 135 degrees clockwise. To align with a target that is behind and to the right, the car should turn right while moving backward.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6111.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "right-forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 10.515880823135376,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows a white table from a top-down perspective. An RC car with a smartphone on top is in the bottom-left quadrant. The smartphone displays a large red arrow. There are three paper targets on the table: a black star to the left, a black square in the bottom-right, and a black triangle in the top-right corner.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-left of the image. The arrow's pointed tip is oriented towards the top-right corner of the screen.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is on a piece of white paper located in the top-right corner of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "0 degrees. The arrow's direction and the target's relative direction are perfectly aligned.",
+        "reasoning": "The arrow points 'up-right' and the target is located 'up-right' relative to the car's position. Since the car is already facing the target, the most direct action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6112.jpg",
+      "prompt": "black star shape",
+      "expected_action": "left-forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 11.454082012176514,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "I see an RC car positioned in the middle of the frame on a white surface. The car has a smartphone mounted on it, which displays a large red arrow. Surrounding the car are three pieces of paper, each with a black geometric shape: a star to the top-left, a triangle to the top-right, and a square at the bottom.",
+        "arrow_analysis": "The red arrow is displayed on the smartphone screen attached to the RC car. The arrow's pointed tip is oriented towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The mission target is the 'black star shape'. It is located on a piece of paper in the top-left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0 degrees. The car's orientation and the direction to the target are perfectly aligned.",
+        "reasoning": "The arrow, which indicates the car's front, is pointing 'up-left'. The target, the black star, is also located in the 'up-left' direction relative to the car. Since the car is already facing the target, the most direct action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6112.jpg",
+      "prompt": "black square shape",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 11.148591041564941,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see an RC car positioned in the middle of the frame on a white surface. There are three hand-drawn black shapes on paper surrounding it: a star to the left, a triangle to the top-right, and a square at the bottom.",
+        "arrow_analysis": "The RC car has a smartphone mounted on it, which displays a large red arrow. The arrow's pointed tip is oriented towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The mission target is the 'black square shape'. It is located on a piece of paper at the bottom of the image.",
+        "target_relative_direction": "down",
+        "angle_difference": "180 degrees",
+        "reasoning": "The arrow (the car's front) is pointing 'up'. The target black square is located 'down' relative to the car's position. Since the target is directly behind the car, the car must move in the opposite direction of where it is facing. Therefore, the action is 'backward'.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6112.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 12.986242771148682,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car in the center, identified by a smartphone displaying a large red arrow. There are three hand-drawn shapes on paper surrounding the car: a black star to the left, a black square at the bottom, and a black triangle in the upper-right area.",
+        "arrow_analysis": "The red arrow is on the smartphone screen mounted on the RC car. The arrow's pointed tip is directed towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is drawn on a white piece of paper and is located in the upper-right portion of the image, above and to the right of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45 degrees clockwise",
+        "reasoning": "The arrow (car) is pointing 'up'. The target (black triangle) is located 'up-right' relative to the car. To align the car's direction with the target's position, a slight turn to the right while moving forward is required. The angle difference is 45 degrees clockwise.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6113.jpg",
+      "prompt": "black star shape",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 15.035571813583374,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see a white table with an RC car on the right side. The car has a phone on it displaying a large red arrow. There are three pieces of paper with black shapes: a star on the left, a triangle at the top, and a square at the bottom.",
+        "arrow_analysis": "The red arrow is on the phone screen mounted on the RC car, located on the right side of the image. The arrow's tip is pointing directly towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black star shape'. It is on a white piece of paper located on the left side of the image, slightly above the horizontal midline.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "The angle between the car's direction ('up') and the target's location ('up-left') is 45 degrees counter-clockwise.",
+        "reasoning": "The arrow points 'up', but the target 'black star shape' is located 'up-left' relative to the car. To align the car's front with the target, the car needs to turn to its left while moving forward. The 45-degree counter-clockwise difference corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6113.jpg",
+      "prompt": "black square shape",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 13.704149961471558,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image contains a white surface with an RC car on the right side. There are three pieces of paper with black shapes: a star on the left, a triangle at the top, and a square at the bottom-left. The RC car has a smartphone mounted on it, which displays a large red arrow.",
+        "arrow_analysis": "The red arrow is on the smartphone screen attached to the RC car, located on the right side of the image. The arrow's tip is pointing towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The target is the 'black square shape'. It is drawn on a white piece of paper and is located in the bottom-left area of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The arrow, representing the car's orientation, is pointing left (←). The target black square is located in the down-left (↙) direction relative to the car. To align the car's front with the target, it needs to turn 45 degrees counter-clockwise (a left turn). The action 'left-forward' will correctly adjust the car's heading towards the target while also moving it closer.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6113.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.645411014556885,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on the right side of a white table. There are three paper targets with black shapes: a star (left), a triangle (top-middle), and a square (bottom-middle). The RC car has a phone on it displaying a large red arrow.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The car is positioned on the right side of the image. The arrow's tip is pointing directly towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black triangle shape'. It is on a piece of paper located in the upper-middle section of the image, to the left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing 'up'. The target (black triangle) is located 'up-left' relative to the car's position. To align the car's front with the target, the car needs to turn slightly to the left while moving forward. This corresponds to a 45-degree counter-clockwise adjustment.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6114.jpg",
+      "prompt": "black star shape",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 19.52230405807495,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car on a white surface with three hand-drawn shapes on paper: a black star, a black triangle, and a black square. The RC car has a smartphone on top displaying a large red arrow.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the center-right of the image. The arrow's pointed tip is directed towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The mission target is the 'black star shape'. It is drawn on a white piece of paper and is located in the upper-left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The car's arrow is pointing 'left' (←). The target black star is located 'up-left' (↖) relative to the car. To align the car's front with the target, it needs to make a 45-degree turn to its left (counter-clockwise) and then proceed forward. The action that combines this turn and forward movement is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6114.jpg",
+      "prompt": "black square shape",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.21991515159607,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white surface, indicated by a red arrow on its screen. There are three paper targets with hand-drawn shapes: a black star in the top-left, a black triangle at the top, and a black square in the bottom-left.",
+        "arrow_analysis": "The RC car is represented by the red arrow on the smartphone screen. The arrow's pointed tip is directed towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The target is the 'black square shape'. It is located on a piece of paper in the bottom-left area of the image, relative to the car's position.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "The car is facing 'left' (←) and the target is located in the 'down-left' (↙) direction relative to the car. This is a 45° counter-clockwise difference.",
+        "reasoning": "The arrow points left, but the target is down-left. To align the car's front with the target, the car needs to turn slightly to its left while moving forward. This corresponds to a 45-degree counter-clockwise adjustment.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6114.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 12.162505149841309,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface with three hand-drawn shapes on paper: a black star, a black square, and a black triangle. The RC car has a phone on top displaying a large red arrow.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the middle-right of the image. The arrow's pointed tip is directed towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The target is the 'black triangle shape'. It is on a piece of paper located in the upper part of the image, above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing left (←). The target (black triangle) is located in the up-left (↖) direction relative to the car. To align the car's front with the target, it needs to make a 45-degree turn to the left (counter-clockwise) and move forward. The 'left-forward' action accomplishes this.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6115.jpg",
+      "prompt": "black star shape",
+      "expected_action": "right-backward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 11.423340082168579,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white table. There are three paper targets with black shapes: a star, a triangle, and a square. The RC car has a phone on top displaying a large red arrow.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the bottom-left quadrant of the image. Its pointed tip is directed towards the top-left corner of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black star shape'. It is located on a piece of paper in the upper-left area of the image, above and to the left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0 degrees. The car's orientation and the direction to the target are perfectly aligned.",
+        "reasoning": "The arrow points up-left, and the target black star is also located up-left relative to the car. Since the car is already facing the target, the correct action is to move forward to approach it.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6115.jpg",
+      "prompt": "black square shape",
+      "expected_action": "left-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 17.34542202949524,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see a top-down view of a white table with a small RC car in the bottom-left corner. There are three pieces of paper with black shapes: a star (top-left), a triangle (top-right), and a square (bottom-center). The RC car has a phone on it displaying a large red arrow.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-left quadrant of the image. Its pointed tip is oriented towards the bottom-left corner of the screen.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The mission target is the 'black square shape'. It is located on a white piece of paper in the bottom-center of the image, to the right of the RC car.",
+        "target_relative_direction": "right",
+        "angle_difference": "135 degrees counter-clockwise",
+        "reasoning": "The RC car's front (red arrow) is pointing 'down-left' (↙). The target black square is located to the 'right' (→) relative to the car's position. To align the car's front with the target, it needs to make a 135-degree counter-clockwise turn. This is a large turn, and the most efficient action to begin this alignment is to turn left while moving in reverse.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6115.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 12.862012147903442,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows a top-down view of a white surface with an RC car and three paper targets. The RC car is in the bottom-left quadrant. The targets are a black star (top-left), a black square (bottom-right), and a black triangle (top-right).",
+        "arrow_analysis": "The RC car is represented by the red arrow on the phone screen attached to it. The car is positioned in the bottom-left of the image, and the arrow's tip is pointing towards the bottom-left corner.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is located on a piece of paper in the upper-right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "180 degrees. The car's direction (down-left) is exactly opposite to the target's relative direction (up-right).",
+        "reasoning": "The arrow points down-left (↙), indicating the car's front. The target, the black triangle, is located up-right (↗) relative to the car. Since the car is facing the exact opposite direction of the target, the most efficient action to move towards it is to go backward.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6116.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 19.005254983901978,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image displays a top-down view of a white table. In the bottom-right corner is an RC car with a smartphone on top, which shows a large red arrow. There are three paper targets with black shapes: a star in the top-left, a triangle in the top-center, and a square in the bottom-left.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-right of the image. The arrow's pointed tip is directed towards the bottom edge of the screen.",
+        "arrow_direction": "down",
+        "target_analysis": "The target is the 'black square shape'. It is on a piece of white paper located in the bottom-left quadrant of the image.",
+        "target_relative_direction": "left",
+        "angle_difference": "The arrow points 'down' (↓) and the target is to the 'left' (←) of the car. From the car's perspective (facing down), the target is 90 degrees to its right (clockwise).",
+        "reasoning": "The car's current orientation is 'down'. The target is located to the car's 'left' from an observer's perspective, which is to the car's right from its own perspective. To align its front with the target, the car must turn 90 degrees clockwise and move. The action that combines this turn and movement is 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6116.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 24.379719972610474,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows a white table with a four-wheeled RC car in the bottom-right quadrant. There are three paper targets with black shapes: a star (left), a triangle (top-middle), and a square (bottom-left).",
+        "arrow_analysis": "The RC car has a phone mounted on it, which displays a large red arrow. The arrow's pointed tip is oriented towards the bottom edge of the image.",
+        "arrow_direction": "down",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is on a piece of paper located in the upper-middle area of the image, above a gray cable management port.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (RC car) is pointing 'down'. The target (black triangle) is located 'up-left' relative to the car's position. This means the target is behind the car and to its right. The angle between the car's current heading and the direction to the target is 135 degrees clockwise. According to the action selection table, this requires a 'right-backward' action to start moving towards the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6117.jpg",
+      "prompt": "black star shape",
+      "expected_action": "backward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 10.634669065475464,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white surface. The car has a smartphone on top displaying a large red arrow. There are three paper targets with black shapes: a star in the top-left, a triangle in the top-middle, and a square in the bottom-left.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-right quadrant of the image. Its pointed tip is directed towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black star shape'. It is on a piece of paper located in the top-left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0 degrees",
+        "reasoning": "The arrow (car's front) is pointing 'up-left'. The target black star is also located 'up-left' relative to the car's position. Since the car is already pointing directly at the target, the correct action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6117.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 17.699015855789185,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface. There are three paper targets with hand-drawn shapes: a black star (top-left), a black triangle (top-center), and a black square (bottom-left).",
+        "arrow_analysis": "The RC car is represented by the red arrow on the smartphone screen. The car is positioned in the bottom-right of the image. The arrow's tip is pointing towards the bottom-right corner of the image.",
+        "arrow_direction": "down-right",
+        "target_analysis": "The mission target is the 'black square shape'. It is located on a piece of paper in the bottom-left area of the image.",
+        "target_relative_direction": "left",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (car) is pointing 'down-right' (↘). The target (black square) is to the 'left' (←) relative to the car. The angular difference between the car's heading and the target's location is 135 degrees clockwise. According to the action table, a 135-degree clockwise difference corresponds to the 'right-backward' action. This action will turn the car to the right (clockwise) while moving it backward, which is an efficient maneuver to start aligning with the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6117.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "left-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 16.57023000717163,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface with three hand-drawn shapes on paper: a black star, a black square, and a black triangle. The RC car has a phone mounted on it, which displays a large red arrow.",
+        "arrow_analysis": "The RC car, represented by the red arrow on the phone screen, is located in the bottom-right quadrant of the image. The arrow's pointed tip is directed towards the left side of the screen.",
+        "arrow_direction": "left",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is on a piece of white paper located in the upper-middle section of the image, above the car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "The arrow points 'left' (←), and the target is located 'up-left' (↖) relative to the car. This represents a 45° clockwise difference between the car's heading and the target's location.",
+        "reasoning": "The car is currently facing left. The target is located up and to the left of the car. To align the front of the car with the target, the car needs to make a slight turn to its right while moving forward. A 45-degree clockwise turn is required.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6118.jpg",
+      "prompt": "black star shape",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 20.306308031082153,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "I see a physical RC car on a white surface. There are three paper targets with black shapes: a star in the upper-left, a triangle in the upper-right, and a square in the bottom-center.",
+        "arrow_analysis": "There is no red arrow in the image. I am interpreting the physical RC car as the object to navigate. The front of the car is pointing towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The mission target is the 'black star shape'. It is located on a white piece of paper in the upper-left area of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The car is currently facing left (←). The target black star is located in the up-left (↖) direction relative to the car. To align the car's front with the target, it needs to make a 45-degree counter-clockwise turn. This corresponds to the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6118.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 15.291898965835571,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image contains a white RC car positioned in the upper-middle area. There are three hand-drawn black shapes on separate pieces of paper: a star to the left, a triangle to the top-right, and a square in the bottom-left.",
+        "arrow_analysis": "The red arrow is represented by the physical RC car. The car is in the upper-middle of the image. The front of the car, where the phone is mounted, is oriented towards the left side of the screen.",
+        "arrow_direction": "left",
+        "target_analysis": "The mission target is the 'black square shape'. It is located on a white piece of paper in the bottom-left quadrant of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "The angle between the car's direction ('left') and the target's relative direction ('down-left') is 45 degrees counter-clockwise.",
+        "reasoning": "The RC car is pointing 'left' (←). The target black square is located 'down-left' (↙) relative to the car's position. To align the car's front with the target, it needs to turn counter-clockwise by 45 degrees. The action that combines a counter-clockwise turn with forward movement is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6118.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "left-forward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 19.08825397491455,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "I see an RC car positioned in the upper-middle of a white surface. There are three paper targets with black shapes: a star to the left, a triangle in the upper-right, and a square at the bottom.",
+        "arrow_analysis": "The RC car, which is the red arrow, is located in the upper-middle of the frame. The front of the car (the pointed tip of the arrow) is oriented towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is on a piece of paper in the upper-right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "135 degrees clockwise",
+        "reasoning": "The arrow (car) is pointing 'left' (←). The target (black triangle) is located 'up-right' (↗) relative to the car. The angle between the car's heading and the target's location is 135 degrees clockwise. According to the action selection table, a 135-degree clockwise difference requires a 'right-backward' action to start turning the car towards the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6119.jpg",
+      "prompt": "black star shape",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.024680137634277,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "I see a small RC car on a white surface. The car has a smartphone on top displaying a large red arrow. There are three pieces of paper with black shapes around the car: a star in the upper-left, a triangle in the upper-right, and a square at the bottom.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the center of the image on the smartphone screen. The arrow's pointed tip is facing directly towards the right edge of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the 'black star shape'. It is on a white piece of paper located in the upper-left quadrant of the image, relative to the car's position.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "The car is facing 'right' (→) and the target is 'up-left' (↖) relative to the car. This is a 90-degree counter-clockwise difference.",
+        "reasoning": "The arrow points right, but the target black star is up and to the left. To align with the target, the car needs to turn counter-clockwise (left). A 'left-forward' action will turn the car towards the target while moving it slightly forward.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6119.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.603113174438477,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white table. The car has a smartphone on top displaying a large red arrow. There are three pieces of paper with hand-drawn shapes around the car: a black star, a black triangle, and a black square.",
+        "arrow_analysis": "The red arrow is on the phone screen, which represents the RC car. The arrow's pointed tip is directed towards the bottom-right corner of the image.",
+        "arrow_direction": "down-right",
+        "target_analysis": "The target is the 'black square shape'. It is located on a piece of paper at the bottom of the image, close to the RC car.",
+        "target_relative_direction": "down",
+        "angle_difference": "The angle between the car's direction (down-right) and the target's location (down) is approximately 45 degrees counter-clockwise.",
+        "reasoning": "The arrow, representing the car, is pointing 'down-right' (↘). The target black square is located 'down' (↓) relative to the car's position. To align the car's front with the target, it needs to make a 45-degree turn to the left (counter-clockwise). The 'left-forward' action will both turn the car towards the target and move it closer.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6119.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.367320775985718,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface. The car has a smartphone on top displaying a large red arrow. There are three pieces of paper with black shapes around the car: a star, a square, and a triangle.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located on the smartphone screen. Its pointed tip is directed towards the right edge of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the 'black triangle shape'. It is drawn on a white piece of paper and is located in the upper-right portion of the image, above and to the right of the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing 'right' (→). The target (black triangle) is located in the 'up-right' (↗) direction relative to the car. To align the car's direction with the target's location, the car needs to make a 45-degree turn to its left. The 'left-forward' action accomplishes this by turning the car left while moving it forward towards the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6120.jpg",
+      "prompt": "black star shape",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 12.373207092285156,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface with three paper targets: a black star, a black triangle, and a black square. The RC car has a phone mounted on it, which displays a large red arrow.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the upper-middle section of the image. The arrow's tip is pointing towards the top-left corner of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black star shape'. It is printed on a white piece of paper and is located to the left of the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing up-left (↖), but the target black star is located down-left (↙) relative to the car's position. To align the car's front with the target, the car needs to turn 90 degrees to its left (counter-clockwise). The 'left-forward' command will initiate this turn and move the car towards the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6120.jpg",
+      "prompt": "black square shape",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.03027081489563,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car on a white surface. The car has a phone mounted on it, which displays a large red arrow. There are three paper targets with black shapes: a star, a triangle, and a square.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the upper-left quadrant of the image. Its pointed tip is oriented towards the top-left corner of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The mission target is the 'black square shape'. It is located on a piece of paper at the bottom of the image, slightly to the left of the center.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "The angle between the car's direction (up-left) and the target's relative direction (down-left) is 90 degrees counter-clockwise.",
+        "reasoning": "The arrow is pointing 'up-left' (↖). The target square is located 'down-left' (↙) relative to the car's position. To align the car's front with the target, it needs to turn 90 degrees to its left (counter-clockwise). The action 'left-forward' will initiate this turn while moving towards the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6120.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 14.358134984970093,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows a white table with an RC car in the upper-left quadrant. There are three paper targets with black shapes: a star to the left of the car, a triangle to the right, and a square at the bottom.",
+        "arrow_analysis": "The RC car is represented by the large red arrow displayed on the smartphone mounted on it. The arrow's pointed tip is oriented towards the top-right corner of the image.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The mission target is the 'black triangle shape'. It is located on a piece of paper to the right of the RC car.",
+        "target_relative_direction": "right",
+        "angle_difference": "The angle between the car's direction (up-right) and the target's location (right) is 45 degrees clockwise.",
+        "reasoning": "The arrow points up-right (↗), and the target is to the right (→) of the car. To align the car's front with the target, it needs to make a 45-degree clockwise turn. The 'right-forward' action accomplishes this by turning right while moving forward.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6121.jpg",
+      "prompt": "black star shape",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 13.492253065109253,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "I see an RC car on a white surface, indicated by a large red arrow on a smartphone screen mounted on it. There are three paper targets with black shapes: a star in the upper-left, a triangle at the top, and a square in the lower-left.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the lower-right quadrant of the image. Its pointed tip is directed towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black star shape'. It is drawn on a piece of paper located in the upper-left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45 degrees counter-clockwise",
+        "reasoning": "The arrow (car) is pointing 'up'. The target (black star) is located 'up-left' relative to the car's position. To align the car's front with the target, the car needs to turn 45 degrees to the left (counter-clockwise) while moving towards it. The most efficient action for this is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6121.jpg",
+      "prompt": "black square shape",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.423624992370605,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image contains an RC car in the lower right quadrant. There are three paper targets with black shapes: a star (left), a triangle (top), and a square (bottom-left).",
+        "arrow_analysis": "The red arrow is on the smartphone screen mounted on the RC car. The arrow's tip is pointing towards the top-left corner of the image.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the 'black square shape', which is on a piece of paper located in the bottom-left quadrant of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90 degrees counter-clockwise",
+        "reasoning": "The arrow (car's front) is pointing up-left (↖), but the target black square is located down-left (↙) relative to the car. To align the car's direction with the target's location, the car needs to make a 90-degree counter-clockwise turn. The 'left-forward' action will turn the car to the left while moving it, starting the process of aligning with the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test_filtered_low/IMG_6121.jpg",
+      "prompt": "black triangle shape",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 9.304206848144531,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "I see an RC car with a phone mounted on it, which displays a large red arrow. The car is on a white surface with three hand-drawn shapes on paper: a black star to the left, a black square to the bottom-left, and a black triangle at the top.",
+        "arrow_analysis": "The red arrow is on the phone screen, which represents the RC car. The arrow's pointed tip is directed towards the top edge of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the 'black triangle shape'. It is located on a piece of paper in the upper portion of the image, directly above the RC car.",
+        "target_relative_direction": "up",
+        "angle_difference": "0 degrees. The arrow's direction and the target's relative direction are perfectly aligned.",
+        "reasoning": "The arrow points 'up', and the target black triangle is also located 'up' relative to the car's current position. Since the car is already facing the target, the most direct action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-28 22:54:38"
+}
