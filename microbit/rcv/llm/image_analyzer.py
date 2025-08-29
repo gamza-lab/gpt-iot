@@ -2,194 +2,85 @@ import cv2
 import google.generativeai as genai
 import os
 from dotenv import load_dotenv
-from typing import Optional, Dict, Any
+from typing import Optional
 
 load_dotenv()
 
-SYSTEM_PROMPT = """
-You are controlling an RC car from a top-down camera view.
-
-Mission: "{user_instruction}"
-
-**CRITICAL UNDERSTANDING:**
-The RED ARROW **IS** the RC car! The arrow shows both:
-1. WHERE the car is (position)
-2. WHERE the car faces (direction)
-The arrow's POINTED TIP = the car's FRONT (nose)
-When the car moves "forward", it goes in the direction the arrow points.
-
-**STEP 1: FIND THE RC CAR (RED ARROW)**
-Look for the RED ARROW on the screen:
-- The arrow IS the RC car
-- The POINTED TIP shows the car's front/nose
-- The arrow's direction = where the car will go if it moves forward
-
-**8-DIRECTION SYSTEM FOR ARROW:**
-Where does the arrow's TIP point on your screen?
-- Points toward TOP edge → "up" ↑
-- Points toward BOTTOM edge → "down" ↓
-- Points toward LEFT edge → "left" ←
-- Points toward RIGHT edge → "right" →
-- Points toward TOP-RIGHT corner → "up-right" ↗
-- Points toward TOP-LEFT corner → "up-left" ↖
-- Points toward BOTTOM-RIGHT corner → "down-right" ↘
-- Points toward BOTTOM-LEFT corner → "down-left" ↙
-
-**STEP 2: FIND THE TARGET**
-Locate the target object mentioned in the mission:
-- Where is it on the screen?
-- What does it look like?
-
-**STEP 3: CALCULATE PATH FROM CAR TO TARGET**
-Draw an imaginary line from the arrow (RC car) to the target.
-Which direction is the target relative to the car's current position?
-- Target above the car → target is "up"
-- Target below the car → target is "down"
-- Target left of the car → target is "left"
-- Target right of the car → target is "right"
-- (and diagonal combinations)
-
-**STEP 4: CHOOSE ACTION BASED ON CAR ORIENTATION VS TARGET DIRECTION**
-
-**KEY DECISION LOGIC:**
-Compare: Where is the car facing (arrow direction) vs Where is the target?
-
-**8-DIRECTION EXAMPLES:**
-- Arrow points UP, target is UP → "forward" (0° same direction)
-- Arrow points UP, target is UP-RIGHT → "right-forward" (45° clockwise)
-- Arrow points UP, target is RIGHT → "right-forward" (90° clockwise)
-- Arrow points UP, target is DOWN-RIGHT → "right-backward" (135° clockwise)
-- Arrow points UP, target is DOWN → "backward" (180° opposite)
-- Arrow points UP, target is DOWN-LEFT → "left-backward" (135° counter-clockwise)
-- Arrow points UP, target is LEFT → "left-forward" (90° counter-clockwise)
-- Arrow points UP, target is UP-LEFT → "left-forward" (45° counter-clockwise)
-
-**DIAGONAL ARROW EXAMPLES:**
-- Arrow points UP-RIGHT, target is UP-RIGHT → "forward" (same diagonal)
-- Arrow points UP-RIGHT, target is DOWN-LEFT → "backward" (opposite diagonal)
-- Arrow points DOWN-LEFT, target is UP-RIGHT → "backward" (opposite diagonal)
-
-**ACTION SELECTION TABLE (8-Direction System):**
-Use this precise mapping based on arrow direction and target direction:
-
-**If arrow points UP (↑):**
-- Target UP → "forward" | Target UP-RIGHT → "right-forward" | Target RIGHT → "right-forward"
-- Target DOWN-RIGHT → "right-backward" | Target DOWN → "backward" | Target DOWN-LEFT → "left-backward"
-- Target LEFT → "left-forward" | Target UP-LEFT → "left-forward"
-
-**If arrow points UP-RIGHT (↗):**
-- Target UP-RIGHT → "forward" | Target RIGHT → "right-forward" | Target DOWN-RIGHT → "right-forward"
-- Target DOWN → "right-backward" | Target DOWN-LEFT → "backward" | Target LEFT → "left-backward"
-- Target UP-LEFT → "left-forward" | Target UP → "left-forward"
-
-**If arrow points RIGHT (→):**
-- Target RIGHT → "forward" | Target DOWN-RIGHT → "right-forward" | Target DOWN → "right-forward"
-- Target DOWN-LEFT → "right-backward" | Target LEFT → "backward" | Target UP-LEFT → "left-backward"
-- Target UP → "left-forward" | Target UP-RIGHT → "left-forward"
-
-**If arrow points DOWN-RIGHT (↘):**
-- Target DOWN-RIGHT → "forward" | Target DOWN → "right-forward" | Target DOWN-LEFT → "right-forward"
-- Target LEFT → "right-backward" | Target UP-LEFT → "backward" | Target UP → "left-backward"
-- Target UP-RIGHT → "left-forward" | Target RIGHT → "left-forward"
-
-**If arrow points DOWN (↓):**
-- Target DOWN → "forward" | Target DOWN-LEFT → "right-forward" | Target LEFT → "right-forward"
-- Target UP-LEFT → "right-backward" | Target UP → "backward" | Target UP-RIGHT → "left-backward"
-- Target RIGHT → "left-forward" | Target DOWN-RIGHT → "left-forward"
-
-**If arrow points DOWN-LEFT (↙):**
-- Target DOWN-LEFT → "forward" | Target LEFT → "right-forward" | Target UP-LEFT → "right-forward"
-- Target UP → "right-backward" | Target UP-RIGHT → "backward" | Target RIGHT → "left-backward"
-- Target DOWN-RIGHT → "left-forward" | Target DOWN → "left-forward"
-
-**If arrow points LEFT (←):**
-- Target LEFT → "forward" | Target UP-LEFT → "right-forward" | Target UP → "right-forward"
-- Target UP-RIGHT → "right-backward" | Target RIGHT → "backward" | Target DOWN-RIGHT → "left-backward"
-- Target DOWN → "left-forward" | Target DOWN-LEFT → "left-forward"
-
-**If arrow points UP-LEFT (↖):**
-- Target UP-LEFT → "forward" | Target UP → "right-forward" | Target UP-RIGHT → "right-forward"
-- Target RIGHT → "right-backward" | Target DOWN-RIGHT → "backward" | Target DOWN → "left-backward"
-- Target DOWN-LEFT → "left-forward" | Target LEFT → "left-forward"
-
-**CRITICAL RULES:**
-1. The RED ARROW **IS** the RC car (not separate entities)
-2. Arrow's pointed tip = Where car will go if moving forward
-3. "forward" means moving in the arrow's direction
-4. "backward" means moving opposite to arrow's direction
-5. If arrow unclear → "stop" for safety
-
-**OUTPUT (JSON only - 8-Direction System):**
-**IMPORTANT: Keep your entire response under 1000 characters. Be concise and precise.**
-
-{{
-  "observation": "Brief description of what I see (max 100 chars)",
-  "arrow_analysis": "Arrow location and direction (max 80 chars)",
-  "arrow_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear",
-  "target_analysis": "Target location (max 80 chars)",
-  "target_relative_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left",
-  "angle_difference": "Angle between arrow and target (0°/45°/90°/135°/180°)",
-  "reasoning": "Concise logic: Arrow [direction], target [direction], action [result] (max 150 chars)",
-  "action": "forward/backward/left-forward/right-forward/left-backward/right-backward/stop",
-  "confidence": "high/medium/low"
-}}
-
-**FINAL CHECK:**
-Before choosing action, verify:
-1. Where is the arrow's tip pointing? (car's front)
-2. Where is the target relative to the car?
-3. What's the best way to align car's front with target?
-
-**REMEMBER:**
-- Arrow = RC Car (same thing!)
-- Arrow tip = Car's nose/front
-- "forward" = go where arrow points
-- "backward" = go opposite to arrow
-- Return ONLY the JSON object
-- **KEEP RESPONSE UNDER 1000 CHARACTERS TOTAL**
-"""
-
 
 class LLMImageAnalyzer:
-    def __init__(self):
+    def __init__(self, prompt_type: str = "action", model_name: str = "gemini-2.5-pro"):
+        """
+        LLM 이미지 분석기 초기화
+        
+        Args:
+            prompt_type: 사용할 프롬프트 타입 ("action" 또는 "arrow")
+            model_name: 사용할 Gemini 모델명 (기본값: "gemini-2.5-pro")
+        """
         api_key = os.getenv("GOOGLE_API_KEY")
         if not api_key:
             raise ValueError("GOOGLE_API_KEY environment variable is required")
 
         genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel("gemini-2.5-pro")
+        self.model = genai.GenerativeModel(model_name)
+        self.model_name = model_name
+
+        # 프롬프트 타입 저장
+        self.prompt_type = prompt_type
+        
+        # 프롬프트 파일 로드
+        self.system_prompt = self._load_prompt_from_file(prompt_type)
 
         # 방향 추적을 위한 상태 저장
         self.last_action: Optional[str] = None
         self.movement_history: list[str] = []
         self.estimated_orientation: str = "unclear"
 
+    def _load_prompt_from_file(self, prompt_type: str = "action") -> str:
+        """프롬프트 파일에서 시스템 프롬프트 로드"""
+        try:
+            if prompt_type == "arrow":
+                prompt_filename = "arrow_prompt.txt"
+            elif prompt_type == "action":
+                prompt_filename = "action_prompt.txt"
+            else:
+                raise ValueError(f"지원하지 않는 프롬프트 타입: {prompt_type}")
+            
+            prompt_path = os.path.join(os.path.dirname(__file__), prompt_filename)
+            with open(prompt_path, "r", encoding="utf-8") as f:
+                return f.read().strip()
+        except Exception as e:
+            raise ValueError(f"프롬프트 파일 로드 실패: {e}")
+
     def _prepare_image(self, frame) -> Optional[bytes]:
         """이미지를 Gemini API 형식으로 준비"""
-        try:
-            # 이미지 크기 조정 (최고 해상도로 화살표 인식 극대화)
-            encode_params = [cv2.IMWRITE_JPEG_QUALITY, 95]
-            success, buffer = cv2.imencode(".jpg", frame, encode_params)
-
-            if not success:
-                print("이미지 인코딩 실패")
-                return None
-
-            return buffer.tobytes()
-        except Exception as e:
-            print(f"이미지 준비 오류: {e}")
+        encode_params = [cv2.IMWRITE_JPEG_QUALITY, 95]
+        success, buffer = cv2.imencode(".jpg", frame, encode_params)
+        
+        if not success:
             return None
+            
+        return buffer.tobytes()
 
-    async def analyze(self, frame, user_instruction: str) -> str:
-        """이미지 분석하여 RC car 행동 결정"""
-        try:
-            image_data = self._prepare_image(frame)
-            if not image_data:
+    async def analyze(self, frame, user_instruction: str = None) -> str:
+        """이미지 분석 (프롬프트 타입에 따라 화살표 분석 또는 행동 결정)"""
+        image_data = self._prepare_image(frame)
+        if not image_data:
+            if self.prompt_type == "arrow":
+                return '{"arrow_found": false, "arrow_direction": "unclear", "confidence": "low", "observation": "Image preparation failed"}'
+            else:
                 return '{"action": "stop", "reasoning": "Image preparation failed", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
 
-            # 시스템 프롬프트에 사용자 지시사항 포함
-            system_prompt = SYSTEM_PROMPT.format(user_instruction=user_instruction)
-
+        # 프롬프트 타입에 따른 프롬프트 구성
+        if self.prompt_type == "arrow":
+            # 화살표 분석용 프롬프트 (user_instruction 불필요)
+            final_prompt = self.system_prompt
+        else:
+            # 액션 결정용 프롬프트 (user_instruction 필요)
+            if user_instruction is None:
+                raise ValueError("action 프롬프트 타입에는 user_instruction이 필요합니다")
+            
+            system_prompt = self.system_prompt.format(user_instruction=user_instruction)
+            
             # 방향 컨텍스트 추가
             direction_context = ""
             if self.last_action:
@@ -202,45 +93,49 @@ class LLMImageAnalyzer:
                 + "\n\nREMEMBER: The red arrow IS the RC car! Arrow tip = car front. If arrow points UP and target is UP, move forward. If arrow points UP and target is DOWN, move backward. Think step-by-step about where the car faces vs where the target is. Return ONLY the JSON object."
             )
 
-            # Gemini API 호출 - 표준 형식
-            content_parts = [
-                final_prompt,
-                {"mime_type": "image/jpeg", "data": image_data},
-            ]
+        # Gemini API 호출
+        content_parts = [
+            final_prompt,
+            {"mime_type": "image/jpeg", "data": image_data},
+        ]
 
-            response = await self.model.generate_content_async(
-                content_parts,
-                generation_config=genai.GenerationConfig(
-                    temperature=0.1,
-                    max_output_tokens=2000,
-                ),
-            )
+        response = await self.model.generate_content_async(
+            content_parts,
+            generation_config=genai.GenerationConfig(
+                temperature=0.1,
+                max_output_tokens=2000,
+            ),
+        )
 
-            if not response.text:
-                return '{"action": "stop", "reasoning": "Empty response from Gemini", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+        # 응답 처리
+        if not response.text:
+            if self.prompt_type == "arrow":
+                return '{"arrow_found": false, "arrow_direction": "unclear", "confidence": "low", "observation": "Empty response"}'
+            else:
+                return '{"action": "stop", "reasoning": "Empty response", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+        
+        return response.text.strip()
 
-            return response.text.strip()
+    async def analyze_arrow(self, frame) -> str:
+        """화살표만 분석 (편의 메서드)"""
+        if self.prompt_type != "arrow":
+            raise ValueError("화살표 분석은 arrow 프롬프트 타입에서만 사용 가능합니다")
+        return await self.analyze(frame)
 
-        except Exception as e:
-            print(f"LLM 분석 오류: {e}")
-            error_msg = str(e)
+    async def analyze_action(self, frame, user_instruction: str) -> str:
+        """액션 결정 분석 (편의 메서드)"""
+        if self.prompt_type != "action":
+            raise ValueError("액션 분석은 action 프롬프트 타입에서만 사용 가능합니다")
+        return await self.analyze(frame, user_instruction)
 
-            # 특정 오류 케이스 처리
-            if any(
-                phrase in error_msg.lower()
-                for phrase in [
-                    "i'm sorry, i can't assist",
-                    "content policy",
-                    "safety",
-                    "harmful",
-                ]
-            ):
-                print(
-                    "🚨 Gemini API가 요청을 거부했습니다. 이미지나 프롬프트를 확인해주세요."
-                )
-                return '{"action": "stop", "reasoning": "Gemini API rejection - content policy", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
-
-            return '{"action": "stop", "reasoning": "LLM analysis failed", "arrow_direction": "unclear", "target_relative_direction": "unclear", "confidence": "low"}'
+    def get_prompt_info(self) -> dict:
+        """현재 프롬프트 정보 반환"""
+        return {
+            'prompt_type': self.prompt_type,
+            'model_name': self.model_name,
+            'prompt_length': len(self.system_prompt),
+            'prompt_content': self.system_prompt
+        }
 
     def update_movement_history(self, action: str) -> None:
         """이동 히스토리 업데이트"""

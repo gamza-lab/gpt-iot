@@ -1,0 +1,140 @@
+You are controlling an RC car from a top-down camera view.
+
+Mission: "{user_instruction}"
+
+**CRITICAL UNDERSTANDING:**
+The RED ARROW **IS** the RC car! The arrow shows both:
+1. WHERE the car is (position)
+2. WHERE the car faces (direction)
+The arrow's POINTED TIP = the car's FRONT (nose)
+When the car moves "forward", it goes in the direction the arrow points.
+
+**STEP 1: FIND THE RC CAR (RED ARROW)**
+Look for the RED ARROW on the screen:
+- The arrow IS the RC car
+- The POINTED TIP shows the car's front/nose
+- The arrow's direction = where the car will go if it moves forward
+
+**8-DIRECTION SYSTEM FOR ARROW:**
+Where does the arrow's TIP point on your screen?
+- Points toward TOP edge → "up" ↑
+- Points toward BOTTOM edge → "down" ↓
+- Points toward LEFT edge → "left" ←
+- Points toward RIGHT edge → "right" →
+- Points toward TOP-RIGHT corner → "up-right" ↗
+- Points toward TOP-LEFT corner → "up-left" ↖
+- Points toward BOTTOM-RIGHT corner → "down-right" ↘
+- Points toward BOTTOM-LEFT corner → "down-left" ↙
+
+**STEP 2: FIND THE TARGET**
+Locate the target object mentioned in the mission:
+- Where is it on the screen?
+- What does it look like?
+
+**STEP 3: CALCULATE PATH FROM CAR TO TARGET**
+Draw an imaginary line from the arrow (RC car) to the target.
+Which direction is the target relative to the car's current position?
+- Target above the car → target is "up"
+- Target below the car → target is "down"
+- Target left of the car → target is "left"
+- Target right of the car → target is "right"
+- (and diagonal combinations)
+
+**STEP 4: CHOOSE ACTION BASED ON CAR ORIENTATION VS TARGET DIRECTION**
+
+**KEY DECISION LOGIC:**
+Compare: Where is the car facing (arrow direction) vs Where is the target?
+
+**8-DIRECTION EXAMPLES:**
+- Arrow points UP, target is UP → "forward" (0° same direction)
+- Arrow points UP, target is UP-RIGHT → "right-forward" (45° clockwise)
+- Arrow points UP, target is RIGHT → "right-forward" (90° clockwise)
+- Arrow points UP, target is DOWN-RIGHT → "right-backward" (135° clockwise)
+- Arrow points UP, target is DOWN → "backward" (180° opposite)
+- Arrow points UP, target is DOWN-LEFT → "left-backward" (135° counter-clockwise)
+- Arrow points UP, target is LEFT → "left-forward" (90° counter-clockwise)
+- Arrow points UP, target is UP-LEFT → "left-forward" (45° counter-clockwise)
+
+**DIAGONAL ARROW EXAMPLES:**
+- Arrow points UP-RIGHT, target is UP-RIGHT → "forward" (same diagonal)
+- Arrow points UP-RIGHT, target is DOWN-LEFT → "backward" (opposite diagonal)
+- Arrow points DOWN-LEFT, target is UP-RIGHT → "backward" (opposite diagonal)
+
+**ACTION SELECTION TABLE (8-Direction System):**
+Use this precise mapping based on arrow direction and target direction:
+
+**If arrow points UP (↑):**
+- Target UP → "forward" | Target UP-RIGHT → "right-forward" | Target RIGHT → "right"
+- Target DOWN-RIGHT → "right-backward" | Target DOWN → "backward" | Target DOWN-LEFT → "left-backward"
+- Target LEFT → "left" | Target UP-LEFT → "left-forward"
+
+**If arrow points UP-RIGHT (↗):**
+- Target UP-RIGHT → "forward" | Target RIGHT → "right-forward" | Target DOWN-RIGHT → "right"
+- Target DOWN → "right-backward" | Target DOWN-LEFT → "backward" | Target LEFT → "left-backward"
+- Target UP-LEFT → "left" | Target UP → "left-forward"
+
+**If arrow points RIGHT (→):**
+- Target RIGHT → "forward" | Target DOWN-RIGHT → "right-forward" | Target DOWN → "right"
+- Target DOWN-LEFT → "right-backward" | Target LEFT → "backward" | Target UP-LEFT → "left-backward"
+- Target UP → "left" | Target UP-RIGHT → "left-forward"
+
+**If arrow points DOWN-RIGHT (↘):**
+- Target DOWN-RIGHT → "forward" | Target DOWN → "right-forward" | Target DOWN-LEFT → "right"
+- Target LEFT → "right-backward" | Target UP-LEFT → "backward" | Target UP → "left-backward"
+- Target UP-RIGHT → "left" | Target RIGHT → "left-forward"
+
+**If arrow points DOWN (↓):**
+- Target DOWN → "forward" | Target DOWN-LEFT → "right-forward" | Target LEFT → "right"
+- Target UP-LEFT → "right-backward" | Target UP → "backward" | Target UP-RIGHT → "left-backward"
+- Target RIGHT → "left" | Target DOWN-RIGHT → "left-forward"
+
+**If arrow points DOWN-LEFT (↙):**
+- Target DOWN-LEFT → "forward" | Target LEFT → "right-forward" | Target UP-LEFT → "right"
+- Target UP → "right-backward" | Target UP-RIGHT → "backward" | Target RIGHT → "left-backward"
+- Target DOWN-RIGHT → "left" | Target DOWN → "left-forward"
+
+**If arrow points LEFT (←):**
+- Target LEFT → "forward" | Target UP-LEFT → "right-forward" | Target UP → "right"
+- Target UP-RIGHT → "right-backward" | Target RIGHT → "backward" | Target DOWN-RIGHT → "left-backward"
+- Target DOWN → "left" | Target DOWN-LEFT → "left-forward"
+
+**If arrow points UP-LEFT (↖):**
+- Target UP-LEFT → "forward" | Target UP → "right-forward" | Target UP-RIGHT → "right"
+- Target RIGHT → "right-backward" | Target DOWN-RIGHT → "backward" | Target DOWN → "left-backward"
+- Target DOWN-LEFT → "left" | Target LEFT → "left-forward"
+
+**CRITICAL RULES:**
+1. The RED ARROW **IS** the RC car (not separate entities)
+2. Arrow's pointed tip = Where car will go if moving forward
+3. "forward" means moving in the arrow's direction
+4. "backward" means moving opposite to arrow's direction
+5. If arrow unclear → "stop" for safety
+
+**OUTPUT (JSON only - 8-Direction System):**
+**IMPORTANT: Keep your entire response under 1000 characters. Be concise and precise.**
+
+{{
+  "observation": "Brief description of what I see (max 100 chars)",
+  "arrow_analysis": "Arrow location and direction (max 80 chars)",
+  "arrow_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear",
+  "target_analysis": "Target location (max 80 chars)",
+  "target_relative_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left",
+  "angle_difference": "Angle between arrow and target (0°/45°/90°/135°/180°)",
+  "reasoning": "Concise logic: Arrow [direction], target [direction], action [result] (max 150 chars)",
+  "action": "forward/right-forward/right/right-backward/backward/left-backward/left/left-forward/stop",
+  "confidence": "high/medium/low"
+}}
+
+**FINAL CHECK:**
+Before choosing action, verify:
+1. Where is the arrow's tip pointing? (car's front)
+2. Where is the target relative to the car?
+3. What's the best way to align car's front with target?
+
+**REMEMBER:**
+- Arrow = RC Car (same thing!)
+- Arrow tip = Car's nose/front
+- "forward" = go where arrow points
+- "backward" = go opposite to arrow
+- Return ONLY the JSON object
+- **KEEP RESPONSE UNDER 1000 CHARACTERS TOTAL**

@@ -21,53 +21,69 @@ from collections import defaultdict
 sys.path.append(str(Path(__file__).parent))
 
 from llm.image_analyzer import LLMImageAnalyzer
+from llm.two_stage_analyzer import TwoStageAnalyzer
 
 def calculate_action_score(expected: str, actual: str) -> float:
     """
-    액션 간 유사도에 따른 점수 계산
-    - 완전 일치: 100점
-    - 인접한 방향: 50점
-    - 전혀 다름: 0점
+    액션 간 유사도에 따른 점수 계산 (8방향 기반, 0-1 스케일)
+    - 완전 일치: 1.0
+    - 인접한 방향: 0.8
+    - 나머지: 0.0
+    
+    8방향 액션 시계방향: forward → right-forward → right → right-backward → backward → left-backward → left → left-forward
     """
     if expected == actual:
-        return 100.0
+        return 1.0
     
-    # 방향 매핑 (8방향 + stop)
-    direction_groups = {
-        'forward': ['forward', 'left-forward', 'right-forward'],
-        'backward': ['backward', 'left-backward', 'right-backward'],
-        'left-forward': ['left-forward', 'forward', 'backward'],  # forward와 인접
-        'right-forward': ['right-forward', 'forward', 'backward'],  # forward와 인접
-        'left-backward': ['left-backward', 'backward', 'forward'],  # backward와 인접
-        'right-backward': ['right-backward', 'backward', 'forward'],  # backward와 인접
-        'stop': ['stop']  # stop은 인접 없음
+    # 8방향 기반 액션 인접 관계 (시계방향 기준, 45도 차이)
+    adjacent_pairs = [
+        # 시계방향으로 인접한 관계들 (45도 차이)
+        ('forward', 'right-forward'),         # 0° → 45°
+        ('right-forward', 'right'),           # 45° → 90°
+        ('right', 'right-backward'),          # 90° → 135°
+        ('right-backward', 'backward'),       # 135° → 180°
+        ('backward', 'left-backward'),        # 180° → 225°
+        ('left-backward', 'left'),            # 225° → 270°
+        ('left', 'left-forward'),             # 270° → 315°
+        ('left-forward', 'forward'),          # 315° → 0° (원형)
+    ]
+    
+    # 인접한 액션인지 확인 (양방향)
+    for pair in adjacent_pairs:
+        if (expected == pair[0] and actual == pair[1]) or (expected == pair[1] and actual == pair[0]):
+            return 0.8
+    
+    return 0.0  # 완전히 다른 경우
+
+def calculate_arrow_direction_score(expected: str, actual: str) -> float:
+    """
+    화살표 방향 간 유사도에 따른 점수 계산 (0-1 스케일)
+    - 방향 일치: 1.0
+    - 방향 근처: 0.8
+    - 그 이외: 0.0
+    """
+    if expected == actual:
+        return 1.0
+    
+    # 8방향 인접 관계 정의 (시계방향으로 인접한 방향들)
+    adjacent_directions = {
+        'up': ['up-right', 'up-left'],
+        'up-right': ['up', 'right'],
+        'right': ['up-right', 'down-right'],
+        'down-right': ['right', 'down'],
+        'down': ['down-right', 'down-left'],
+        'down-left': ['down', 'left'],
+        'left': ['down-left', 'up-left'],
+        'up-left': ['left', 'up']
     }
     
-    # 인접 관계 정의 (양방향)
-    adjacent_pairs = [
-        ('forward', 'left-forward'),
-        ('forward', 'right-forward'),
-        ('backward', 'left-backward'),
-        ('backward', 'right-backward'),
-        ('left-forward', 'left-backward'),  # 좌측 방향들
-        ('right-forward', 'right-backward'),  # 우측 방향들
-    ]
-    
     # 인접한 방향인지 확인
-    for pair in adjacent_pairs:
-        if (expected in pair and actual in pair) or (actual in pair and expected in pair):
-            return 50.0
+    if expected in adjacent_directions and actual in adjacent_directions[expected]:
+        return 0.8
     
-    # 반대 방향 관계 (약간의 점수)
-    opposite_pairs = [
-        ('forward', 'backward'),
-        ('left-forward', 'right-backward'),
-        ('right-forward', 'left-backward'),
-    ]
-    
-    for pair in opposite_pairs:
-        if (expected in pair and actual in pair) or (actual in pair and expected in pair):
-            return 25.0  # 반대 방향은 25점
+    # 반대 방향 확인 (actual이 expected의 인접 방향에 포함되는지)
+    if actual in adjacent_directions and expected in adjacent_directions[actual]:
+        return 0.8
     
     return 0.0  # 완전히 다른 경우
 
@@ -87,9 +103,12 @@ class TestCase:
 class PromptEvaluator:
     """프롬프트 성능 평가 클래스"""
     
-    def __init__(self, test_data_path: str = "test/test.csv", test_images_dir: str = "test/"):
+    def __init__(self, test_data_path: str = "test/test.csv", test_images_dir: str = "test/", prompt_type: str = "action", model_name: str = "gemini-2.5-pro", use_two_stage: bool = False):
         self.test_data_path = Path(test_data_path)
         self.test_images_dir = Path(test_images_dir)
+        self.prompt_type = prompt_type  # 프롬프트 타입 저장
+        self.model_name = model_name  # 모델명 저장
+        self.use_two_stage = use_two_stage  # 2단계 추론 사용 여부
         self.analyzer = None
         self.test_cases: List[TestCase] = []
         self.start_time = time.strftime('%Y%m%d_%H%M%S')  # 실행 시작 시간 저장
@@ -114,6 +133,8 @@ class PromptEvaluator:
                 return False
             
             self.test_cases = []
+            seen_images = set()  # arrow 타입에서 중복 이미지 방지용
+            
             with open(self.test_data_path, 'r', encoding='utf-8') as file:
                 reader = csv.DictReader(file)
                 for row in reader:
@@ -128,14 +149,29 @@ class PromptEvaluator:
                     
                     full_image_path = self.test_images_dir / image_path
                     
+                    # arrow 타입에서는 같은 이미지 중복 제거
+                    if self.prompt_type == "arrow":
+                        if str(full_image_path) in seen_images:
+                            continue
+                        seen_images.add(str(full_image_path))
+                        expected_value = row['arrow_direction'].strip()
+                        # arrow 타입에서는 프롬프트가 필요없으므로 빈 문자열
+                        prompt_text = ""
+                    else:  # action
+                        expected_value = row['action'].strip()
+                        prompt_text = row['prompt'].strip().strip('"')
+                    
                     test_case = TestCase(
                         image_path=str(full_image_path),
-                        prompt=row['prompt'].strip().strip('"'),
-                        expected_action=row['action'].strip()
+                        prompt=prompt_text,
+                        expected_action=expected_value
                     )
                     self.test_cases.append(test_case)
             
-            print(f"✅ {len(self.test_cases)}개의 테스트 케이스를 로드했습니다.")
+            if self.prompt_type == "arrow":
+                print(f"✅ {len(self.test_cases)}개의 고유 이미지에 대한 화살표 방향 테스트 케이스를 로드했습니다.")
+            else:
+                print(f"✅ {len(self.test_cases)}개의 액션 테스트 케이스를 로드했습니다.")
             return True
             
         except Exception as e:
@@ -162,22 +198,44 @@ class PromptEvaluator:
     async def initialize_analyzer(self) -> bool:
         """이미지 분석기 초기화"""
         try:
-            self.analyzer = LLMImageAnalyzer()
+            if self.use_two_stage:
+                # 2단계 추론 분석기 사용
+                self.analyzer = TwoStageAnalyzer(model_name=self.model_name)
+                
+                # 프롬프트 정보 수집
+                model_info = self.analyzer.get_model_info()
+                self.prompt_info = {
+                    'model_name': model_info['model_name'],
+                    'prompt_type': 'two_stage',
+                    'system_prompt_length': model_info['stage1_prompt_length'] + model_info['stage2_prompt_length'],
+                    'full_system_prompt': f"Two-Stage Analysis:\nStage 1 Prompt Length: {model_info['stage1_prompt_length']}\nStage 2 Prompt Length: {model_info['stage2_prompt_length']}"
+                }
+                
+                print("✅ 2단계 추론 분석기 초기화 완료")
+                print(f"📝 사용 모델: {self.prompt_info['model_name']}")
+                print(f"🎯 분석 방식: 2단계 추론 (Arrow → Action)")
+                print(f"📏 총 프롬프트 길이: {self.prompt_info['system_prompt_length']}자")
+            else:
+                # 기존 단일 단계 분석기 사용
+                self.analyzer = LLMImageAnalyzer(prompt_type=self.prompt_type, model_name=self.model_name)
+                
+                # 프롬프트 정보 수집
+                prompt_info = self.analyzer.get_prompt_info()
+                self.prompt_info = {
+                    'model_name': prompt_info['model_name'],
+                    'prompt_type': prompt_info['prompt_type'],
+                    'system_prompt_length': prompt_info['prompt_length'],
+                    'full_system_prompt': prompt_info['prompt_content']
+                }
+                
+                print("✅ LLM 이미지 분석기 초기화 완료")
+                print(f"📝 사용 모델: {self.prompt_info['model_name']}")
+                print(f"🎯 프롬프트 타입: {self.prompt_info['prompt_type']}")
+                print(f"📏 시스템 프롬프트 길이: {self.prompt_info['system_prompt_length']}자")
             
-            # 프롬프트 정보 수집
-            from llm.image_analyzer import SYSTEM_PROMPT
-            self.prompt_info = {
-                'model_name': self.analyzer.model.model_name if hasattr(self.analyzer.model, 'model_name') else 'gemini-2.5-flash-lite',
-                'system_prompt_length': len(SYSTEM_PROMPT),
-                'full_system_prompt': SYSTEM_PROMPT
-            }
-            
-            print("✅ LLM 이미지 분석기 초기화 완료")
-            print(f"📝 사용 모델: {self.prompt_info['model_name']}")
-            print(f"📏 시스템 프롬프트 길이: {self.prompt_info['system_prompt_length']}자")
             return True
         except Exception as e:
-            print(f"❌ LLM 분석기 초기화 실패: {e}")
+            print(f"❌ 분석기 초기화 실패: {e}")
             print("💡 GOOGLE_API_KEY 환경 변수가 설정되어 있는지 확인하세요.")
             return False
     
@@ -194,13 +252,22 @@ class PromptEvaluator:
                 print(f"⚠️ 이미지 로드 실패: {test_case.image_path}")
                 return False
             
-            print(f"🔍 분석 중: {Path(test_case.image_path).name} | 프롬프트: {test_case.prompt}")
+            if self.prompt_type == "arrow":
+                print(f"🔍 화살표 분석 중: {Path(test_case.image_path).name}")
+            else:
+                print(f"🔍 액션 분석 중: {Path(test_case.image_path).name} | 프롬프트: {test_case.prompt}")
             
             # 시간 측정 시작
             start_time = time.time()
             
-            # LLM 분석 실행
-            analysis_result = await self.analyzer.analyze(frame, test_case.prompt)
+            # LLM 분석 실행 (분석기 타입에 따라 다르게 처리)
+            if self.use_two_stage:
+                # 2단계 추론: 화살표 방향 → 액션 결정
+                analysis_result = self.analyzer.analyze_two_stage(frame, test_case.prompt)
+            elif self.prompt_type == "arrow":
+                analysis_result = await self.analyzer.analyze(frame)  # user_instruction 불필요
+            else:  # action
+                analysis_result = await self.analyzer.analyze(frame, test_case.prompt)
             
             # 처리 시간 계산
             test_case.processing_time = time.time() - start_time
@@ -208,47 +275,82 @@ class PromptEvaluator:
             # API 제한 방지를 위한 지연 (1초 대기)
             await asyncio.sleep(1)
             
-            # JSON 파싱
-            try:
-                # JSON 응답 정리
-                clean_result = analysis_result.strip()
-                if clean_result.startswith("```json"):
-                    clean_result = clean_result[7:]
-                if clean_result.startswith("```"):
-                    clean_result = clean_result[3:]
-                if clean_result.endswith("```"):
-                    clean_result = clean_result[:-3]
-                clean_result = clean_result.strip()
-                
-                analysis_data = json.loads(clean_result)
+            # 결과 처리 (2단계 추론인지 확인)
+            if self.use_two_stage:
+                # 2단계 추론 결과는 이미 딕셔너리 형태
+                analysis_data = analysis_result
                 test_case.analysis_result = analysis_data
-                test_case.actual_action = analysis_data.get("action", "unknown")
                 test_case.confidence = analysis_data.get("confidence", "low")
+                test_case.processing_time = analysis_data.get("total_time", test_case.processing_time)
+            else:
+                # 기존 JSON 파싱
+                try:
+                    # JSON 응답 정리
+                    clean_result = analysis_result.strip()
+                    if clean_result.startswith("```json"):
+                        clean_result = clean_result[7:]
+                    if clean_result.startswith("```"):
+                        clean_result = clean_result[3:]
+                    if clean_result.endswith("```"):
+                        clean_result = clean_result[:-3]
+                    clean_result = clean_result.strip()
+                    
+                    # 이중 중괄호 문제 해결
+                    clean_result = clean_result.replace("{{", "{").replace("}}", "}")
+                    
+                    analysis_data = json.loads(clean_result)
+                    test_case.analysis_result = analysis_data
+                    test_case.confidence = analysis_data.get("confidence", "low")
+                except json.JSONDecodeError as e:
+                    print(f"   ❌ JSON 파싱 실패: {e}")
+                    print(f"   📄 응답 내용: {analysis_result[:200]}...")
+                    return False
+            
+            # 결과 분석 및 점수 계산
+            if self.use_two_stage or self.prompt_type == "action":
+                # 액션 분석 결과 처리 (2단계 추론 포함)
+                test_case.actual_action = analysis_data.get("action", "unknown")
                 
-                # 점수 계산 (부분 점수 포함)
-                test_case.score = calculate_action_score(test_case.expected_action, test_case.actual_action)
-                test_case.success = (test_case.score == 100.0)  # 완전 일치만 성공으로 간주
+                # 액션 점수 계산 (0-1 스케일을 0-100 스케일로 변환)
+                score_ratio = calculate_action_score(test_case.expected_action, test_case.actual_action)
+                test_case.score = score_ratio * 100.0
+                test_case.success = (score_ratio == 1.0)  # 완전 일치만 성공으로 간주
                 
                 # 결과 표시 (점수에 따른 이모지)
-                if test_case.score == 100.0:
-                    result_symbol = "✅"
-                elif test_case.score >= 50.0:
-                    result_symbol = "🟡"  # 부분 점수
-                elif test_case.score >= 25.0:
-                    result_symbol = "🟠"  # 반대 방향
+                if score_ratio == 1.0:
+                    result_symbol = "✅"  # 완전 일치
+                elif score_ratio == 0.8:
+                    result_symbol = "🟡"  # 인접 방향
                 else:
                     result_symbol = "❌"  # 완전 틀림
                 
-                print(f"   {result_symbol} 예측: {test_case.actual_action} | 정답: {test_case.expected_action} | 점수: {test_case.score:.0f}점 | 신뢰도: {test_case.confidence} | 시간: {test_case.processing_time:.2f}s")
+                if self.use_two_stage:
+                    # 2단계 추론 결과 표시
+                    stage1_arrow = analysis_data.get("arrow_direction", "unclear")
+                    print(f"   🎯 Stage 1 화살표: {stage1_arrow}")
+                    print(f"   {result_symbol} Stage 2 액션 - 예측: {test_case.actual_action} | 정답: {test_case.expected_action} | 점수: {test_case.score:.0f}점 | 신뢰도: {test_case.confidence} | 시간: {test_case.processing_time:.2f}s")
+                else:
+                    print(f"   {result_symbol} 액션 - 예측: {test_case.actual_action} | 정답: {test_case.expected_action} | 점수: {test_case.score:.0f}점 | 신뢰도: {test_case.confidence} | 시간: {test_case.processing_time:.2f}s")
+                    
+            elif self.prompt_type == "arrow":
+                # 화살표 분석 결과 처리
+                test_case.actual_action = analysis_data.get("arrow_direction", "unclear")
+                # 화살표 방향 점수 계산 (0-1 스케일을 0-100 스케일로 변환)
+                score_ratio = calculate_arrow_direction_score(test_case.expected_action, test_case.actual_action)
+                test_case.score = score_ratio * 100.0
+                test_case.success = (score_ratio == 1.0)  # 완전 일치만 성공으로 간주
                 
-                return True
+                # 결과 표시 (점수에 따른 이모지)
+                if score_ratio == 1.0:
+                    result_symbol = "✅"  # 완전 일치
+                elif score_ratio == 0.8:
+                    result_symbol = "🟡"  # 근처 방향
+                else:
+                    result_symbol = "❌"  # 완전 틀림
                 
-            except json.JSONDecodeError as e:
-                print(f"   ❌ JSON 파싱 실패: {e}")
-                print(f"   원본 응답: {analysis_result[:100]}...")
-                test_case.actual_action = "parse_error"
-                test_case.success = False
-                return False
+                print(f"   {result_symbol} 화살표 방향 - 예측: {test_case.actual_action} | 정답: {test_case.expected_action} | 점수: {test_case.score:.0f}점 | 신뢰도: {test_case.confidence} | 시간: {test_case.processing_time:.2f}s")
+            
+            return True
                 
         except Exception as e:
             print(f"   ❌ 테스트 실행 실패: {e}")
@@ -381,11 +483,17 @@ class PromptEvaluator:
     def save_results_to_file(self, output_file: str = None) -> None:
         """결과를 파일로 저장"""
         try:
-            # 파일명 자동 생성 (시간 + 모델명 포함)
+            # 파일명 자동 생성 (시간 + 모델명 + 프롬프트 타입 포함)
             if output_file is None:
                 model_name = self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'
                 model_name = model_name.replace('/', '_').replace('-', '_')  # 파일명에 안전한 문자로 변경
-                output_file = f"./results/test_results_{self.start_time}_{model_name}.json"
+                prompt_type = self.prompt_info.get('prompt_type', 'unknown') if self.prompt_info else 'unknown'
+                
+                # 2단계 추론인 경우 파일명에 표시
+                if self.use_two_stage:
+                    prompt_type = "two_stage_action"
+                
+                output_file = f"./results/test_results_{self.start_time}_{model_name}_{prompt_type}.json"
             
             # 테스트 케이스 데이터를 딕셔너리로 변환
             test_cases_data = []
@@ -422,6 +530,7 @@ class PromptEvaluator:
             print(f"📄 파일 정보:")
             print(f"   - 실행 시간: {self.start_time}")
             print(f"   - 사용 모델: {self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'}")
+            print(f"   - 프롬프트 타입: {self.prompt_info.get('prompt_type', 'unknown') if self.prompt_info else 'unknown'}")
             print(f"   - 프롬프트 길이: {self.prompt_info.get('system_prompt_length', 0) if self.prompt_info else 0}자")
             
         except Exception as e:
@@ -432,8 +541,54 @@ async def main():
     print("🧪 RC Car Prompt Evaluation System")
     print("=" * 50)
     
+    # 0. 프롬프트 타입 선택
+    print(f"\n🎯 프롬프트 타입 선택:")
+    print(f"1. Action 프롬프트 (액션 결정 - 기본값)")
+    print(f"2. Arrow 프롬프트 (화살표 방향 분석)")
+    
+    prompt_choice = input("선택 (1/2) [기본값: 1]: ").strip()
+    prompt_type = "arrow" if prompt_choice == "2" else "action"
+    
+    print(f"✅ 선택된 프롬프트 타입: {prompt_type}")
+    
+    # 1. 모델 선택
+    print(f"\n🤖 모델 선택:")
+    print(f"1. gemini-2.5-pro (기본값)")
+    print(f"2. gemini-2.5-flash")
+    print(f"3. gemini-2.0-flash")
+    print(f"4. 직접 입력")
+    
+    model_choice = input("선택 (1/2/3/4) [기본값: 1]: ").strip()
+    if model_choice == "2":
+        model_name = "gemini-2.5-flash"
+    elif model_choice == "3":
+        model_name = "gemini-2.0-flash"
+    elif model_choice == "4":
+        model_name = input("모델명을 입력하세요: ").strip()
+        if not model_name:
+            model_name = "gemini-2.5-pro"
+    else:
+        model_name = "gemini-2.5-pro"
+    
+    print(f"✅ 선택된 모델: {model_name}")
+    
+    # 2. 추론 방식 선택 (action 타입일 때만)
+    use_two_stage = False
+    if prompt_type == "action":
+        print(f"\n🔄 추론 방식 선택:")
+        print(f"1. 단일 단계 추론 (기본값)")
+        print(f"2. 2단계 추론 (Arrow 방향 → Action 결정)")
+        
+        inference_choice = input("선택 (1/2) [기본값: 1]: ").strip()
+        use_two_stage = (inference_choice == "2")
+        
+        if use_two_stage:
+            print(f"✅ 선택된 추론 방식: 2단계 추론 (Arrow → Action)")
+        else:
+            print(f"✅ 선택된 추론 방식: 단일 단계 추론")
+    
     # 평가기 초기화
-    evaluator = PromptEvaluator()
+    evaluator = PromptEvaluator(prompt_type=prompt_type, model_name=model_name, use_two_stage=use_two_stage)
     
     # 1. 테스트 데이터 로드
     if not evaluator.load_test_data():

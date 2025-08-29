@@ -1,0 +1,333 @@
+{
+  "test_info": {
+    "start_time": "20250829_031535",
+    "end_time": "20250829_031739",
+    "test_data_file": "test\\test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "gemini-2.5-pro",
+    "prompt_type": "arrow",
+    "system_prompt_length": 1711,
+    "full_system_prompt": "You are analyzing an image to detect and identify the direction of a RED ARROW that represents an RC car.\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)\n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\n\n**YOUR TASK: FIND AND ANALYZE THE RED ARROW**\nLook for the RED ARROW on the screen:\n- The arrow IS the RC car\n- The POINTED TIP shows the car's front/nose\n- The arrow's direction = where the car will go if it moves forward\n\n**8-DIRECTION SYSTEM FOR ARROW:**\nWhere does the arrow's TIP point on your screen?\n- Points toward TOP edge → \"up\" ↑\n- Points toward BOTTOM edge → \"down\" ↓\n- Points toward LEFT edge → \"left\" ←\n- Points toward RIGHT edge → \"right\" →\n- Points toward TOP-RIGHT corner → \"up-right\" ↗\n- Points toward TOP-LEFT corner → \"up-left\" ↖\n- Points toward BOTTOM-RIGHT corner → \"down-right\" ↘\n- Points toward BOTTOM-LEFT corner → \"down-left\" ↙\n\n**CRITICAL RULES:**\n1. The RED ARROW **IS** the RC car (not separate entities)\n2. Arrow's pointed tip = Where car will go if moving forward\n3. If arrow unclear → \"unclear\" for safety\n4. Be precise about the direction the arrow tip points\n\n**OUTPUT (JSON only):**\n{{\n  \"observation\": \"Brief description of what I see (max 100 chars)\",\n  \"arrow_found\": true/false,\n  \"arrow_location\": \"Brief description of arrow position (max 80 chars)\",\n  \"arrow_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear\",\n  \"confidence\": \"high/medium/low\"\n}}\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front\n- Return ONLY the JSON object\n- Focus ONLY on finding and analyzing the RED ARROW direction"
+  },
+  "test_summary": {
+    "total_tests": 14,
+    "successful_tests": 10,
+    "failed_tests": 4,
+    "accuracy": 71.42857142857143,
+    "avg_score": 77.14285714285714,
+    "avg_processing_time": 7.491722294262478,
+    "confidence_distribution": {
+      "high": 14
+    },
+    "action_accuracy": {
+      "right": {
+        "correct": 2,
+        "total": 4,
+        "avg_score": 70.0
+      },
+      "up": {
+        "correct": 4,
+        "total": 4,
+        "avg_score": 100.0
+      },
+      "up-left": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "left": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "down-left": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "down": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "up-right": {
+        "correct": 0,
+        "total": 2,
+        "avg_score": 0.0
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "",
+        "expected": "right",
+        "actual": "up-left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "",
+        "expected": "right",
+        "actual": "down-right",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "",
+        "expected": "up-right",
+        "actual": "up-left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "",
+        "expected": "up-right",
+        "actual": "up-left",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test\\IMG_6108.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "up-left",
+      "confidence": "high",
+      "processing_time": 7.6967613697052,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone on top, which displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the screen of a smartphone mounted on the RC car.",
+        "arrow_direction": "up-left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6109.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 6.399290323257446,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone on top, which displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the screen of a phone mounted on the RC car, in the lower-left area.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6110.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 7.181078910827637,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone on it, which displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On a phone screen mounted on an RC car in the upper-left area of the table.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6111.jpg",
+      "prompt": "",
+      "expected_action": "up-left",
+      "actual_action": "up-left",
+      "confidence": "high",
+      "processing_time": 9.833886623382568,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a phone displaying a red arrow is on a white table.",
+        "arrow_found": true,
+        "arrow_location": "On a phone screen mounted on an RC car in the bottom-left of the image.",
+        "arrow_direction": "up-left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6112.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 6.727287530899048,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top, which is displaying a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen, which is mounted on the RC car in the center of the image.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6113.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 6.178467035293579,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top, displaying a large red arrow on its screen.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen, which is mounted on the RC car in the lower right.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6114.jpg",
+      "prompt": "",
+      "expected_action": "left",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 6.006788015365601,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top displays a large red arrow on its screen.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen mounted on the RC car, located in the center of the image.",
+        "arrow_direction": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6115.jpg",
+      "prompt": "",
+      "expected_action": "down-left",
+      "actual_action": "down-left",
+      "confidence": "high",
+      "processing_time": 6.353938102722168,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a phone on its back. The phone screen displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen, located in the bottom-left quadrant of the image.",
+        "arrow_direction": "down-left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6116.jpg",
+      "prompt": "",
+      "expected_action": "down",
+      "actual_action": "down",
+      "confidence": "high",
+      "processing_time": 8.17236328125,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top. The phone's screen displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On a phone screen mounted on an RC car in the bottom-right of the image.",
+        "arrow_direction": "down",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6117.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 11.566287517547607,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on a smartphone screen mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_location": "On a phone screen on an RC car in the bottom-right of the image.",
+        "arrow_direction": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6118.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "down-right",
+      "confidence": "high",
+      "processing_time": 6.626925468444824,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "An RC car with a phone on top is displaying a large red arrow on its screen.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen mounted on the RC car, upper-middle of the image.",
+        "arrow_direction": "down-right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6119.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 6.070422887802124,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top. The phone screen shows a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the smartphone screen, which is mounted on the RC car in the center-left.",
+        "arrow_direction": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6120.jpg",
+      "prompt": "",
+      "expected_action": "up-right",
+      "actual_action": "up-left",
+      "confidence": "high",
+      "processing_time": 7.27881121635437,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "A red arrow is displayed on a smartphone screen which is mounted on a small wheeled robot.",
+        "arrow_found": true,
+        "arrow_location": "On a phone screen on a robot in the upper-left quadrant of the image.",
+        "arrow_direction": "up-left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6121.jpg",
+      "prompt": "",
+      "expected_action": "up-right",
+      "actual_action": "up-left",
+      "confidence": "high",
+      "processing_time": 8.79180383682251,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "An RC car with a smartphone on top, which displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_location": "On the phone screen mounted on the RC car, in the center-right of the image.",
+        "arrow_direction": "up-left",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 03:17:39"
+}

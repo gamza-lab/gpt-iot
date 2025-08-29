@@ -1,0 +1,340 @@
+{
+  "test_info": {
+    "start_time": "20250829_032439",
+    "end_time": "20250829_032746",
+    "test_data_file": "test\\test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "gemini-2.5-pro",
+    "prompt_type": "arrow",
+    "system_prompt_length": 2399,
+    "full_system_prompt": "You are analyzing an image to detect and identify the direction of a RED ARROW that represents an RC car.\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)  \n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\n\n**STEP-BY-STEP ANALYSIS:**\n\n**STEP 1: LOCATE THE RED ARROW**\n- Find the RED ARROW on the phone screen attached to the RC car\n- The arrow should be clearly visible as a red colored arrow symbol\n- Ignore any other objects, just focus on the RED ARROW\n\n**STEP 2: IDENTIFY THE ARROW TIP**\n- Look at the RED ARROW carefully\n- Find which end is the POINTED TIP (sharp end)\n- Find which end is the TAIL (flat/wide end)\n- The POINTED TIP shows the direction\n\n**STEP 3: DETERMINE DIRECTION USING SCREEN COORDINATES**\nImagine the screen as a coordinate system:\n```\nup-left ↖    up ↑    up-right ↗\nleft ←       center      right →\ndown-left ↙  down ↓   down-right ↘\n```\n\nLook at where the POINTED TIP of the arrow points:\n- If tip points to TOP of screen → \"up\"\n- If tip points to BOTTOM of screen → \"down\"  \n- If tip points to LEFT side of screen → \"left\"\n- If tip points to RIGHT side of screen → \"right\"\n- If tip points to TOP-RIGHT area → \"up-right\"\n- If tip points to TOP-LEFT area → \"up-left\"\n- If tip points to BOTTOM-RIGHT area → \"down-right\"\n- If tip points to BOTTOM-LEFT area → \"down-left\"\n\n**STEP 4: DOUBLE-CHECK YOUR ANSWER**\n- Look at the arrow again\n- Confirm which direction the POINTED TIP faces\n- Make sure you're not confusing the tip with the tail\n\n**CRITICAL RULES:**\n1. The RED ARROW **IS** the RC car (not separate entities)\n2. Arrow's pointed tip = Where car will go if moving forward\n3. ALWAYS distinguish between tip (pointed) and tail (flat)\n4. Use the screen as your reference frame\n5. If arrow unclear → \"unclear\" for safety\n\n**OUTPUT (JSON only):**\n{\n  \"observation\": \"Brief description of what I see (max 100 chars)\",\n  \"arrow_found\": true/false,\n  \"arrow_tip_analysis\": \"Which direction does the POINTED TIP face? (max 80 chars)\",\n  \"arrow_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear\",\n  \"confidence\": \"high/medium/low\"\n}\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front  \n- Focus on the POINTED TIP, not the tail\n- Return ONLY the JSON object\n- Be very careful about tip vs tail direction"
+  },
+  "test_summary": {
+    "total_tests": 14,
+    "successful_tests": 9,
+    "failed_tests": 5,
+    "accuracy": 64.28571428571429,
+    "avg_score": 92.85714285714286,
+    "avg_processing_time": 8.127189738409859,
+    "confidence_distribution": {
+      "high": 14
+    },
+    "action_accuracy": {
+      "right": {
+        "correct": 3,
+        "total": 4,
+        "avg_score": 95.0
+      },
+      "up": {
+        "correct": 4,
+        "total": 4,
+        "avg_score": 100.0
+      },
+      "up-left": {
+        "correct": 0,
+        "total": 1,
+        "avg_score": 80.0
+      },
+      "left": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "down-left": {
+        "correct": 0,
+        "total": 1,
+        "avg_score": 80.0
+      },
+      "down": {
+        "correct": 1,
+        "total": 1,
+        "avg_score": 100.0
+      },
+      "up-right": {
+        "correct": 0,
+        "total": 2,
+        "avg_score": 80.0
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "",
+        "expected": "right",
+        "actual": "up-right",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "",
+        "expected": "up-left",
+        "actual": "up",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "",
+        "expected": "down-left",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "",
+        "expected": "up-right",
+        "actual": "up",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "",
+        "expected": "up-right",
+        "actual": "up",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test\\IMG_6108.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "up-right",
+      "confidence": "high",
+      "processing_time": 8.699268579483032,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone on its back, displaying a large red arrow.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is clearly facing the top-right corner of the phone screen.",
+        "arrow_direction": "up-right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6109.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 9.112138986587524,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone on its back, displaying a large red arrow.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing the top edge of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6110.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 8.089401960372925,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "An RC car on a white table has a phone mounted on it, which displays a large red arrow.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is clearly facing the top edge of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6111.jpg",
+      "prompt": "",
+      "expected_action": "up-left",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 8.11323094367981,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "An RC car is on a white table. A phone on the car displays a large, solid red arrow.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing directly towards the top of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6112.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 6.835340976715088,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is clearly facing the top of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6113.jpg",
+      "prompt": "",
+      "expected_action": "up",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 7.842231512069702,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the large red arrow is clearly facing the top edge of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6114.jpg",
+      "prompt": "",
+      "expected_action": "left",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 8.090100765228271,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing the left side of the screen.",
+        "arrow_direction": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6115.jpg",
+      "prompt": "",
+      "expected_action": "down-left",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.2798144817352295,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "A large red arrow is clearly visible on the phone screen mounted on the RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the left side of the screen.",
+        "arrow_direction": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6116.jpg",
+      "prompt": "",
+      "expected_action": "down",
+      "actual_action": "down",
+      "confidence": "high",
+      "processing_time": 7.989828824996948,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the large red arrow is facing the bottom of the phone screen.",
+        "arrow_direction": "down",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6117.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 9.752095222473145,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing the right side of the phone screen.",
+        "arrow_direction": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6118.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 8.81440258026123,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the right side of the phone screen.",
+        "arrow_direction": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6119.jpg",
+      "prompt": "",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 8.253626823425293,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "A large red arrow is displayed on the phone screen which is mounted on an RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing the right side of the phone screen.",
+        "arrow_direction": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6120.jpg",
+      "prompt": "",
+      "expected_action": "up-right",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 7.613955020904541,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "A large, solid red arrow is displayed on the phone screen attached to the RC car.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing the top edge of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test\\IMG_6121.jpg",
+      "prompt": "",
+      "expected_action": "up-right",
+      "actual_action": "up",
+      "confidence": "high",
+      "processing_time": 7.295219659805298,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "An RC car with a phone on top. The phone screen displays a large, clear red arrow.",
+        "arrow_found": true,
+        "arrow_tip_analysis": "The pointed tip of the red arrow is facing directly towards the top of the phone screen.",
+        "arrow_direction": "up",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 03:27:46"
+}
