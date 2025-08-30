@@ -42,7 +42,7 @@ import sys
 sys.path.append(str(Path(__file__).parent))
 
 from webcam.webcam import Webcam
-from llm.image_analyzer import LLMImageAnalyzer
+from llm.two_stage_analyzer import TwoStageAnalyzer
 from microbit.RCCarController import RCCarController
 
 # 로깅 설정 - 중요한 정보만 표시
@@ -148,6 +148,7 @@ current_reason = "초기화 중..."
 display_frame = None
 display_lock = threading.Lock()
 frame_queue = queue.Queue(maxsize=5)  # 프레임을 메인 스레드로 전달하기 위한 큐
+previous_frame = None  # 이전 프레임 저장용
 
 
 def update_display_info(action, reason, frame):
@@ -267,28 +268,21 @@ def draw_overlay(frame, action, reason):
             pass
 
         try:
-            # 이유 표시
-            max_chars = max(30, width // 10)
+            # Stage2 실제 reasoning 표시
+            max_chars = max(50, width // 6)
             if len(safe_reason) > max_chars:
-                reason_lines = [
-                    safe_reason[i : i + max_chars]
-                    for i in range(0, len(safe_reason), max_chars)
-                ]
+                display_text = safe_reason[:max_chars] + "..."
             else:
-                reason_lines = [safe_reason]
+                display_text = safe_reason
 
-            y_offset = 70
             font_size_small = max(16, min(24, width // 30))
-            for line in reason_lines[:2]:
-                if y_offset < height - 20:
-                    overlay_frame = put_korean_text(
-                        overlay_frame,
-                        f"Reason: {line}",
-                        (20, y_offset),
-                        font_size_small,
-                        (255, 255, 255),
-                    )
-                    y_offset += 30
+            overlay_frame = put_korean_text(
+                overlay_frame,
+                display_text,
+                (20, 70),
+                font_size_small,
+                (255, 255, 255),
+            )
         except:
             pass
 
@@ -401,161 +395,76 @@ def draw_overlay(frame, action, reason):
 async def analyze_and_control(analyzer, controller, frame, prompt):
     """이미지 분석 후 제어 명령을 반환"""
     try:
-        analysis_result = await analyzer.analyze(frame, prompt)
+        # 2단계 추론 분석 실행
+        analysis_result = analyzer.analyze_two_stage(frame, prompt)
+        
+        # 2단계 추론 결과 추출
+        action = analysis_result.get("action", "stop")
+        confidence = analysis_result.get("confidence", "low")
+        reason = analysis_result.get("reason", "")
+        arrow_direction = analysis_result.get("arrow_direction", "unclear")
+        total_time = analysis_result.get("total_time", 0)
 
-        try:
-            clean_result = analysis_result.strip()
-            if clean_result.startswith("```json"):
-                clean_result = clean_result[7:]
-            if clean_result.startswith("```"):
-                clean_result = clean_result[3:]
-            if clean_result.endswith("```"):
-                clean_result = clean_result[:-3]
-            clean_result = clean_result.strip()
-
-            analysis_data = json.loads(clean_result)
-            action = analysis_data.get("action", "stop")
-
-            # 새로운 8방향 시스템 프롬프트 형식에 맞게 추출
-            observation = analysis_data.get("observation", "")
-            arrow_analysis = analysis_data.get("arrow_analysis", "")
-            arrow_direction = analysis_data.get("arrow_direction", "unclear")
-            target_analysis = analysis_data.get("target_analysis", "")
-            target_relative_direction = analysis_data.get(
-                "target_relative_direction", "unclear"
-            )
-            angle_difference = analysis_data.get("angle_difference", "")
-            reasoning = analysis_data.get("reasoning", "")
-            confidence = analysis_data.get("confidence", "low")
-
-            # reason 설정
-            reason = reasoning if reasoning else "추론 정보 없음"
-
-            # 이전 형식과의 호환성을 위한 매핑
-            target_relative_position = target_relative_direction
-            rc_car_position = (
-                "차량 위치 확인됨" if arrow_direction != "unclear" else "unclear"
-            )
-            target_position = (
-                "목표물 위치 확인됨"
-                if target_relative_direction != "unclear"
-                else "unclear"
-            )
-
-            # 8방향 시스템 분석 로그
-            print(f"\n🧠 === 8방향 시스템 분석 결과 ===")
-            print(f"👀 관찰: {observation}")
-            print(f"🔍 화살표 분석: {arrow_analysis}")
-            print(f"🎯 화살표 방향 (8방향): {arrow_direction}")
-            print(f"📍 목표물 분석: {target_analysis}")
-            print(f"🔄 목표물 상대 방향 (8방향): {target_relative_direction}")
-            print(f"📐 각도 차이: {angle_difference}")
-            print(f"🧮 추론: {reasoning}")
-            print(f"💪 신뢰도: {confidence}")
-            print(f"=" * 70)
-            print(f"🚗 최종 행동: {action}")
-            print(f"💭 이유: {reason}")
-            print(f"=" * 70)
-
-            # 화살표 방향 검증 로그 추가
-            print(f"🔍 === 화살표 방향 상세 검증 ===")
-
-            # 화살표 분석 검증
-            if arrow_analysis:
-                if "tip" in arrow_analysis.lower() or "point" in arrow_analysis.lower():
-                    print(f"✅ 화살표 TIP 식별: 성공")
-                else:
-                    print(f"⚠️  화살표 TIP 식별: 불분명")
-                print(f"   📝 {arrow_analysis}")
-
-            # 최종 방향 검증 (8방향 시스템)
-            if arrow_direction == "unclear":
-                print(f"⚠️  화살표 인식 실패")
-                print(f"💡 문제점 진단:")
-                print(f"   1. 화살표가 실제로 보이지 않음")
-                print(f"   2. 화살표 크기가 너무 작음")
-                print(f"   3. 빨간색이 불분명함")
-                print(f"   4. 각도나 조명 문제")
-            elif arrow_direction in [
-                "up",
-                "down",
-                "left",
-                "right",
-                "up-left",
-                "up-right",
-                "down-left",
-                "down-right",
-            ]:
-                print(f"✅ 화살표 방향 인식 성공: {arrow_direction}")
-
-                # 신뢰도 기반 검증
-                if confidence == "high":
-                    print(f"✅ 높은 신뢰도로 방향 확정")
-                elif confidence == "medium":
-                    print(f"⚠️  중간 신뢰도 - 추가 확인 필요")
-                else:
-                    print(f"⚠️  낮은 신뢰도 - 재확인 권장")
-
-                # 목표물 상대 방향 검증
-                if target_relative_direction != "unclear":
-                    print(f"✅ 목표물 상대 방향: {target_relative_direction}")
-                    if angle_difference:
-                        print(f"📐 각도 차이 분석: {angle_difference}")
-                else:
-                    print(f"⚠️  목표물 상대 방향 불명확")
-
-                # 실제 이미지와 대조 도움말
-                print(f"💡 검증 방법:")
-                print(f"   1. RC카 위 빨간 화살표의 삼각형 끝(tip) 확인")
-                print(
-                    f"   2. 삼각형 끝이 실제로 {arrow_direction} 방향을 가리키는지 확인"
-                )
-                print(
-                    f"   3. 목표물이 RC카로부터 {target_relative_direction} 방향에 있는지 확인"
-                )
-                print(f"   4. 선택된 행동 '{action}'이 적절한지 확인")
+        # 추론 과정 상세 출력
+        print(f"\n🧠 === AI 추론 과정 ({total_time:.2f}초) ===")
+        
+        # Stage 1 결과
+        stage1_result = analysis_result.get("stage1_result", {})
+        stage1_time = analysis_result.get("stage1_time", 0)
+        print(f"🎯 화살표 인식 ({stage1_time:.2f}초)")
+        print(f"   결과: {arrow_direction}")
+        if stage1_result.get("confidence"):
+            print(f"   신뢰도: {stage1_result.get('confidence', 'unknown')}")
+        
+        # Stage 2 결과  
+        stage2_result = analysis_result.get("stage2_result", {})
+        stage2_time = analysis_result.get("stage2_time", 0)
+        original_action = analysis_result.get("original_action", action)
+        print(f"🚗 행동 결정 ({stage2_time:.2f}초)")
+        print(f"   결과: {original_action}")
+        if original_action != action:
+            print(f"   후처리: {original_action} → {action}")
+        print(f"   신뢰도: {confidence}")
+        
+        # 추론 이유 출력 및 디버깅
+        stage2_reason = stage2_result.get("reason", "")
+        print(f"🔍 디버그 - stage2_result 내용:")
+        for key, value in stage2_result.items():
+            if isinstance(value, str) and len(value) > 0:
+                print(f"   {key}: {value[:100]}...")
+        
+        if reason and reason != "no reason" and reason.strip():
+            if "불명확한 판단" in reason:
+                print(f"⚠️ {reason}")
             else:
-                print(f"❌ 잘못된 방향 형식: {arrow_direction}")
-                print(
-                    f"⚠️  8방향 중 하나여야 함: up, down, left, right, up-left, up-right, down-left, down-right"
-                )
+                print(f"💭 AI 판단: {reason}")
+        elif stage2_reason and stage2_reason.strip():
+            print(f"💭 AI 판단: {stage2_reason}")
+        
+        print("-" * 50)
 
-            print(f"=" * 70)
-
-            # 요약 정보 로깅
-            main_logger.info(f"🎯 종합 결론:")
-            main_logger.info(f"   RC카 위치: {rc_car_position}")
-            main_logger.info(f"   목표 화면위치: {target_position}")
-            main_logger.info(f"   화살표 방향: {arrow_direction}")
-            main_logger.info(f"   방향 관계: {target_relative_position}")
-            main_logger.info(f"   선택된 행동: {action}")
-
-            # 상세 이유 생성 (종합 정보 포함)
-            detailed_reason = f"{reason} | RC위치:{rc_car_position} | 화살표:{arrow_direction} | 관계:{target_relative_position}"
-
-            update_display_info(action, detailed_reason, frame)
-            main_logger.info(f"🤖 최종 결과: {action} (이유: {reason})")
-            return action, confidence
-        except json.JSONDecodeError as e:
-            # OpenAI API 거부 응답 체크
-            if "I'm sorry, I can't assist" in analysis_result:
-                reason = "OpenAI API 거부 - 콘텐츠 정책 위반 가능성"
-                main_logger.error(f"🚨 OpenAI API 거부: {analysis_result}")
-                print(f"🚨 OpenAI API가 분석을 거부했습니다: {analysis_result}")
-                print("💡 해결 방법: 1) 이미지 확인 2) 프롬프트 단순화 3) API 키 확인")
+        # stage2 결과에서 실제 reasoning 추출
+        print(stage2_result)
+        stage2_output = stage2_result.get("reason", "")
+        if not stage2_output or stage2_output == "no reason":
+            # stage2_result 전체에서 다른 필드들 확인
+            for key in ["reasoning", "analysis", "explanation", "thought"]:
+                if stage2_result.get(key):
+                    stage2_output = stage2_result.get(key)
+                    break
             else:
-                reason = f"JSON 파싱 실패 - 응답: {analysis_result[:100]}..."
-                main_logger.error(f"❌ JSON 파싱 오류: {e}")
-                main_logger.error(f"   원본 응답: {analysis_result}")
-
-            update_display_info("stop", reason, frame)
-            main_logger.info(f"🤖 분석 결과: stop (이유: {reason})")
-            return "stop", "low"
+                stage2_output = f"화살표: {arrow_direction} → 액션: {action}"
+        
+        main_logger.info(f"🤖 최종 결과: {action} (이유: {stage2_output})")
+        update_display_info(action, stage2_output, frame)
+        
+        return action, confidence
     except Exception as e:
-        reason = f"분석 에러 - {str(e)[:50]}..."
+        reason = f"분석 에러: {str(e)}"
+        print(f"❌ 분석 실패: {reason}")
+        main_logger.error(f"분석 오류: {e}")
         update_display_info("stop", reason, frame)
-        main_logger.info(f"🤖 분석 결과: stop (이유: {reason})")
-        return "stop"
+        return "stop", "low"
 
 
 def process_gui_events():
@@ -600,7 +509,13 @@ async def main():
 
     # 초기화
     webcam = Webcam()
-    analyzer = LLMImageAnalyzer()
+    
+    print("✅ 2단계 추론 분석기 사용 (gemini-2.5-pro + gemini-2.0-flash)")
+    analyzer = TwoStageAnalyzer(
+        stage1_model="gemini-2.5-pro",  # 화살표 방향 분석
+        stage2_model="gemini-2.0-flash"  # 액션 결정
+    )
+    
     controller = RCCarController()
 
     # 마이크로비트 연결
@@ -681,8 +596,7 @@ async def main():
     print("🚗 순차적 자율 주행을 시작합니다... (Ctrl+C로 종료)")
     print("-" * 50)
 
-    consecutive_stops = 0  # 연속 정지 카운터
-    max_consecutive_stops = 3  # 최대 연속 정지 횟수
+    global previous_frame
 
     try:
         while True:
@@ -695,33 +609,45 @@ async def main():
                 await asyncio.sleep(1)
                 continue
 
-            # 2. 이미지 분석
+            # 2. 목적지 도달 여부 확인 (3번째 프레임부터)
+            if previous_frame is not None:
+                destination_check = analyzer.check_destination_reached(
+                    previous_frame, frame, user_prompt
+                )
+                
+                if destination_check.get("destination_reached", False):
+                    confidence_level = destination_check.get("confidence", "low")
+                    reason = destination_check.get("reason", "목적지 도달")
+                    
+                    # 매우 느슨한 종료 조건: 어떤 신뢰도든 도달했다고 판단되면 종료
+                    print(f"🎯 목적지 도달 완료! (신뢰도: {confidence_level})")
+                    print(f"📝 이유: {reason}")
+                    print("🏁 자율 주행을 완료합니다.")
+                    break
+                else:
+                    confidence_level = destination_check.get("confidence", "low")
+                    reason = destination_check.get("reason", "목적지 미도달")
+                    print(f"🚗 목적지 미도달 (신뢰도: {confidence_level})")
+                    print(f"   이유: {reason}")
+                    print("🚗 주행을 계속합니다...")
+
+            # 3. 이미지 분석
             action, confidence = await analyze_and_control(
                 analyzer, controller, frame, user_prompt
             )
 
-            # 방향 추적 업데이트
-            analyzer.update_movement_history(action)
+            # 4. 이전 프레임 업데이트
+            previous_frame = frame.copy()
 
-            # 3. GUI 이벤트 처리 (메인 스레드에서)
+            # 5. GUI 이벤트 처리 (메인 스레드에서)
             if gui_mode and GUI_AVAILABLE:
                 if not process_gui_events():
                     print("🛑 GUI 창이 닫혔습니다.")
                     break
 
-            # 4. 연속 정지 감지 및 처리
-            if action == "stop":
-                consecutive_stops += 1
-                if consecutive_stops >= max_consecutive_stops:
-                    print(
-                        f"🎯 목표 달성! {consecutive_stops}번 연속 정지로 목표에 도달한 것으로 판단됩니다."
-                    )
-                    print("🏁 주행을 완료합니다.")
-                    break
-            else:
-                consecutive_stops = 0  # 다른 동작이면 카운터 리셋
+            # 6. (연속 정지 로직 제거됨)
 
-            # 5. 분석 결과에 따라 이동
+            # 7. 분석 결과에 따라 이동
             command_number = COMMAND_TO_NUMBER.get(action)
             if command_number is not None:
                 main_logger.info(f"📟 이동 명령 전송: {command_number} ({action})")
@@ -730,7 +656,7 @@ async def main():
                 main_logger.info(f"⚠️ 알 수 없는 행동 '{action}' 수신. 정지합니다.")
                 controller.send_command("0")
 
-            # 6. 신뢰도에 따른 동작 시간 조절
+            # 8. 신뢰도에 따른 동작 시간 조절
             if confidence == "high":
                 move_duration = 1.2  # 확실할 때는 더 길게
             elif confidence == "medium":

@@ -1,0 +1,4047 @@
+{
+  "test_info": {
+    "test_type": "improved_ensemble",
+    "timestamp": "20250829_194623",
+    "total_cases": 40,
+    "ensemble_accuracy": 0.45,
+    "ensemble_avg_score": 0.73
+  },
+  "individual_performance": {
+    "gemini-2.5-pro": {
+      "accuracy": 0.45,
+      "avg_score": 0.7100000000000001,
+      "total_cases": 40
+    },
+    "gemini-2.0-flash": {
+      "accuracy": 0.425,
+      "avg_score": 0.645,
+      "total_cases": 40
+    },
+    "gemini-2.5-flash": {
+      "accuracy": 0.375,
+      "avg_score": 0.6950000000000001,
+      "total_cases": 40
+    }
+  },
+  "method_statistics": {
+    "majority_specialist": {
+      "count": 4,
+      "percentage": 0.1,
+      "accuracy": 0.5,
+      "avg_score": 0.7
+    },
+    "best_reliability": {
+      "count": 14,
+      "percentage": 0.35,
+      "accuracy": 0.42857142857142855,
+      "avg_score": 0.8285714285714285
+    },
+    "majority_best": {
+      "count": 9,
+      "percentage": 0.225,
+      "accuracy": 0.5555555555555556,
+      "avg_score": 0.8222222222222223
+    },
+    "tiebreak_reliability": {
+      "count": 6,
+      "percentage": 0.15,
+      "accuracy": 0.16666666666666666,
+      "avg_score": 0.3
+    },
+    "action_majority": {
+      "count": 3,
+      "percentage": 0.075,
+      "accuracy": 0.3333333333333333,
+      "avg_score": 0.6
+    },
+    "specialist": {
+      "count": 4,
+      "percentage": 0.1,
+      "accuracy": 0.75,
+      "avg_score": 0.95
+    }
+  },
+  "improvement_analysis": {
+    "better_than_individual": 0,
+    "equal_to_individual": 27,
+    "worse_than_individual": 13,
+    "improvement_rate": 0.675
+  },
+  "detailed_results": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "actual_arrow": "right",
+      "expected_action": "left-backward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.0,
+      "reason": "다수결 방향 up-left의 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_specialist",
+        "arrow_direction": "up-left",
+        "specialist_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up-left": 2,
+          "right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6108.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 9.521143913269043,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the center-right of the frame. The target blue star is on a paper to the left.",
+              "arrow_analysis": "The red arrow is on the phone, pointing towards the top-left corner.",
+              "arrow_direction": "up-left",
+              "target_analysis": "The blue star is on a piece of paper to the left of the RC car.",
+              "target_relative_direction": "left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up-left and the target is to the left. A 'left-forward' action will turn the car towards the target while moving closer.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6108.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 4.933938503265381,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone display. Blue star target to the left.",
+              "arrow_analysis": "Arrow is on the RC car, pointing to the right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue star is on a paper to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points right, target is left. Need to move backward to reach the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6108.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 7.252907752990723,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on screen is on a white table, blue star target is to its left.",
+              "arrow_analysis": "RC car is in the middle-right. Red arrow on phone points towards the top-left.",
+              "arrow_direction": "up-left",
+              "target_analysis": "Blue star is on a paper in the middle-left of the screen.",
+              "target_relative_direction": "left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up-left, target is left. To move towards the target, the car needs to turn slightly left while moving forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "actual_arrow": "up",
+      "expected_action": "left",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 9.785348653793335,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the lower center of a white table. The target blue star is to the left.",
+              "arrow_analysis": "The red arrow is on the car, pointing towards the top of the screen.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper to the middle-left of the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-left. The car needs to turn left while moving forward to align with the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 3.9033637046813965,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue star target to the left.",
+              "arrow_analysis": "Arrow is on the RC car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is located to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 5.199658155441284,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow pointing up, blue star target in the top-left.",
+              "arrow_analysis": "RC car is in the lower-middle-left. Red arrow on phone points directly up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is on a paper in the top-left corner of the screen.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. A 45-degree turn left is needed to align, then move forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "actual_arrow": "up",
+      "expected_action": "right",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 11.55203914642334,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the lower-left, with a blue square target in the lower-right.",
+              "arrow_analysis": "The red arrow is on the phone, located in the lower-left of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue square is on a paper in the lower-right of the image.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points up, but the target is down-right. The car needs to turn right and reverse to face the target.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 4.1072611808776855,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone, blue square target.",
+              "arrow_analysis": "Arrow is near the bottom, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is to the right and slightly down.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points up, target is down-right, so move right-backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 6.310845613479614,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow facing up. Blue square target is bottom-right.",
+              "arrow_analysis": "RC car is center-left, red arrow on phone points upwards.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square on paper, located in the bottom-right.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points UP. Target is DOWN-RIGHT relative to the car. To reach it, the car needs to turn right and move backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "actual_arrow": "up",
+      "expected_action": "forward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 8.822115659713745,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the lower center, with three shapes on the table. The target is the blue triangle.",
+              "arrow_analysis": "The red arrow is on the car's screen, pointing towards the top of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a piece of paper in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-right. The car needs to turn slightly right while moving forward to reach the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 3.609241008758545,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone display. Blue triangle target is present.",
+              "arrow_analysis": "Arrow is on the RC car, pointing upwards on the screen.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle located at the top-right of the screen.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. Need to turn right and move forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6109.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 5.940490245819092,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow pointing up, blue triangle in the top-right corner of the table.",
+              "arrow_analysis": "RC car is center-bottom, red arrow on its screen points directly up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located in the top-right corner of the table.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. To move towards the target, the car needs to turn slightly right and move forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "actual_arrow": "up",
+      "expected_action": "backward",
+      "ensemble_action": "left-backward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 1,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 12.15994119644165,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the top-left. The target blue star is to the left of the car.",
+              "arrow_analysis": "The red arrow on the phone is in the top-left, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper to the left and slightly down from the car.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points up, but the target is down-left. The car needs to turn counter-clockwise while reversing to face the target.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 5.099236726760864,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone. Blue star target is to the left of the car.",
+              "arrow_analysis": "Red arrow on phone, mounted on RC car. Arrow points up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star on paper, located to the left of the RC car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target, then move forward.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": null,
+            "confidence": null,
+            "processing_time": null,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": null
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "actual_arrow": "up",
+      "expected_action": "right-backward",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 1.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 10.868257999420166,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the upper-left, with three shapes on the table. The target is the blue square.",
+              "arrow_analysis": "The red arrow is on the phone, in the upper-left of the frame.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue square is on a piece of paper in the bottom-right of the frame.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points up, but the target is down-right. The car must turn right and move backward to approach the target.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 4.021590232849121,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone, blue square target.",
+              "arrow_analysis": "Arrow is on the left side of the table, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is on the bottom right of the table.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points up, target is down-right, so move right-backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 5.592562675476074,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is top-left, blue square target is bottom-right.",
+              "arrow_analysis": "RC car is in the top-left, phone screen shows a red arrow pointing upwards.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is on a paper in the bottom-right corner of the table.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points up (↑), target is down-right (↘). To move towards the target, the car needs to turn right and move backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "actual_arrow": "up",
+      "expected_action": "right-forward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 1.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 10.086650848388672,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the upper-left area. The target blue triangle is in the upper-right.",
+              "arrow_analysis": "The red arrow is on the phone screen, located in the upper-left.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a paper in the upper-right corner.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-right. The car needs to turn slightly right while moving forward to reach the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 3.9353177547454834,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top, blue triangle target is visible.",
+              "arrow_analysis": "Arrow is on the left side of the image, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located on the top right of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right, so move right-forward to align with the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6110.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 8.855019330978394,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is top-left, facing up. Blue triangle target is top-right.",
+              "arrow_analysis": "RC car is in the top-left, red arrow on phone points directly up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is on a paper in the top-right corner of the table.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow faces up (↑), target is up-right (↗). To align, turn slightly right while moving forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "actual_arrow": "up-left",
+      "expected_action": "forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 133.73554158210754,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom-left corner. The target blue star is in the top-left corner.",
+              "arrow_analysis": "The red arrow on the car's screen is in the bottom-left, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper in the top-left of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-left. The car needs to turn left while moving forward to approach the star.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 4.404731035232544,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Target is blue star.",
+              "arrow_analysis": "Arrow (car) is in bottom-left, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is in top-left.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. Need to move left-forward to reach the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 5.524291515350342,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow pointing up. Blue star target is in the top-left.",
+              "arrow_analysis": "RC car is in the bottom-left, red arrow on phone points towards the top edge.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is on a paper in the top-left corner of the table.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. To align, turn slightly left while moving forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "actual_arrow": "up-left",
+      "expected_action": "right-backward",
+      "ensemble_action": "right",
+      "ensemble_score": 0.8,
+      "reason": "다수결 방향 up에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up": 2,
+          "up-left": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 11.898227214813232,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom-left, with three shapes on the table. The target is the blue square.",
+              "arrow_analysis": "The red arrow is on the phone screen, located in the bottom-left of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue square is on a piece of paper in the bottom-right of the image.",
+              "target_relative_direction": "right",
+              "angle_difference": "90°",
+              "reasoning": "The arrow points up, but the target is to the right. The car needs to make a 90-degree turn to the right to face the target.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 4.062865495681763,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone display. Target is a blue square.",
+              "arrow_analysis": "Arrow is on the left side, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is on the right side, down from the car.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points up, target is down-right, so action is right-backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 10.179434776306152,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) in bottom-left, blue square target in bottom-right.",
+              "arrow_analysis": "RC car in bottom-left, phone screen shows red arrow pointing up, car faces up-left.",
+              "arrow_direction": "up-left",
+              "target_analysis": "Blue square target is in the bottom-right quadrant.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "180°",
+              "reasoning": "Car faces up-left (↖), target is down-right (↘). Target is directly behind the car, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "actual_arrow": "up-left",
+      "expected_action": "right",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.8,
+      "reason": "다수결 방향 up에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up": 2,
+          "up-right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 10.12288761138916,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the bottom-left, with a blue star to its left, a blue square to its right, and the target blue triangle in the top-right.",
+              "arrow_analysis": "The red arrow is on the phone screen, located in the bottom-left of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a piece of paper in the top-right corner.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-right. The car needs to turn right while moving forward to approach the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 4.803879022598267,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Target is blue triangle.",
+              "arrow_analysis": "Arrow is on the left side, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located at the top-right of the screen.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. Need to turn right and move forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6111.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 6.700066328048706,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) in bottom-left, blue triangle target in top-right.",
+              "arrow_analysis": "RC car is in the bottom-left. The red arrow on its screen points towards the top-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue triangle is located in the top-right corner of the table.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points up-right, target is up-right relative to the car. Car is already aligned with the target.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "actual_arrow": "up",
+      "expected_action": "left",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 9.123537302017212,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the center with a blue star to the left, a blue triangle above, and a blue square below.",
+              "arrow_analysis": "The red arrow is on the phone screen, pointing towards the top of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper to the left and slightly up from the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, but the target is up-left. The car needs to turn left while moving forward to approach the star.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 3.579908609390259,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "The RC car (red arrow) is facing up. The blue star is to the left of the car.",
+              "arrow_analysis": "Arrow is in the center, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is on the left side of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 10.841918706893921,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow pointing up, blue star target is to the up-left.",
+              "arrow_analysis": "RC car is in the center-top, red arrow on phone points directly up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is on a paper to the left and slightly above the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. To align, turn left and move forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "actual_arrow": "up",
+      "expected_action": "backward",
+      "ensemble_action": "backward",
+      "ensemble_score": 1.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 9.75458550453186,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the center of the frame. The target blue square is at the bottom.",
+              "arrow_analysis": "The red arrow on the phone is in the center, pointing towards the top.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue square is on a piece of paper at the bottom of the screen.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "The arrow points up, but the target is down. The car needs to move in the opposite direction of where it's facing, so the action is backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.5570125579833984,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Target is blue square below.",
+              "arrow_analysis": "Arrow is on the car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 5.954749345779419,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue square target is directly below the car.",
+              "arrow_analysis": "RC car is in the center. The red arrow on its screen points directly UP.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue square is located at the bottom-center of the screen.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "The car (arrow) points UP, but the target (blue square) is DOWN. To reach the target, the car must move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "actual_arrow": "up",
+      "expected_action": "right-forward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 1.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 9.575685501098633,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the center, with a blue triangle target in the upper right.",
+              "arrow_analysis": "The red arrow is on the phone screen, pointing towards the top edge.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a piece of paper in the upper-right.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. The car needs to turn slightly right while moving forward to reach the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 4.022592782974243,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue triangle target is located up and to the right.",
+              "arrow_analysis": "Arrow is on the car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located up and to the right of the car.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right, so move right-forward to align with the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6112.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 4.348372936248779,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow pointing up. Blue triangle is in the top-right.",
+              "arrow_analysis": "The RC car is in the center-left, facing directly upwards.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is located in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. To move towards the target, the car needs to turn slightly right while moving forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "actual_arrow": "up",
+      "expected_action": "left-forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 1.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 10.679748058319092,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom right. The target blue star is in the top left, past a gray object.",
+              "arrow_analysis": "The red arrow is on the phone screen, in the bottom-right of the frame.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper in the top-left corner of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, but the target blue star is up-left. The car must turn left while moving forward to head towards the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-forward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 3.695344924926758,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top, blue star target to the left.",
+              "arrow_analysis": "Arrow is on the RC car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 6.621214151382446,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) in bottom-right, blue star target in top-left.",
+              "arrow_analysis": "RC car is in the bottom-right, red arrow on phone points up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star on paper in the top-left.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. To reach the target, turn left and move forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "actual_arrow": "up",
+      "expected_action": "left-backward",
+      "ensemble_action": "backward",
+      "ensemble_score": 0.8,
+      "reason": "다수결 방향 up에서 최고 신뢰도 gemini-2.0-flash 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.0-flash",
+        "direction_votes": {
+          "up-left": 1,
+          "up": 2
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 13.675349235534668,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is on the right side of the table, with several shapes on paper around it.",
+              "arrow_analysis": "The red arrow on the phone screen is in the bottom-right, pointing up-left.",
+              "arrow_direction": "up-left",
+              "target_analysis": "The blue square is on a paper in the bottom-left of the view.",
+              "target_relative_direction": "left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up-left, and the target is to the left. The car needs to turn counter-clockwise to align with the target, so left-forward is the correct action.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.701078176498413,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen, blue square target below.",
+              "arrow_analysis": "Arrow on phone screen, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 9.157934427261353,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen, blue square target on white table.",
+              "arrow_analysis": "RC car is in the bottom-right, phone screen shows a red arrow.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is on a paper in the bottom-left of the frame.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up. Target (blue square) is to the left of the car. Car needs to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "actual_arrow": "up",
+      "expected_action": "forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.8,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 9.034694194793701,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom right. The target blue triangle is at the top center.",
+              "arrow_analysis": "The red arrow is on the phone screen, in the bottom right of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a piece of paper at the top center of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, but the target is up-left. The car needs to turn left while moving forward to align with the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 3.7312958240509033,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue triangle target is visible.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located above the car.",
+              "target_relative_direction": "up",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points up, target is up. Move forward to reach the target.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6113.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 6.318613290786743,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in bottom-right, facing up. Blue triangle target in top-right.",
+              "arrow_analysis": "RC car is in the bottom-right. The red arrow on its screen points up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is on a paper in the top-right of the scene.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Car faces up. Target is up-right relative to the car. To reach it, the car needs to move right-forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "actual_arrow": "left",
+      "expected_action": "right-forward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 left의 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_specialist",
+        "arrow_direction": "left",
+        "specialist_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "left": 2,
+          "up-right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 10.729977130889893,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the center of the frame. The target, a blue star, is in the top-left corner.",
+              "arrow_analysis": "The red arrow on the phone screen is pointing towards the left edge.",
+              "arrow_direction": "left",
+              "target_analysis": "The blue star is on a piece of paper in the upper-left of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points left, but the target is up-left. The car needs to turn slightly to its right while moving forward. The correct action is right-forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 3.81947660446167,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue star target is to the left.",
+              "arrow_analysis": "Red arrow on phone screen, pointing up-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue star target is located to the left of the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up-right, target is up-left, so turn left-forward to align with the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 6.661018371582031,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on white table, blue star top-left, blue triangle top-right, blue square bottom-left.",
+              "arrow_analysis": "RC car is middle-right, red arrow on phone screen points left.",
+              "arrow_direction": "left",
+              "target_analysis": "Blue star is on a paper in the top-left corner.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points left, target is up-left. To align, car needs to turn 45 degrees clockwise and move forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "actual_arrow": "left",
+      "expected_action": "forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.8,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 left-forward 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "left-forward",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "left-forward": 1,
+          "backward": 1,
+          "forward": 1
+        },
+        "tied_actions": [
+          "left-forward",
+          "backward",
+          "forward"
+        ],
+        "filtered_unclear": 0,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 9.952079772949219,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the center-right, with three blue shapes on paper around it.",
+              "arrow_analysis": "The red arrow on the car's screen is pointing towards the left edge.",
+              "arrow_direction": "left",
+              "target_analysis": "The blue square is on a paper in the bottom-left of the image.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points left, target is down-left. The car needs to turn its front slightly towards the target and move forward. The correct action is left-forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "forward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.9341909885406494,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue square target below.",
+              "arrow_analysis": "Arrow on RC car, pointing up-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue square located down-left of the car.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up-right, target is down-left, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-left",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "forward",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 6.345885753631592,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on screen. Blue square, star, and triangle on white table.",
+              "arrow_analysis": "RC car is mid-right. Red arrow on screen points towards bottom-left.",
+              "arrow_direction": "down-left",
+              "target_analysis": "Blue square is in the bottom-left of the image.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points down-left, target is down-left from car. Car is already facing the target directly.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "actual_arrow": "left",
+      "expected_action": "right-backward",
+      "ensemble_action": "right",
+      "ensemble_score": 0.8,
+      "reason": "액션 다수결로 right 선택 (2표)",
+      "details": {
+        "method": "action_majority",
+        "selected_action": "right",
+        "action_votes": {
+          "right": 2,
+          "left-forward": 1
+        },
+        "filtered_unclear": 0,
+        "tied": false
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-backward",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 10.79999828338623,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car in the center of a white table with three paper drawings: a star, a square, and a triangle.",
+              "arrow_analysis": "The red arrow is on the car's screen, located in the center of the image.",
+              "arrow_direction": "left",
+              "target_analysis": "The blue triangle is on a piece of paper in the upper area of the image.",
+              "target_relative_direction": "up",
+              "angle_difference": "90°",
+              "reasoning": "The arrow points left, but the target is up. The car must turn right to align its front with the target.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 4.1711907386779785,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top, blue triangle target is located at the top of the image.",
+              "arrow_analysis": "Arrow is on the RC car, pointing towards the top-right corner.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue triangle is located at the top of the image.",
+              "target_relative_direction": "up",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up-right, target is up, so need to turn left slightly and move forward. Action: left-forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6114.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-backward",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 6.252582311630249,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on screen. Blue triangle target in top-right. Blue star top-left. Blue square bottom-left.",
+              "arrow_analysis": "RC car is middle-right. Red arrow on phone points towards top-left.",
+              "arrow_direction": "up-left",
+              "target_analysis": "Blue triangle on paper is in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up-left, target is up-right. A 90-degree clockwise turn is needed to face the target.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "actual_arrow": "down-left",
+      "expected_action": "right-backward",
+      "ensemble_action": "forward",
+      "ensemble_score": 0.0,
+      "reason": "다수결 방향 left에서 최고 신뢰도 gemini-2.0-flash 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "left",
+        "selected_model": "gemini-2.0-flash",
+        "direction_votes": {
+          "down-left": 1,
+          "left": 2
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 10.702396154403687,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom-left corner. The target blue star is in the upper-left.",
+              "arrow_analysis": "The red arrow is on the phone, located in the bottom-left of the image.",
+              "arrow_direction": "down-left",
+              "target_analysis": "The blue star is on a paper in the upper-left quadrant of the view.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "90°",
+              "reasoning": "The arrow points down-left (↙) and the target is up-left (↖). The car needs to turn right to face the target.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 3.844237804412842,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with a red arrow on the phone screen. Blue star target is visible.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing left.",
+              "arrow_direction": "left",
+              "target_analysis": "Blue star is located to the top-left of the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points left, target is up-left. Move forward to align with the target.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 7.763320207595825,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is in bottom-left, facing left. Blue star target is in top-left.",
+              "arrow_analysis": "RC car is in bottom-left, the red arrow on its screen points left.",
+              "arrow_direction": "left",
+              "target_analysis": "Blue star target is on a paper in the top-left of the screen.",
+              "target_relative_direction": "up",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points left, target is up. To align the car's front with the target, a 90-degree right turn is needed.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "actual_arrow": "down-left",
+      "expected_action": "left-backward",
+      "ensemble_action": "left-backward",
+      "ensemble_score": 1.0,
+      "reason": "액션 다수결로 left-backward 선택 (2표)",
+      "details": {
+        "method": "action_majority",
+        "selected_action": "left-backward",
+        "action_votes": {
+          "left-backward": 2
+        },
+        "filtered_unclear": 1,
+        "tied": false
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 12.480076551437378,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom-left. The target blue square is in the bottom-center.",
+              "arrow_analysis": "The red arrow is on the phone screen, in the bottom-left of the frame.",
+              "arrow_direction": "down-left",
+              "target_analysis": "The blue square is on a white paper in the bottom-center of the view.",
+              "target_relative_direction": "right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points down-left (↙), but the target is to the right (→). The car must turn significantly. The table maps this to 'left-backward'.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 3.5601210594177246,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue square target below.",
+              "arrow_analysis": "Arrow on car points left.",
+              "arrow_direction": "left",
+              "target_analysis": "Blue square is located below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points left, target is down. Need to turn left-backward to align with target.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "left-backward",
+            "actual_action": null,
+            "confidence": null,
+            "processing_time": null,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": null
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "actual_arrow": "down-left",
+      "expected_action": "backward",
+      "ensemble_action": "backward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 down-left의 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_specialist",
+        "arrow_direction": "down-left",
+        "specialist_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "down-left": 2,
+          "left": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 12.37417721748352,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the bottom-left. The target blue triangle is in the top-right.",
+              "arrow_analysis": "The red arrow is on the phone, in the bottom-left of the frame.",
+              "arrow_direction": "down-left",
+              "target_analysis": "The blue triangle is on a paper in the top-right of the frame.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points down-left, target is up-right. These are opposite directions. Moving backward will move the car directly towards the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 4.170624494552612,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue triangle target is top right.",
+              "arrow_analysis": "Arrow is on the bottom left of the image, pointing left.",
+              "arrow_direction": "left",
+              "target_analysis": "Blue triangle is on the top right of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points left, target is up-right. Need to turn right and move backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6115.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 5.214756011962891,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is bottom-left, blue triangle target is top-right.",
+              "arrow_analysis": "RC car is bottom-left. Red arrow on screen points towards bottom-left.",
+              "arrow_direction": "down-left",
+              "target_analysis": "Blue triangle is in the top-right corner of the screen.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points down-left, target is up-right. These are opposite directions, so the car should move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "actual_arrow": "down",
+      "expected_action": "right-backward",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 1.0,
+      "reason": "down 방향 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "specialist",
+        "arrow_direction": "down",
+        "specialist_model": "gemini-2.5-pro",
+        "filtered_unclear": 1,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 13.55048942565918,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is at the bottom-right. The target blue star is at the top-left.",
+              "arrow_analysis": "The red arrow on the phone is in the bottom-right, pointing down.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue star is on a piece of paper in the top-left corner.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points down, target is up-left. The car needs to turn clockwise while reversing to align towards the target. The correct action is right-backward.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 4.1456217765808105,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with a red arrow on the phone screen. The target is a blue star.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing down.",
+              "arrow_direction": "down",
+              "target_analysis": "Blue star is located up and left of the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points down, target is up-left. Need to turn right-backward to align with the target.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": null,
+            "confidence": null,
+            "processing_time": null,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": null
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "actual_arrow": "down",
+      "expected_action": "right",
+      "ensemble_action": "right",
+      "ensemble_score": 1.0,
+      "reason": "down 방향 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "specialist",
+        "arrow_direction": "down",
+        "specialist_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 11.778833866119385,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on a white table with several blue shapes. The target is the blue square.",
+              "arrow_analysis": "The red arrow is on the phone, located in the bottom-right of the image.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue square is on a piece of paper in the bottom-left of the image.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "The arrow points down, and the target is to the left. The car must turn its body to the right to align its front with the target.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 3.861478328704834,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue square target below.",
+              "arrow_analysis": "Arrow is on the car, pointing down.",
+              "arrow_direction": "down",
+              "target_analysis": "Blue square is below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points down, target is down, so move forward.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 5.49276876449585,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car at bottom-right, blue square target at bottom-left. Star top-left, triangle top-right.",
+              "arrow_analysis": "RC car is at bottom-right. Red arrow on its screen points directly down.",
+              "arrow_direction": "down",
+              "target_analysis": "Blue square is on a paper in the bottom-left corner of the table.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points down, target is left. To reach the target, the car needs to turn right 90 degrees.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "actual_arrow": "down",
+      "expected_action": "backward",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 0.8,
+      "reason": "down 방향 전문가 gemini-2.5-pro 선택",
+      "details": {
+        "method": "specialist",
+        "arrow_direction": "down",
+        "specialist_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 12.123754024505615,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car is at the bottom right. The target blue triangle is at the top center of the image.",
+              "arrow_analysis": "The red arrow is on the phone screen, in the bottom right of the frame.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue triangle is on a piece of paper at the top center of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points down, but the target is up-left. The car must reverse and turn to face the target. 'right-backward' achieves this.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.6856627464294434,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone display. Blue triangle target is at top of the image.",
+              "arrow_analysis": "Red arrow on phone screen, pointing down.",
+              "arrow_direction": "down",
+              "target_analysis": "Blue triangle at the top of the image.",
+              "target_relative_direction": "up",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points down, target is up, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6116.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 5.083221912384033,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) at bottom-right, blue triangle target at top-right, blue star at top-left, blue square at bottom-left.",
+              "arrow_analysis": "The RC car is at the bottom-right. The red arrow on its screen points directly downwards.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue triangle is located at the top-right of the screen.",
+              "target_relative_direction": "up",
+              "angle_difference": "180°",
+              "reasoning": "The car's front (arrow) points 'down'. The target (blue triangle) is 'up' relative to the car. These are opposite directions, so the car needs to move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "actual_arrow": "right",
+      "expected_action": "backward",
+      "ensemble_action": "left-backward",
+      "ensemble_score": 0.8,
+      "reason": "다수결 방향 right의 전문가 gemini-2.5-flash 선택",
+      "details": {
+        "method": "majority_specialist",
+        "arrow_direction": "right",
+        "specialist_model": "gemini-2.5-flash",
+        "direction_votes": {
+          "left": 1,
+          "right": 2
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 11.351757526397705,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the lower right. The target blue star is in the upper left.",
+              "arrow_analysis": "The red arrow is on the phone, in the lower right of the frame.",
+              "arrow_direction": "left",
+              "target_analysis": "The blue star is on a piece of paper in the upper-left corner.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points left, but the target is up-left. The car needs to turn right while moving forward to aim towards the star.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 4.177813529968262,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone display. Blue star target is to the left.",
+              "arrow_analysis": "Arrow on phone screen, pointing right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue star on paper, located to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points right, target is left. Need to move backward to reach the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 11.012587547302246,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is in the bottom-right, blue star target is in the top-left.",
+              "arrow_analysis": "Red arrow is on the phone screen, pointing towards the right edge of the image.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue star drawn on paper, located in the top-left corner of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points right (→), target is up-left (↖). According to the table, this requires a 'left-backward' action.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "actual_arrow": "right",
+      "expected_action": "right-backward",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 1.0,
+      "reason": "right 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "right",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 1,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 12.291309118270874,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on a white table with three blue shapes on paper. Target is the blue square.",
+              "arrow_analysis": "The red arrow is on the phone screen, pointing towards the right edge.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue square is on a piece of paper in the bottom-left of the view.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points right, but the target is down-left. The car needs to turn its rear towards the target, requiring a right-backward maneuver.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 4.228654861450195,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top, blue square target is to the left.",
+              "arrow_analysis": "Arrow is on the RC car, pointing right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue square is located to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points right, target is left, so we need to move backward to reach the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": null,
+            "confidence": null,
+            "processing_time": null,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": null
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "actual_arrow": "right",
+      "expected_action": "left-backward",
+      "ensemble_action": "left-backward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 right에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "right",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "right": 2,
+          "down-right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 10.907591342926025,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the lower right. The target blue triangle is in the upper center area.",
+              "arrow_analysis": "The red arrow is in the lower right, pointing directly to the right.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue triangle is located in the upper center of the view.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points right, but the target is up-left. The car must turn its front counter-clockwise while reversing to face the target.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 3.9057297706604004,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top. Blue triangle target is located at the top of the image.",
+              "arrow_analysis": "Red arrow is on the RC car, pointing to the right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue triangle is at the top of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points right, target is up-left, so action is left-backward to align with the target.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6117.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 8.02362847328186,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is at bottom-right, blue triangle target is at top-right.",
+              "arrow_analysis": "Red arrow on phone screen points towards bottom-right.",
+              "arrow_direction": "down-right",
+              "target_analysis": "Blue triangle is located in the top-right corner of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "180°",
+              "reasoning": "Car faces down-right, target is up-left. Target is directly opposite car's front. Move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "actual_arrow": "right",
+      "expected_action": "backward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.0,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 right-forward 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "right-forward",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "right-forward": 1,
+          "left": 1,
+          "backward": 1
+        },
+        "tied_actions": [
+          "right-forward",
+          "left",
+          "backward"
+        ],
+        "filtered_unclear": 0,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 12.103776454925537,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the upper middle, with a blue star target to its upper-left.",
+              "arrow_analysis": "The red arrow is on the car's screen, pointing towards the left edge.",
+              "arrow_direction": "left",
+              "target_analysis": "The blue star is on a piece of paper in the upper-left quadrant.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points left, but the target is up-left. The car needs to turn slightly right while moving to aim towards the star.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 4.941796779632568,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car on a grey surface. Blue star, triangle, and rectangle are on the table.",
+              "arrow_analysis": "Arrow is on the car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 8.367164611816406,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on track, blue star top-left, blue triangle top-right, blue square bottom-left.",
+              "arrow_analysis": "Red arrow on phone screen, car is on a grey track.",
+              "arrow_direction": "down-right",
+              "target_analysis": "Blue star on paper in the upper-left.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points down-right. Target is up-left. Target is directly opposite car's front. Move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "actual_arrow": "right",
+      "expected_action": "right",
+      "ensemble_action": "forward",
+      "ensemble_score": 0.0,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 forward 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "forward",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "forward": 1,
+          "backward": 1,
+          "right": 1
+        },
+        "tied_actions": [
+          "forward",
+          "backward",
+          "right"
+        ],
+        "filtered_unclear": 0,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 10.274491786956787,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the upper middle of the frame, with three blue shapes on paper around it.",
+              "arrow_analysis": "The red arrow is on the car's screen, pointing towards the bottom edge.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue square is located at the bottom of the image.",
+              "target_relative_direction": "down",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points down, and the target blue square is also down. The car is perfectly aligned, so the correct action is to move forward.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.8167898654937744,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car on a gray surface, blue square target is below.",
+              "arrow_analysis": "Arrow is on the gray surface, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right",
+            "confidence": "high",
+            "processing_time": 7.295610189437866,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on track, blue square bottom-left, blue triangle top-right, blue star top-left.",
+              "arrow_analysis": "Red arrow on phone screen, tip points towards bottom-right.",
+              "arrow_direction": "down-right",
+              "target_analysis": "Blue square on paper, located at the bottom-left of the image.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points down-right. Target is down-left relative to car. To align, turn right 90 degrees.",
+              "action": "right",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "actual_arrow": "right",
+      "expected_action": "left-forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 1.0,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 left-forward 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "left-forward",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "left-forward": 1,
+          "right-forward": 1,
+          "left": 1
+        },
+        "tied_actions": [
+          "left-forward",
+          "right-forward",
+          "left"
+        ],
+        "filtered_unclear": 0,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 10.52082896232605,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car in the center on a grey track, with a blue triangle target in the upper right.",
+              "arrow_analysis": "The red arrow is on the phone screen, pointing towards the right edge.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue triangle is on a piece of paper in the upper right corner.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points right (→) and the target is up-right (↗). The car needs to turn left to face the target. The action 'left-forward' achieves this.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 5.877096891403198,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car on a gray surface with blue shapes on white paper around it.",
+              "arrow_analysis": "Arrow is on the car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located at the top right of the car.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right, so move right-forward to align with the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6118.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 8.397911071777344,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is on a track, blue triangle target is in the top-right.",
+              "arrow_analysis": "RC car is in the center-right, red arrow points towards the bottom-right.",
+              "arrow_direction": "down-right",
+              "target_analysis": "Blue triangle is located in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points down-right (↘), target is up-right (↗). To align, turn 90° counter-clockwise.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "actual_arrow": "right",
+      "expected_action": "left-backward",
+      "ensemble_action": "left-backward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 right에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "right",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "right": 2,
+          "up-right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 16.548425674438477,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on a white table with drawings. Target is a blue star.",
+              "arrow_analysis": "The red arrow is on the phone screen, located in the center-left of the image.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue star is on a piece of paper in the upper-left area.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points right, but the target is up-left. The car needs to turn its nose counter-clockwise. The 'left-backward' action will achieve this turn.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "left-backward",
+            "confidence": "high",
+            "processing_time": 4.730104446411133,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue star target is to the upper left.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue star is located to the upper left of the car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "135°",
+              "reasoning": "Arrow points right, target is up-left. Need to turn left-backward to align with the target.",
+              "action": "left-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "left-backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 7.66478157043457,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on screen, blue star target visible in the top-left.",
+              "arrow_analysis": "Red arrow on phone screen, car is in the middle-left of the image.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue star on a white paper in the top-left corner of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up-right, target is up-left. Car needs to turn left by 90 degrees to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "actual_arrow": "right",
+      "expected_action": "right",
+      "ensemble_action": "forward",
+      "ensemble_score": 0.0,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 forward 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "forward",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "forward": 1,
+          "backward": 1,
+          "right-forward": 1
+        },
+        "tied_actions": [
+          "forward",
+          "backward",
+          "right-forward"
+        ],
+        "filtered_unclear": 0,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 10.46040678024292,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car in the middle-left of the frame, with a blue square target at the bottom.",
+              "arrow_analysis": "The red arrow on the phone screen is pointing towards the bottom edge.",
+              "arrow_direction": "down",
+              "target_analysis": "The blue square is located at the bottom of the image, below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points down, and the target is also down. The car is perfectly aligned, so the correct action is to move forward.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.7761459350585938,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue square target below car.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down. Need to move backward to reach the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 6.397962808609009,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on screen, blue square target visible on the table.",
+              "arrow_analysis": "Red arrow on phone screen, car is in the middle-left of the image.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue square drawn on paper, located in the bottom-center of the image.",
+              "target_relative_direction": "down-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points right, target is down-right. To move towards the target, a right-forward action is appropriate.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "actual_arrow": "right",
+      "expected_action": "left-forward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 1.0,
+      "reason": "right 방향 전문가 gemini-2.5-flash 선택",
+      "details": {
+        "method": "specialist",
+        "arrow_direction": "right",
+        "specialist_model": "gemini-2.5-flash",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 10.806275606155396,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car on a white table with three drawn shapes. The target is a blue triangle.",
+              "arrow_analysis": "The red arrow is on the phone screen, located center-left, pointing right.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue triangle is on a piece of paper in the upper-right area of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points right, but the target is up-right. The car must turn left while moving forward to aim towards the triangle.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 4.45289421081543,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue triangle target is visible.",
+              "arrow_analysis": "Arrow is on the phone screen, pointing right.",
+              "arrow_direction": "right",
+              "target_analysis": "Blue triangle is located up-right of the car.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points right, target is up-right. Need to turn left-forward to align with the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6119.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "left-forward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 7.112635850906372,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow facing right. Blue triangle target is in the top-right.",
+              "arrow_analysis": "RC car is in the middle-left. The red arrow on its screen points right.",
+              "arrow_direction": "right",
+              "target_analysis": "The blue triangle is on a paper in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points right, target is up-right. To move towards the target, the car needs to turn slightly left and move forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "backward",
+      "ensemble_action": "left",
+      "ensemble_score": 0.0,
+      "reason": "액션 다수결로 left 선택 (2표)",
+      "details": {
+        "method": "action_majority",
+        "selected_action": "left",
+        "action_votes": {
+          "left-forward": 1,
+          "left": 2
+        },
+        "filtered_unclear": 0,
+        "tied": false
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 11.133824348449707,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car in the upper left, with a blue star target to its left. Other shapes are also on the table.",
+              "arrow_analysis": "The red arrow is on the phone, located in the upper-left of the image.",
+              "arrow_direction": "up-left",
+              "target_analysis": "The blue star is on a piece of paper to the left of the RC car.",
+              "target_relative_direction": "left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up-left, and the target is to the left. The car needs to turn slightly left while moving forward to align with the star.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 4.287322282791138,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on top. Blue star target to the left.",
+              "arrow_analysis": "Arrow is on the left side of the image, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is on the left side of the image.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 6.65066933631897,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone, blue star target to the left.",
+              "arrow_analysis": "RC car is in the upper-middle, red arrow on phone points up-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "Blue star is on a paper to the left of the RC car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up-right, target is up-left. A 90-degree turn counter-clockwise is needed to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "right-backward",
+      "ensemble_action": "right-backward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 up-right에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up-right",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up-right": 2,
+          "up": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-right",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "right-backward",
+            "confidence": "high",
+            "processing_time": 11.786854982376099,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car is in the upper left. The target blue square is at the bottom of the image.",
+              "arrow_analysis": "The red arrow is on the car in the upper left, pointing to the top-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "The blue square is at the bottom of the screen, slightly left of center.",
+              "target_relative_direction": "down",
+              "angle_difference": "135°",
+              "reasoning": "The arrow points up-right, but the target is down. The car needs to reverse while turning right to face the target.",
+              "action": "right-backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.8990607261657715,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with phone display showing red arrow. Blue square target is below.",
+              "arrow_analysis": "Arrow is on the top-left, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square is located at the bottom of the image.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down. Need to move backward to reach the target.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "right-backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 4.768270015716553,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is top-left, blue square target is bottom-center.",
+              "arrow_analysis": "The RC car is the white robot. The red arrow on its phone points towards the top-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "The blue square is located at the bottom-center of the image.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up-right, target is down-left. These are opposite directions, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "right-forward",
+      "ensemble_action": "right-forward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 up-right에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up-right",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up-right": 2,
+          "up": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 10.399523496627808,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car in the upper left, with a blue triangle target in the upper right.",
+              "arrow_analysis": "The red arrow is on the phone, located in the upper left, pointing up-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "The blue triangle is on a paper in the upper right of the screen.",
+              "target_relative_direction": "right",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up-right, and the target is to the right. The car needs to turn slightly clockwise while moving forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 3.864400625228882,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with phone display showing red arrow. Blue triangle target is visible.",
+              "arrow_analysis": "Arrow is on the top-left of the image, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is on the top-right of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. Need to move right-forward to reach the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6120.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "right-forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 8.3390371799469,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is in the top-left, facing up-right. Blue triangle target is in the top-right.",
+              "arrow_analysis": "The red arrow on the phone screen is clearly pointing towards the top-right.",
+              "arrow_direction": "up-right",
+              "target_analysis": "The blue triangle is located in the top-right corner of the image.",
+              "target_relative_direction": "right",
+              "angle_difference": "45°",
+              "reasoning": "The car is facing up-right (↗) and the target (blue triangle) is to its right (→). A 45° clockwise adjustment is needed while moving forward.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "right-backward",
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.0,
+      "reason": "up 방향에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "best_reliability",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "filtered_unclear": 0,
+        "consensus": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 11.739764928817749,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the center-right, with three paper targets: a star, a triangle, and a square.",
+              "arrow_analysis": "The red arrow on the phone screen is pointing towards the top of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a piece of paper to the upper-left of the RC car.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "The arrow points up, and the target is up-left. The car needs to turn left while moving forward to align with the target.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 4.418360471725464,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue star target to the left.",
+              "arrow_analysis": "Arrow is on the RC car, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue star is located to the left of the car.",
+              "target_relative_direction": "left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up, target is left. Need to turn left to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue star",
+            "expected_action": "right-backward",
+            "actual_action": "left-forward",
+            "confidence": "high",
+            "processing_time": 4.983548164367676,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is in the center-right, blue star target is in the top-left.",
+              "arrow_analysis": "The red arrow on the phone screen points directly upwards.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue star is on a paper in the top-left of the image.",
+              "target_relative_direction": "up-left",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-left. To reach the target, the car needs to turn slightly left and move forward.",
+              "action": "left-forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "backward",
+      "ensemble_action": "left",
+      "ensemble_score": 0.0,
+      "reason": "동점 상황에서 최고 신뢰도 gemini-2.5-pro의 left 선택",
+      "details": {
+        "method": "tiebreak_reliability",
+        "selected_action": "left",
+        "selected_model": "gemini-2.5-pro",
+        "action_votes": {
+          "left": 1,
+          "backward": 1
+        },
+        "tied_actions": [
+          "left",
+          "backward"
+        ],
+        "filtered_unclear": 1,
+        "tied": true
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": "left",
+            "confidence": "high",
+            "processing_time": 10.190166711807251,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": {
+              "observation": "RC car is in the center, with a blue square target in the bottom-left corner.",
+              "arrow_analysis": "The red arrow on the phone is pointing towards the top-left corner.",
+              "arrow_direction": "up-left",
+              "target_analysis": "The blue square is on a piece of paper in the bottom-left of the view.",
+              "target_relative_direction": "down-left",
+              "angle_difference": "90°",
+              "reasoning": "Arrow points up-left, but the target is down-left. The car needs to turn 90 degrees counter-clockwise (left) to face the target.",
+              "action": "left",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": "backward",
+            "confidence": "high",
+            "processing_time": 3.6340348720550537,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen, blue square target below.",
+              "arrow_analysis": "Arrow on phone screen, pointing up.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue square below the car.",
+              "target_relative_direction": "down",
+              "angle_difference": "180°",
+              "reasoning": "Arrow points up, target is down, so move backward.",
+              "action": "backward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue square",
+            "expected_action": "backward",
+            "actual_action": null,
+            "confidence": null,
+            "processing_time": null,
+            "success": false,
+            "score": 0.0,
+            "analysis_result": null
+          }
+        }
+      ]
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "actual_arrow": "up-right",
+      "expected_action": "forward",
+      "ensemble_action": "forward",
+      "ensemble_score": 1.0,
+      "reason": "다수결 방향 up에서 최고 신뢰도 gemini-2.5-pro 선택",
+      "details": {
+        "method": "majority_best",
+        "arrow_direction": "up",
+        "selected_model": "gemini-2.5-pro",
+        "direction_votes": {
+          "up": 2,
+          "up-right": 1
+        },
+        "filtered_unclear": 0
+      },
+      "model_responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 9.021076202392578,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car in the center, with a blue triangle at the top, a blue star to the left, and a blue square at the bottom.",
+              "arrow_analysis": "The red arrow is on the phone screen, in the center of the image.",
+              "arrow_direction": "up",
+              "target_analysis": "The blue triangle is on a piece of paper at the top of the image.",
+              "target_relative_direction": "up",
+              "angle_difference": "0°",
+              "reasoning": "The arrow points up, and the target is also up relative to the car. The car is already facing the target, so the correct action is to move forward.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "right-forward",
+            "confidence": "high",
+            "processing_time": 4.093658685684204,
+            "success": false,
+            "score": 80.0,
+            "analysis_result": {
+              "observation": "RC car with red arrow on phone screen. Blue triangle target is located up and slightly right.",
+              "arrow_analysis": "Arrow is on the RC car, pointing upwards.",
+              "arrow_direction": "up",
+              "target_analysis": "Blue triangle is located up and to the right of the car.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "45°",
+              "reasoning": "Arrow points up, target is up-right. Need to move right-forward to align with the target.",
+              "action": "right-forward",
+              "confidence": "high"
+            }
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "image_path": "test\\IMG_6121.jpg",
+            "prompt": "go to blue triangle",
+            "expected_action": "forward",
+            "actual_action": "forward",
+            "confidence": "high",
+            "processing_time": 5.629049777984619,
+            "success": true,
+            "score": 100.0,
+            "analysis_result": {
+              "observation": "RC car (red arrow) is in the middle-right, blue triangle target is in the top-right.",
+              "arrow_analysis": "The red arrow on the phone screen is pointing towards the top-right of the overall image.",
+              "arrow_direction": "up-right",
+              "target_analysis": "The blue triangle is located in the top-right corner of the image.",
+              "target_relative_direction": "up-right",
+              "angle_difference": "0°",
+              "reasoning": "Arrow points up-right, target is up-right relative to the car. Car is already aligned with the target.",
+              "action": "forward",
+              "confidence": "high"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

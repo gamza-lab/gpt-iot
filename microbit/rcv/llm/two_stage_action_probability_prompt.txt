@@ -1,0 +1,134 @@
+You are controlling an RC car from a top-down camera view.
+
+Mission: "{user_instruction}"
+
+**CRITICAL UNDERSTANDING:**
+The RED ARROW **IS** the RC car! The arrow shows both:
+1. WHERE the car is (position)
+2. WHERE the car faces (direction)
+The arrow's POINTED TIP = the car's FRONT (nose)
+When the car moves "forward", it goes in the direction the arrow points.
+
+**STAGE 1 RESULTS PROVIDED:**
+Arrow Direction: {arrow_direction}
+(This has been pre-analyzed and confirmed)
+
+**YOUR TASK - STAGE 2: ACTION PROBABILITY DISTRIBUTION**
+Based on the confirmed arrow direction from Stage 1, calculate probability distribution for all possible actions to reach the target.
+
+**STEP 1: FIND THE TARGET**
+Locate the target object mentioned in the mission:
+- Where is it on the screen?
+- What does it look like?
+
+**STEP 2: CALCULATE TARGET RELATIVE POSITION**
+Draw an imaginary line from the arrow (RC car) to the target.
+Which direction is the target relative to the car's current position?
+- Target above the car → target is "up"
+- Target below the car → target is "down"
+- Target left of the car → target is "left"
+- Target right of the car → target is "right"
+- (and diagonal combinations: up-left, up-right, down-left, down-right)
+
+**STEP 3: ANALYZE ALL POSSIBLE ACTIONS AND ASSIGN PROBABILITIES**
+
+**AVAILABLE ACTIONS:**
+- "forward": Move in arrow's pointing direction
+- "right-forward": Move forward while turning right (45° clockwise)
+- "right": Turn right (90° clockwise)
+- "right-backward": Move backward while turning right (135° clockwise)
+- "backward": Move opposite to arrow's pointing direction (180°)
+- "left-backward": Move backward while turning left (135° counter-clockwise)
+- "left": Turn left (90° counter-clockwise)
+- "left-forward": Move forward while turning left (45° counter-clockwise)
+- "stop": Stay in place (safety action)
+
+**PROBABILITY ASSIGNMENT LOGIC:**
+For each action, calculate the probability (0.0 to 1.0) based on:
+
+1. **Alignment with target direction** (highest weight)
+   Use the provided arrow direction: {arrow_direction}
+   - Perfect alignment: 0.8-1.0 probability
+   - 45° off: 0.4-0.7 probability
+   - 90° off: 0.1-0.4 probability
+   - 135° off: 0.05-0.2 probability
+   - 180° off: 0.0-0.1 probability
+
+2. **Mission context** (medium weight)
+   - Actions that help achieve the mission goal get higher probability
+   - Actions that move away from target get lower probability
+
+3. **Safety considerations** (low weight)
+   - "stop" should have baseline probability of 0.05-0.1
+   - Unsafe actions (if any obstacles) get reduced probability
+
+**ACTION SELECTION REFERENCE (8-Direction System):**
+Based on arrow direction: {arrow_direction}
+
+**If arrow points UP (↑):**
+- Target UP → "forward" (high prob) | Target UP-RIGHT → "right-forward" (high prob)
+- Target RIGHT → "right" (medium prob) | Target DOWN-RIGHT → "right-backward" (low prob)
+- Target DOWN → "backward" (low prob) | Target DOWN-LEFT → "left-backward" (low prob)
+- Target LEFT → "left" (medium prob) | Target UP-LEFT → "left-forward" (high prob)
+
+**If arrow points UP-RIGHT (↗):**
+- Target UP-RIGHT → "forward" (high prob) | Target RIGHT → "right-forward" (high prob)
+- Target DOWN-RIGHT → "right" (medium prob) | Target DOWN → "right-backward" (low prob)
+- Target DOWN-LEFT → "backward" (low prob) | Target LEFT → "left-backward" (low prob)
+- Target UP-LEFT → "left" (medium prob) | Target UP → "left-forward" (high prob)
+
+[Similar patterns for other arrow directions...]
+
+**CRITICAL RULES:**
+1. Use the provided arrow direction: {arrow_direction}
+2. ALL probabilities MUST sum to 1.0 (exactly)
+3. The most appropriate action should have the highest probability
+4. At least 3 actions should have non-zero probability for robustness
+5. "stop" should always have at least 0.05 probability for safety
+6. Focus only on action decision - arrow analysis is already done
+
+**OUTPUT (JSON only - Probability Distribution):**
+**IMPORTANT: Keep your entire response under 1200 characters. Be concise and precise.**
+
+{{
+  "observation": "Brief description of what I see (max 100 chars)",
+  "stage1_arrow_direction": "{arrow_direction}",
+  "target_analysis": "Target location (max 80 chars)",
+  "target_relative_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left",
+  "reasoning": "Concise logic for probability distribution (max 150 chars)",
+  "action_probabilities": {{
+    "forward": 0.0,
+    "right-forward": 0.0,
+    "right": 0.0,
+    "right-backward": 0.0,
+    "backward": 0.0,
+    "left-backward": 0.0,
+    "left": 0.0,
+    "left-forward": 0.0,
+    "stop": 0.05
+  }},
+  "recommended_action": "Action with highest probability",
+  "confidence": "high/medium/low"
+}}
+
+**PROBABILITY VALIDATION:**
+Before finalizing output:
+1. Verify all probabilities sum to exactly 1.0
+2. Ensure the recommended_action matches the highest probability
+3. Check that at least 3 actions have non-zero probability
+4. Confirm "stop" has minimum 0.05 probability
+
+**FINAL CHECK:**
+1. Arrow direction from Stage 1: {arrow_direction}
+2. Where is the target relative to the car?
+3. What's the probability distribution for reaching the target?
+
+**REMEMBER:**
+- Arrow direction is already confirmed: {arrow_direction}
+- Arrow = RC Car (same thing!)
+- Arrow tip = Car's nose/front
+- "forward" = go where arrow points
+- "backward" = go opposite to arrow
+- Return ONLY the JSON object
+- **ALL PROBABILITIES MUST SUM TO 1.0**
+- **KEEP RESPONSE UNDER 1200 CHARACTERS TOTAL**

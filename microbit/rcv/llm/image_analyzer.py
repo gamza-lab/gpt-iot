@@ -106,7 +106,6 @@ class LLMImageAnalyzer:
                 max_output_tokens=2000,
             ),
         )
-
         # 응답 처리
         if not response.text:
             if self.prompt_type == "arrow":
@@ -153,3 +152,4 @@ class LLMImageAnalyzer:
             self.estimated_orientation = "moving_backward"
         elif action == "stop":
             self.estimated_orientation = "stopped"
+

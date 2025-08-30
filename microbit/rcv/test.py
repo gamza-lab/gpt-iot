@@ -103,12 +103,14 @@ class TestCase:
 class PromptEvaluator:
     """프롬프트 성능 평가 클래스"""
     
-    def __init__(self, test_data_path: str = "test/test.csv", test_images_dir: str = "test/", prompt_type: str = "action", model_name: str = "gemini-2.5-pro", use_two_stage: bool = False):
+    def __init__(self, test_data_path: str = "test/test.csv", test_images_dir: str = "test/", prompt_type: str = "action", model_name: str = "gemini-2.5-pro", use_two_stage: bool = False, stage1_model: str = None, stage2_model: str = None):
         self.test_data_path = Path(test_data_path)
         self.test_images_dir = Path(test_images_dir)
         self.prompt_type = prompt_type  # 프롬프트 타입 저장
-        self.model_name = model_name  # 모델명 저장
+        self.model_name = model_name  # 모델명 저장 (단일 단계용)
         self.use_two_stage = use_two_stage  # 2단계 추론 사용 여부
+        self.stage1_model = stage1_model or model_name  # 1단계 모델 (기본값: model_name)
+        self.stage2_model = stage2_model or model_name  # 2단계 모델 (기본값: model_name)
         self.analyzer = None
         self.test_cases: List[TestCase] = []
         self.start_time = time.strftime('%Y%m%d_%H%M%S')  # 실행 시작 시간 저장
@@ -200,19 +202,21 @@ class PromptEvaluator:
         try:
             if self.use_two_stage:
                 # 2단계 추론 분석기 사용
-                self.analyzer = TwoStageAnalyzer(model_name=self.model_name)
+                self.analyzer = TwoStageAnalyzer(stage1_model=self.stage1_model, stage2_model=self.stage2_model)
                 
                 # 프롬프트 정보 수집
                 model_info = self.analyzer.get_model_info()
                 self.prompt_info = {
-                    'model_name': model_info['model_name'],
+                    'stage1_model_name': model_info['stage1_model_name'],
+                    'stage2_model_name': model_info['stage2_model_name'],
                     'prompt_type': 'two_stage',
                     'system_prompt_length': model_info['stage1_prompt_length'] + model_info['stage2_prompt_length'],
-                    'full_system_prompt': f"Two-Stage Analysis:\nStage 1 Prompt Length: {model_info['stage1_prompt_length']}\nStage 2 Prompt Length: {model_info['stage2_prompt_length']}"
+                    'full_system_prompt': f"Two-Stage Analysis:\nStage 1 Model: {model_info['stage1_model_name']}\nStage 2 Model: {model_info['stage2_model_name']}\nStage 1 Prompt Length: {model_info['stage1_prompt_length']}\nStage 2 Prompt Length: {model_info['stage2_prompt_length']}"
                 }
                 
                 print("✅ 2단계 추론 분석기 초기화 완료")
-                print(f"📝 사용 모델: {self.prompt_info['model_name']}")
+                print(f"📝 Stage 1 모델: {self.prompt_info['stage1_model_name']}")
+                print(f"📝 Stage 2 모델: {self.prompt_info['stage2_model_name']}")
                 print(f"🎯 분석 방식: 2단계 추론 (Arrow → Action)")
                 print(f"📏 총 프롬프트 길이: {self.prompt_info['system_prompt_length']}자")
             else:
@@ -485,13 +489,17 @@ class PromptEvaluator:
         try:
             # 파일명 자동 생성 (시간 + 모델명 + 프롬프트 타입 포함)
             if output_file is None:
-                model_name = self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'
-                model_name = model_name.replace('/', '_').replace('-', '_')  # 파일명에 안전한 문자로 변경
-                prompt_type = self.prompt_info.get('prompt_type', 'unknown') if self.prompt_info else 'unknown'
-                
-                # 2단계 추론인 경우 파일명에 표시
-                if self.use_two_stage:
+                if self.use_two_stage and self.prompt_info:
+                    # 2단계 추론인 경우 두 모델명 조합
+                    stage1_model = self.prompt_info.get('stage1_model_name', 'unknown').replace('/', '_').replace('-', '_')
+                    stage2_model = self.prompt_info.get('stage2_model_name', 'unknown').replace('/', '_').replace('-', '_')
+                    model_name = f"{stage1_model}_{stage2_model}"
                     prompt_type = "two_stage_action"
+                else:
+                    # 단일 단계인 경우
+                    model_name = self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'
+                    model_name = model_name.replace('/', '_').replace('-', '_')  # 파일명에 안전한 문자로 변경
+                    prompt_type = self.prompt_info.get('prompt_type', 'unknown') if self.prompt_info else 'unknown'
                 
                 output_file = f"./results/test_results_{self.start_time}_{model_name}_{prompt_type}.json"
             
@@ -529,7 +537,11 @@ class PromptEvaluator:
             print(f"\n💾 결과가 {output_file}에 저장되었습니다.")
             print(f"📄 파일 정보:")
             print(f"   - 실행 시간: {self.start_time}")
-            print(f"   - 사용 모델: {self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'}")
+            if self.use_two_stage and self.prompt_info:
+                print(f"   - Stage 1 모델: {self.prompt_info.get('stage1_model_name', 'unknown')}")
+                print(f"   - Stage 2 모델: {self.prompt_info.get('stage2_model_name', 'unknown')}")
+            else:
+                print(f"   - 사용 모델: {self.prompt_info.get('model_name', 'unknown') if self.prompt_info else 'unknown'}")
             print(f"   - 프롬프트 타입: {self.prompt_info.get('prompt_type', 'unknown') if self.prompt_info else 'unknown'}")
             print(f"   - 프롬프트 길이: {self.prompt_info.get('system_prompt_length', 0) if self.prompt_info else 0}자")
             
@@ -574,6 +586,9 @@ async def main():
     
     # 2. 추론 방식 선택 (action 타입일 때만)
     use_two_stage = False
+    stage1_model = model_name
+    stage2_model = model_name
+    
     if prompt_type == "action":
         print(f"\n🔄 추론 방식 선택:")
         print(f"1. 단일 단계 추론 (기본값)")
@@ -584,11 +599,69 @@ async def main():
         
         if use_two_stage:
             print(f"✅ 선택된 추론 방식: 2단계 추론 (Arrow → Action)")
+            
+            # 2단계 추론에서 각 단계별 모델 선택
+            print(f"\n🎯 2단계 모델 설정:")
+            print(f"현재 선택된 기본 모델: {model_name}")
+            print(f"1. 두 단계 모두 같은 모델 사용 (기본값)")
+            print(f"2. 각 단계별로 다른 모델 선택")
+            
+            model_choice = input("선택 (1/2) [기본값: 1]: ").strip()
+            
+            if model_choice == "2":
+                print(f"\n📝 Stage 1 (화살표 방향 분석) 모델 선택:")
+                print(f"1. gemini-2.5-pro")
+                print(f"2. gemini-2.5-flash")
+                print(f"3. gemini-2.0-flash")
+                print(f"4. 직접 입력")
+                print(f"5. 기본값 사용 ({model_name})")
+                
+                stage1_choice = input("선택 (1/2/3/4/5) [기본값: 5]: ").strip()
+                if stage1_choice == "1":
+                    stage1_model = "gemini-2.5-pro"
+                elif stage1_choice == "2":
+                    stage1_model = "gemini-2.5-flash"
+                elif stage1_choice == "3":
+                    stage1_model = "gemini-2.0-flash"
+                elif stage1_choice == "4":
+                    stage1_model = input("Stage 1 모델명을 입력하세요: ").strip()
+                    if not stage1_model:
+                        stage1_model = model_name
+                else:
+                    stage1_model = model_name
+                
+                print(f"\n🚗 Stage 2 (액션 결정) 모델 선택:")
+                print(f"1. gemini-2.5-pro")
+                print(f"2. gemini-2.5-flash")
+                print(f"3. gemini-2.0-flash")
+                print(f"4. 직접 입력")
+                print(f"5. 기본값 사용 ({model_name})")
+                
+                stage2_choice = input("선택 (1/2/3/4/5) [기본값: 5]: ").strip()
+                if stage2_choice == "1":
+                    stage2_model = "gemini-2.5-pro"
+                elif stage2_choice == "2":
+                    stage2_model = "gemini-2.5-flash"
+                elif stage2_choice == "3":
+                    stage2_model = "gemini-2.0-flash"
+                elif stage2_choice == "4":
+                    stage2_model = input("Stage 2 모델명을 입력하세요: ").strip()
+                    if not stage2_model:
+                        stage2_model = model_name
+                else:
+                    stage2_model = model_name
+                
+                print(f"✅ Stage 1 모델: {stage1_model}")
+                print(f"✅ Stage 2 모델: {stage2_model}")
+            else:
+                stage1_model = model_name
+                stage2_model = model_name
+                print(f"✅ 두 단계 모두 {model_name} 사용")
         else:
             print(f"✅ 선택된 추론 방식: 단일 단계 추론")
     
     # 평가기 초기화
-    evaluator = PromptEvaluator(prompt_type=prompt_type, model_name=model_name, use_two_stage=use_two_stage)
+    evaluator = PromptEvaluator(prompt_type=prompt_type, model_name=model_name, use_two_stage=use_two_stage, stage1_model=stage1_model, stage2_model=stage2_model)
     
     # 1. 테스트 데이터 로드
     if not evaluator.load_test_data():
