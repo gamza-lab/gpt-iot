@@ -1,0 +1,2476 @@
+{
+  "total_tests": 40,
+  "ensemble_correct": 15,
+  "ensemble_scores": [
+    0.0,
+    80.0,
+    80.0,
+    80.0,
+    80.0,
+    100.0,
+    100.0,
+    80.0,
+    80.0,
+    80.0,
+    80.0,
+    100.0,
+    100.0,
+    100.0,
+    0.0,
+    80.0,
+    100.0,
+    80.0,
+    80.0,
+    80.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    80.0,
+    0.0,
+    80.0,
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    100.0,
+    0.0,
+    100.0,
+    0.0,
+    80.0,
+    100.0,
+    0.0,
+    0.0,
+    100.0
+  ],
+  "individual_model_performance": {
+    "gemini-2.5-pro": {
+      "correct": 18,
+      "total": 40,
+      "scores": [
+        0.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        100.0,
+        100.0,
+        100.0,
+        0.0,
+        80.0,
+        100.0,
+        80.0,
+        80.0,
+        80.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        80.0,
+        0.0,
+        100.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        100.0,
+        0.0,
+        100.0,
+        0.0,
+        100.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0
+      ]
+    },
+    "gemini-2.0-flash": {
+      "correct": 17,
+      "total": 40,
+      "scores": [
+        80.0,
+        100.0,
+        80.0,
+        80.0,
+        0.0,
+        100.0,
+        100.0,
+        80.0,
+        100.0,
+        80.0,
+        100.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        80.0,
+        100.0,
+        0.0,
+        100.0,
+        100.0,
+        80.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        100.0,
+        0.0,
+        80.0,
+        100.0,
+        0.0,
+        100.0,
+        80.0
+      ]
+    },
+    "gemini-2.5-flash": {
+      "correct": 15,
+      "total": 40,
+      "scores": [
+        0.0,
+        80.0,
+        80.0,
+        80.0,
+        0.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        0.0,
+        80.0,
+        100.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        0.0,
+        100.0,
+        0.0,
+        100.0,
+        100.0,
+        80.0,
+        0.0,
+        80.0,
+        100.0,
+        100.0,
+        80.0,
+        80.0,
+        80.0,
+        100.0,
+        0.0,
+        80.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0
+      ]
+    }
+  },
+  "arrow_direction_performance": {
+    "right": {
+      "correct": 3,
+      "total": 10,
+      "scores": [
+        0.0,
+        0.0,
+        80.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        100.0
+      ]
+    },
+    "up": {
+      "correct": 5,
+      "total": 12,
+      "scores": [
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        100.0,
+        100.0,
+        80.0,
+        100.0,
+        100.0,
+        100.0,
+        0.0,
+        80.0
+      ]
+    },
+    "up-left": {
+      "correct": 0,
+      "total": 3,
+      "scores": [
+        80.0,
+        80.0,
+        80.0
+      ]
+    },
+    "left": {
+      "correct": 1,
+      "total": 3,
+      "scores": [
+        100.0,
+        80.0,
+        80.0
+      ]
+    },
+    "down-left": {
+      "correct": 2,
+      "total": 3,
+      "scores": [
+        80.0,
+        100.0,
+        100.0
+      ]
+    },
+    "down": {
+      "correct": 2,
+      "total": 3,
+      "scores": [
+        100.0,
+        100.0,
+        80.0
+      ]
+    },
+    "up-right": {
+      "correct": 2,
+      "total": 6,
+      "scores": [
+        0.0,
+        80.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0
+      ]
+    }
+  },
+  "decision_methods": {
+    "weighted_voting": 22,
+    "arrow_consensus": 18
+  },
+  "detailed_results": [
+    {
+      "test_case": {
+        "image_path": "IMG_6108.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "right",
+        "expected_action": "left-backward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 left-forward 선택 (점수: 168.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6109.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up",
+        "expected_action": "left"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6109.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up",
+        "expected_action": "right"
+      },
+      "ensemble_action": "right-backward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6109.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up",
+        "expected_action": "forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6110.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "left-backward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "arrow_direction": "unclear",
+            "action": null,
+            "confidence": null,
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6110.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "right-backward",
+      "ensemble_score": 100.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6110.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up",
+        "expected_action": "right-forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 100.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6111.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up-left",
+        "expected_action": "forward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6111.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up-left",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "right",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 right 선택 (점수: 91.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6111.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up-left",
+        "expected_action": "right"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 179.7)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6112.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up",
+        "expected_action": "left"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6112.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "backward",
+      "ensemble_score": 100.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6112.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up",
+        "expected_action": "right-forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 100.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6113.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up",
+        "expected_action": "left-forward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 100.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6113.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up",
+        "expected_action": "left-backward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 left-forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6113.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up",
+        "expected_action": "forward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 80.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6114.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "left",
+        "expected_action": "right-forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 195.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6114.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "left",
+        "expected_action": "forward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 left-forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-left",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-left",
+            "action": "forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6114.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "left",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "right",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 right 선택 (점수: 168.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up-right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "right",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6115.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "down-left",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "right",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 right 선택 (점수: 195.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-left",
+            "action": "right",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "left",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6115.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "down-left",
+        "expected_action": "left-backward"
+      },
+      "ensemble_action": "left-backward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 left-backward 선택 (점수: 113.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-left",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "arrow_direction": "unclear",
+            "action": null,
+            "confidence": null,
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6115.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "down-left",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "backward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 backward 선택 (점수: 168.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-left",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "left",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-left",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-left",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6116.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "down",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "right-backward",
+      "ensemble_score": 100.0,
+      "reason": "down 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "arrow_direction": "unclear",
+            "action": null,
+            "confidence": null,
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6116.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "down",
+        "expected_action": "right"
+      },
+      "ensemble_action": "right",
+      "ensemble_score": 100.0,
+      "reason": "down 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "right",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "right",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6116.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "down",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "right-backward",
+      "ensemble_score": 80.0,
+      "reason": "down 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 80.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "down",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6117.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "right",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6117.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "right",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "backward",
+      "ensemble_score": 80.0,
+      "reason": "right 방향에서 gemini-2.0-flash이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "arrow_direction": "unclear",
+            "action": null,
+            "confidence": null,
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6117.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "right",
+        "expected_action": "left-backward"
+      },
+      "ensemble_action": "left-backward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 left-backward 선택 (점수: 121.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6118.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "right",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "left",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "left",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6118.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "right",
+        "expected_action": "right"
+      },
+      "ensemble_action": "forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "right",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-right",
+            "action": "right",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6118.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "right",
+        "expected_action": "left-forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 88.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "down-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down-right",
+            "action": "left",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6119.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "right",
+        "expected_action": "left-backward"
+      },
+      "ensemble_action": "left-backward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 left-backward 선택 (점수: 121.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "left",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6119.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "right",
+        "expected_action": "right"
+      },
+      "ensemble_action": "forward",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 forward 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "down",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "down",
+            "action": "forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6119.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "right",
+        "expected_action": "left-forward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 100.0,
+      "reason": "right 방향에서 gemini-2.5-flash이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "right",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "right",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6120.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up-right",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "left",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 left 선택 (점수: 145.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6120.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up-right",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "backward",
+      "ensemble_score": 80.0,
+      "reason": "가중 투표 결과 backward 선택 (점수: 145.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 80.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-right",
+          "action": "right-backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "right-backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "backward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6120.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up-right",
+        "expected_action": "right-forward"
+      },
+      "ensemble_action": "right-forward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 right-forward 선택 (점수: 203.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6121.jpg",
+        "prompt": "go to blue star",
+        "arrow_direction": "up-right",
+        "expected_action": "right-backward"
+      },
+      "ensemble_action": "left-forward",
+      "ensemble_score": 0.0,
+      "reason": "up 방향에서 gemini-2.5-pro이 가장 신뢰할 수 있음",
+      "method": "arrow_consensus",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 0.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up",
+          "action": "left-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "left-forward",
+            "confidence": "high",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6121.jpg",
+        "prompt": "go to blue square",
+        "arrow_direction": "up-right",
+        "expected_action": "backward"
+      },
+      "ensemble_action": "left",
+      "ensemble_score": 0.0,
+      "reason": "가중 투표 결과 left 선택 (점수: 98.0)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 0.0,
+        "gemini-2.0-flash": 100.0,
+        "gemini-2.5-flash": 0.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up-left",
+          "action": "left",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-left",
+            "action": "left",
+            "confidence": "high",
+            "score": 0.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "backward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "backward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "unclear",
+          "action": null,
+          "confidence": null,
+          "raw_response": {
+            "arrow_direction": "unclear",
+            "action": null,
+            "confidence": null,
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "test_case": {
+        "image_path": "IMG_6121.jpg",
+        "prompt": "go to blue triangle",
+        "arrow_direction": "up-right",
+        "expected_action": "forward"
+      },
+      "ensemble_action": "forward",
+      "ensemble_score": 100.0,
+      "reason": "가중 투표 결과 forward 선택 (점수: 148.4)",
+      "method": "weighted_voting",
+      "individual_scores": {
+        "gemini-2.5-pro": 100.0,
+        "gemini-2.0-flash": 80.0,
+        "gemini-2.5-flash": 100.0
+      },
+      "responses": [
+        {
+          "model_name": "gemini-2.5-pro",
+          "arrow_direction": "up",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        },
+        {
+          "model_name": "gemini-2.0-flash",
+          "arrow_direction": "up",
+          "action": "right-forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up",
+            "action": "right-forward",
+            "confidence": "high",
+            "score": 80.0
+          }
+        },
+        {
+          "model_name": "gemini-2.5-flash",
+          "arrow_direction": "up-right",
+          "action": "forward",
+          "confidence": "high",
+          "raw_response": {
+            "arrow_direction": "up-right",
+            "action": "forward",
+            "confidence": "high",
+            "score": 100.0
+          }
+        }
+      ]
+    }
+  ]
+}

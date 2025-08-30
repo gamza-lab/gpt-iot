@@ -1,0 +1,945 @@
+{
+  "test_summary": {
+    "total_tests": 39,
+    "successful_tests": 8,
+    "failed_tests": 31,
+    "accuracy": 20.51282051282051,
+    "avg_processing_time": 1.7668796930557642,
+    "confidence_distribution": {
+      "high": 15,
+      "low": 24
+    },
+    "action_accuracy": {
+      "backward": {
+        "correct": 2,
+        "total": 9
+      },
+      "left-forward": {
+        "correct": 2,
+        "total": 5
+      },
+      "right-forward": {
+        "correct": 3,
+        "total": 8
+      },
+      "forward": {
+        "correct": 1,
+        "total": 5
+      },
+      "right-backward": {
+        "correct": 0,
+        "total": 8
+      },
+      "left-backward": {
+        "correct": 0,
+        "total": 4
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "move to blue star",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "move to blue star",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "move to blue star",
+        "expected": "left-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "move to blue square",
+        "expected": "backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "right-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "move to blue square",
+        "expected": "left-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "move to blue star",
+        "expected": "right-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "move to blue square",
+        "expected": "forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "right-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "move to blue star",
+        "expected": "right-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "move to blue square",
+        "expected": "left-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "move to blue star",
+        "expected": "backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "left-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "move to blue star",
+        "expected": "backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "left-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "move to blue star",
+        "expected": "left-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "left-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "move to blue star",
+        "expected": "backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "move to blue square",
+        "expected": "right-backward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "move to blue triangle",
+        "expected": "right-forward",
+        "actual": "stop",
+        "confidence": "low"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "move to blue star",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 3.657694101333618,
+      "success": true,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone screen is on a white surface. A blue star is on a piece of paper to the left of the car.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a blue star on a piece of paper. It is located to the left of the RC car.",
+        "target_relative_direction": "left",
+        "angle_difference": "180",
+        "reasoning": "The arrow is pointing to the right, but the target is to the left of the car. This means the target is in the opposite direction of where the car is facing. Therefore, the car should move backward.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.3396568298339844,
+      "success": true,
+      "analysis_result": {
+        "observation": "I see an RC car with a red arrow on top of it. There is a blue star to the left of the car.",
+        "arrow_analysis": "The red arrow is on the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star. It is located to the left of the car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45° counter-clockwise",
+        "reasoning": "The arrow is pointing up, and the target is up-left of the car. Therefore, I should turn left-forward to align the car with the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.360368251800537,
+      "success": true,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone screen is on a white table. There is a blue square to the right of the car.",
+        "arrow_analysis": "The red arrow is on the phone screen mounted on the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square. It is located to the right and slightly down from the car.",
+        "target_relative_direction": "right-down",
+        "angle_difference": "45° clockwise",
+        "reasoning": "The arrow is pointing up, and the target is to the right and slightly down. Therefore, I should turn right-forward to align the car with the target.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.2174558639526367,
+      "success": false,
+      "analysis_result": {
+        "observation": "I see an RC car with a red arrow on the screen of the phone attached to it. There is a blue triangle, a blue star, and a blue square on the table.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle. It is located in the top-right corner of the image, relative to the car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The arrow is pointing up, and the target is up-right of the car. Therefore, I should move right-forward to align the car with the target.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.3376197814941406,
+      "success": false,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone is on a white table. There is a blue star to the left of the car. There is a blue triangle and a blue square on the table as well.",
+        "arrow_analysis": "The red arrow is on the phone mounted on the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star. It is located to the left of the RC car.",
+        "target_relative_direction": "left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The arrow is pointing up, and the target (blue star) is to the left of the car. Therefore, I need to turn left to face the target, and then move backward to reach the target.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.827876091003418,
+      "success": false,
+      "analysis_result": {
+        "observation": "I see an RC car with a red arrow on top, a blue star, a blue triangle, a blue square, and a gray rectangular object on a white table.",
+        "arrow_analysis": "The red arrow is on top of the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square. It is located below and to the right of the RC car.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "45° clockwise",
+        "reasoning": "The arrow is pointing up. The target (blue square) is down-right relative to the car. To reach the target, I need to turn right and move forward. Therefore, the action should be right-forward.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.831760883331299,
+      "success": true,
+      "analysis_result": {
+        "observation": "I see an RC car with a red arrow on top of it. The arrow indicates the direction the car is facing. There is a blue triangle in the top right corner of the image.",
+        "arrow_analysis": "The red arrow is on the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle. It is located in the top right corner of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The arrow is pointing up, and the target is up-right from the car. Therefore, I should move right-forward to align the car with the target.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.4171810150146484,
+      "success": false,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone screen is on a white table. There is a blue star to the left of the car.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star. It is located to the left of the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45° counter-clockwise",
+        "reasoning": "The arrow is pointing up, and the target is up-left of the car. To reach the target, I need to turn left slightly and move forward. Therefore, I should choose the 'left-forward' action.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.4564340114593506,
+      "success": false,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone screen is on a white table. There is a blue square on a piece of paper to the right of the car.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square on a piece of paper. It is located to the right and slightly down from the car.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "45° clockwise",
+        "reasoning": "The arrow is pointing up, but the target is to the down-right of the car. Therefore, I need to turn right and move forward to reach the target.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.8678789138793945,
+      "success": true,
+      "analysis_result": {
+        "observation": "I see an RC car with a red arrow on top of it, a blue star, a blue square, and a blue triangle on a white table.",
+        "arrow_analysis": "The red arrow is on the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle. It is located in the top-right corner of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45",
+        "reasoning": "The arrow is pointing up, and the target is up-right of the car. Therefore, I should move right-forward to align the car with the target.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8992030620574951,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8642549514770508,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8777928352355957,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.6473307609558105,
+      "success": true,
+      "analysis_result": {
+        "observation": "I see an RC car with a phone attached displaying a red arrow pointing upwards. There is a blue star, a blue triangle, and a blue square on the table.",
+        "arrow_analysis": "The red arrow is on the phone attached to the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star. It is located to the left and slightly up from the car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45° counter-clockwise",
+        "reasoning": "The arrow is pointing up, and the target (blue star) is located up and to the left of the car. Therefore, I should turn left-forward to align the car with the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8275449275970459,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.6204948425292969,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "right-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8150298595428467,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8242409229278564,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "right-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8164269924163818,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8069469928741455,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.840792179107666,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.740467071533203,
+      "success": false,
+      "analysis_result": {
+        "observation": "The RC car with a red arrow on the phone screen is on a white table. There is a blue triangle, a blue star, and a blue square on pieces of paper on the table. There is also a gray rectangular object on the table.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing towards the left edge of the screen.",
+        "arrow_direction": "left",
+        "target_analysis": "The target is the blue triangle. It is located in the top-right portion of the screen.",
+        "target_relative_direction": "The target is up-right relative to the car.",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The arrow is pointing left, and the target is up-right of the car. To reach the target, the car needs to turn left and move backward slightly. Therefore, the action should be left-backward.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8184020519256592,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8477468490600586,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8804090023040771,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.7760281562805176,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "left-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8116626739501953,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.6446042060852051,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.7782070636749268,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8789660930633545,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.7934691905975342,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8629517555236816,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.7904660701751709,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.8321008682250977,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.917252779006958,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "stop",
+      "confidence": "low",
+      "processing_time": 0.3744781017303467,
+      "success": false,
+      "analysis_result": {
+        "action": "stop",
+        "reasoning": "LLM analysis failed",
+        "arrow_direction": "unclear",
+        "target_relative_direction": "unclear",
+        "confidence": "low"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "move to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.6379311084747314,
+      "success": false,
+      "analysis_result": {
+        "observation": "The RC car, represented by a red arrow on a phone screen attached to it, is on a white surface. There is a blue star, a blue triangle, and a blue square drawn on separate pieces of paper. A grey rectangular object is also present.",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The tip of the arrow is pointing towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star. It is located to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45° counter-clockwise",
+        "reasoning": "The arrow (RC car) is pointing up. The target (blue star) is located up and to the left of the car. Therefore, I should turn left and move forward to reach the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "move to blue square",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 3.029020071029663,
+      "success": true,
+      "analysis_result": {
+        "observation": "The RC car has a phone attached to it, displaying a red arrow. There is a blue square on a piece of paper in the bottom left of the image.",
+        "arrow_analysis": "The red arrow is on the phone attached to the RC car. The tip of the arrow is pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square on a piece of paper. It is located below and to the left of the RC car.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The arrow is pointing up, but the target is down and to the left of the car. Therefore, I need to turn left and move backward to reach the target.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "move to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 3.340160846710205,
+      "success": true,
+      "analysis_result": {
+        "observation": "The RC car has a phone mounted on it, displaying a red arrow. There's a blue triangle, a blue square, and a blue star on the table.",
+        "arrow_analysis": "The red arrow is on the phone mounted on the RC car. The tip of the arrow is pointing towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue triangle. It is located at the top of the image, slightly to the right of the center.",
+        "target_relative_direction": "up",
+        "angle_difference": "0",
+        "reasoning": "The arrow is pointing up, and the target (blue triangle) is also located in the up direction relative to the car. Therefore, the car should move forward to reach the target.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-28 20:23:44"
+}

@@ -1,0 +1,1960 @@
+{
+  "test_info": {
+    "start_time": "20250829_170121",
+    "end_time": "20250829_171822",
+    "test_data_file": "test\\test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "gemini-2.0-flash",
+    "prompt_type": "two_stage",
+    "system_prompt_length": 7746,
+    "full_system_prompt": "Two-Stage Analysis:\nStage 1 Prompt Length: 2399\nStage 2 Prompt Length: 5347"
+  },
+  "test_summary": {
+    "total_tests": 40,
+    "successful_tests": 16,
+    "failed_tests": 24,
+    "accuracy": 40.0,
+    "avg_score": 66.0,
+    "avg_processing_time": 8.841044056415559,
+    "confidence_distribution": {
+      "high": 40
+    },
+    "action_accuracy": {
+      "left-backward": {
+        "correct": 0,
+        "total": 5,
+        "avg_score": 48.0
+      },
+      "left": {
+        "correct": 2,
+        "total": 2,
+        "avg_score": 100.0
+      },
+      "right": {
+        "correct": 1,
+        "total": 5,
+        "avg_score": 84.0
+      },
+      "forward": {
+        "correct": 2,
+        "total": 5,
+        "avg_score": 72.0
+      },
+      "backward": {
+        "correct": 4,
+        "total": 8,
+        "avg_score": 60.0
+      },
+      "right-backward": {
+        "correct": 2,
+        "total": 8,
+        "avg_score": 55.0
+      },
+      "right-forward": {
+        "correct": 3,
+        "total": 4,
+        "avg_score": 75.0
+      },
+      "left-forward": {
+        "correct": 2,
+        "total": 3,
+        "avg_score": 66.66666666666667
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue star",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "right",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-forward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue square",
+        "expected": "forward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "right",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test\\IMG_6108.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.244048118591309,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.847170352935791,
+        "stage2_time": 3.3958780765533447,
+        "total_time": 7.244048118591309,
+        "arrow_direction": "right",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone mounted on top. The phone shows a red arrow pointing to the right.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing to the right side of the screen.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with a right-pointing arrow on its phone. The blue star is to the left.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue star located to the left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "180°",
+          "reasoning": "Arrow points right. Target is to the left. The action is backward.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone mounted on top. The phone shows a red arrow pointing to the right.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing to the right side of the screen.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6109.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.2965357303619385,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.4516618251800537,
+        "stage2_time": 3.843905210494995,
+        "total_time": 7.2965357303619385,
+        "arrow_direction": "up",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone on top. A red arrow is displayed on the phone screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing up.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing up. Blue star target to the left.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star on paper, located to the left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points up, target is to the left. Action is to turn left.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone on top. A red arrow is displayed on the phone screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing up.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6109.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 7.265470027923584,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5031886100769043,
+        "stage2_time": 3.7622814178466797,
+        "total_time": 7.265470027923584,
+        "arrow_direction": "up",
+        "action": "right-backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone attached showing a red arrow. The car is surrounded by shapes on paper.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up, target is blue square, located to the right and slightly below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square at bottom right.",
+          "target_relative_direction": "down-right",
+          "angle_difference": "135°",
+          "reasoning": "Arrow is up, target is down-right. The car must turn right and move backward to reach the target.",
+          "action": "right-backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone attached showing a red arrow. The car is surrounded by shapes on paper.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6109.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.257649898529053,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.1896400451660156,
+        "stage2_time": 4.068009853363037,
+        "total_time": 7.257649898529053,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone on top which displays a red arrow pointing upwards on the screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces up.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up. Blue triangle target is located up-right.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle in upper right corner.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up, target is up-right, so move right-forward.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone on top which displays a red arrow pointing upwards on the screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces up.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6110.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.102179288864136,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.61513090133667,
+        "stage2_time": 3.4860477447509766,
+        "total_time": 7.102179288864136,
+        "arrow_direction": "up",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone on top with a red arrow displayed on the screen. The red arrow indicates direction.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing upwards on the phone screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing up. Blue star target to the left.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star shape is to the left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow is up, target is left. According to the table, action should be to turn left.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone on top with a red arrow displayed on the screen. The red arrow indicates direction.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing upwards on the phone screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6110.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 6.965556383132935,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.387338876724243,
+        "stage2_time": 3.5782175064086914,
+        "total_time": 6.965556383132935,
+        "arrow_direction": "up",
+        "action": "right-backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The red arrow on the phone screen points towards the top of the image.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow faces up on the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up. The target is the blue square.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square located bottom-right of the car.",
+          "target_relative_direction": "down-right",
+          "angle_difference": "135°",
+          "reasoning": "Arrow is up, target is down-right, so the action is right-backward to align the arrow with target.",
+          "action": "right-backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The red arrow on the phone screen points towards the top of the image.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow faces up on the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6110.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.1309638023376465,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.0980353355407715,
+        "stage2_time": 4.031928300857544,
+        "total_time": 7.1309638023376465,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone on top showing a red arrow pointing upwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces upwards.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing up. Target is a blue triangle in the upper right.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle in the upper right of the image.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up. Target is up-right. Therefore, action is right-forward.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone on top showing a red arrow pointing upwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces upwards.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6111.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 15.512418270111084,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.7188379764556885,
+        "stage2_time": 11.792578220367432,
+        "total_time": 15.512418270111084,
+        "arrow_direction": "up",
+        "action": "left-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone screen attached, displaying a large red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) is pointing up. The blue star is located to the upper-left of the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star is in the upper-left part of the image.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "45°",
+          "reasoning": "The arrow is pointing up and the target is up-left. Therefore the action is left-forward.",
+          "action": "left-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone screen attached, displaying a large red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6111.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 7.130160808563232,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.3385396003723145,
+        "stage2_time": 3.791621208190918,
+        "total_time": 7.130160808563232,
+        "arrow_direction": "up",
+        "action": "right",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The red arrow is on the phone screen attached to the RC car, pointing upwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up, target blue square is located to the right of the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square target is to the right of the car.",
+          "target_relative_direction": "right",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points up, target is right. Action is right to align car with the target.",
+          "action": "right",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The red arrow is on the phone screen attached to the RC car, pointing upwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6111.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 8.526102066040039,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.900869131088257,
+        "stage2_time": 4.625232934951782,
+        "total_time": 8.526102066040039,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The red arrow is displayed on a smartphone attached to an RC car. The car is on a white table.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (red arrow) on table. Target is blue triangle in upper right of frame.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle is located in the top right corner.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow is facing up, target is up-right relative to car. Thus, go right-forward.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The red arrow is displayed on a smartphone attached to an RC car. The car is on a white table.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6112.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.469591856002808,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5605530738830566,
+        "stage2_time": 3.909038782119751,
+        "total_time": 7.469591856002808,
+        "arrow_direction": "up",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "A red arrow is displayed on the phone screen attached to the RC car, pointing upwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing up. The target (blue star) is to the left of the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star is to the left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points up, target is left, so action is to turn left.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "A red arrow is displayed on the phone screen attached to the RC car, pointing upwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6112.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.340866327285767,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5621397495269775,
+        "stage2_time": 3.778726577758789,
+        "total_time": 7.340866327285767,
+        "arrow_direction": "up",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached, showing a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing up.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) faces up. The blue square is located below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Target is the blue square at the bottom of the image.",
+          "target_relative_direction": "down",
+          "angle_difference": "180°",
+          "reasoning": "The car is facing up. The target is directly below. According to the table, I should move backward.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached, showing a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing up.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6112.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.222706079483032,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.1549549102783203,
+        "stage2_time": 4.067751169204712,
+        "total_time": 7.222706079483032,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached, displaying a red arrow pointing upwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) is pointing up. The blue triangle is located up and to the right of the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle in top right corner.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up, target is up-right. According to the table, action should be right-forward.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached, displaying a red arrow pointing upwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6113.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 7.743191957473755,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.603358030319214,
+        "stage2_time": 4.139833927154541,
+        "total_time": 7.743191957473755,
+        "arrow_direction": "up",
+        "action": "left-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with phone attached is on the table. The phone shows a red arrow pointing upwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is clearly facing the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car pointing up. Blue star target located to the left and slightly above the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star on the left side of the table.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up. Target is up-left. Action is left-forward.",
+          "action": "left-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with phone attached is on the table. The phone shows a red arrow pointing upwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is clearly facing the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6113.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.503804683685303,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.6347153186798096,
+        "stage2_time": 3.869089365005493,
+        "total_time": 7.503804683685303,
+        "arrow_direction": "up",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached with a red arrow displayed on the screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car facing up, target blue square is below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square located below the car.",
+          "target_relative_direction": "down",
+          "angle_difference": "180°",
+          "reasoning": "Arrow points up, target is down. Therefore, move backward to reach the target.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached with a red arrow displayed on the screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6113.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 52.908774852752686,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 48.62141180038452,
+        "stage2_time": 4.286356449127197,
+        "total_time": 52.908774852752686,
+        "arrow_direction": "up",
+        "action": "forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached with a red arrow displayed on its screen. The arrow indicates direction.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the screen faces towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (red arrow) facing up. Target is blue triangle on the table above.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle on white paper, located above the car.",
+          "target_relative_direction": "up",
+          "angle_difference": "0°",
+          "reasoning": "Car is facing up, target is up. Move forward to reach the target.",
+          "action": "forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached with a red arrow displayed on its screen. The arrow indicates direction.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the screen faces towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6114.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-forward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 8.982213497161865,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 4.823974609375,
+        "stage2_time": 4.158238887786865,
+        "total_time": 8.982213497161865,
+        "arrow_direction": "up-right",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached, displaying a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The red arrow's pointed tip is facing towards the top-right of the screen.",
+          "arrow_direction": "up-right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up-right. Target is blue star. The star is to the left of the car.",
+          "stage1_arrow_direction": "up-right",
+          "target_analysis": "Blue star on the left side of the car.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow is up-right, target is up-left. Need to turn left to face the target.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached, displaying a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The red arrow's pointed tip is facing towards the top-right of the screen.",
+            "arrow_direction": "up-right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6114.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "forward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.296807765960693,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.8836538791656494,
+        "stage2_time": 3.413153886795044,
+        "total_time": 7.296807765960693,
+        "arrow_direction": "up",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "I see a red arrow on the phone screen mounted on the RC car.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing upwards.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (red arrow) faces up. A blue square is located below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square is located below the car.",
+          "target_relative_direction": "down",
+          "angle_difference": "180°",
+          "reasoning": "Car faces up, target is down. Action is backward to move the car towards the blue square.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "I see a red arrow on the phone screen mounted on the RC car.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing upwards.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6114.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.137976884841919,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.2753398418426514,
+        "stage2_time": 3.8626370429992676,
+        "total_time": 7.137976884841919,
+        "arrow_direction": "up-right",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone screen displaying a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top-right of the screen.",
+          "arrow_direction": "up-right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with red arrow pointing up-right. Target blue triangle is slightly above and to the left.",
+          "stage1_arrow_direction": "up-right",
+          "target_analysis": "Blue triangle in top right quadrant of image.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points up-right, target is up-left, so turn left-forward to align with target.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone screen displaying a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top-right of the screen.",
+            "arrow_direction": "up-right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6115.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 8.054659843444824,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.8850514888763428,
+        "stage2_time": 4.1696083545684814,
+        "total_time": 8.054659843444824,
+        "arrow_direction": "left",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "I see an RC car with a phone attached, showing a red arrow on the phone screen. The arrow is tilted.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing towards the left side of the screen.",
+          "arrow_direction": "left",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with red arrow pointing left. Blue star target is located up and to the left of the car.",
+          "stage1_arrow_direction": "left",
+          "target_analysis": "Blue star target is up-left of the car.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points left, target is up-left. Action should be right-forward to align with target.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "I see an RC car with a phone attached, showing a red arrow on the phone screen. The arrow is tilted.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing towards the left side of the screen.",
+            "arrow_direction": "left",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6115.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 7.051637649536133,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.3053815364837646,
+        "stage2_time": 3.7452564239501953,
+        "total_time": 7.051637649536133,
+        "arrow_direction": "left",
+        "action": "forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has phone with red arrow. Blue shape drawings visible.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The red arrow on the phone screen is pointing towards the left of the screen.",
+          "arrow_direction": "left",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing left. Target is a blue square below the car.",
+          "stage1_arrow_direction": "left",
+          "target_analysis": "Blue square is below and to the right of the car.",
+          "target_relative_direction": "down-left",
+          "angle_difference": "0°",
+          "reasoning": "Arrow points left, target is down-left. Move forward to approach.",
+          "action": "forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has phone with red arrow. Blue shape drawings visible.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The red arrow on the phone screen is pointing towards the left of the screen.",
+            "arrow_direction": "left",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6115.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 7.226234436035156,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.346311092376709,
+        "stage2_time": 3.8799233436584473,
+        "total_time": 7.226234436035156,
+        "arrow_direction": "left",
+        "action": "right-backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone attached to it. A red arrow is displayed on the phone screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the left side of the screen.",
+          "arrow_direction": "left",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with left-pointing arrow, target blue triangle is on the upper right.",
+          "stage1_arrow_direction": "left",
+          "target_analysis": "Blue triangle on upper right",
+          "target_relative_direction": "up-right",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points left, target is up-right, so we need to turn right then go forward. Therefore, right-backward.",
+          "action": "right-backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone attached to it. A red arrow is displayed on the phone screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the left side of the screen.",
+            "arrow_direction": "left",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6116.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 7.823410987854004,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.9580368995666504,
+        "stage2_time": 3.8653740882873535,
+        "total_time": 7.823410987854004,
+        "arrow_direction": "down",
+        "action": "right",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "A red arrow is displayed on the smartphone screen attached to the RC car, pointing downwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing the bottom of the screen.",
+          "arrow_direction": "down",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car pointing down. Target (blue star) is to the left of the car.",
+          "stage1_arrow_direction": "down",
+          "target_analysis": "Blue star on a white sheet, top-left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points down, target is to the left. According to the table, action should be 'right'.",
+          "action": "right",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "A red arrow is displayed on the smartphone screen attached to the RC car, pointing downwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing the bottom of the screen.",
+            "arrow_direction": "down",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6116.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.007735729217529,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5488762855529785,
+        "stage2_time": 3.458859443664551,
+        "total_time": 7.007735729217529,
+        "arrow_direction": "down",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached, and a red arrow is displayed on the phone's screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow faces downward on the screen.",
+          "arrow_direction": "down",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) is facing down. Target is a blue square below and to the left.",
+          "stage1_arrow_direction": "down",
+          "target_analysis": "Blue square in the bottom left.",
+          "target_relative_direction": "down-left",
+          "angle_difference": "45°",
+          "reasoning": "Arrow is facing down. Target is down-left relative to the car, so move right-forward.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached, and a red arrow is displayed on the phone's screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow faces downward on the screen.",
+            "arrow_direction": "down",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6116.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.389516353607178,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5351197719573975,
+        "stage2_time": 3.853398084640503,
+        "total_time": 7.389516353607178,
+        "arrow_direction": "down",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a smartphone attached, displaying a large red arrow pointing downwards.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is oriented towards the bottom of the phone screen.",
+          "arrow_direction": "down",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (arrow) facing down. Target is blue triangle above the car.",
+          "stage1_arrow_direction": "down",
+          "target_analysis": "Blue triangle is located above the car.",
+          "target_relative_direction": "up",
+          "angle_difference": "180°",
+          "reasoning": "Car faces down, target is up. Need to move backward to reach the target.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a smartphone attached, displaying a large red arrow pointing downwards.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is oriented towards the bottom of the phone screen.",
+            "arrow_direction": "down",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6117.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.731920003890991,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 4.2133948802948,
+        "stage2_time": 3.5185251235961914,
+        "total_time": 7.731920003890991,
+        "arrow_direction": "right",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached, displaying a red arrow on the screen. The arrow points to the right.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the right of the screen.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with right-pointing arrow on it. Target is the blue star on the left.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue star target is located left of the RC car.",
+          "target_relative_direction": "left",
+          "angle_difference": "180°",
+          "reasoning": "Arrow points right, target is left. To face the target, need to go backward.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached, displaying a red arrow on the screen. The arrow points to the right.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the right of the screen.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6117.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 7.789616346359253,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5774588584899902,
+        "stage2_time": 4.212157487869263,
+        "total_time": 7.789616346359253,
+        "arrow_direction": "right",
+        "action": "right-backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with phone screen showing a red arrow pointing to the right.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing to the right.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The car is pointing right. The target blue square is located to the left and down.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue square on the bottom left",
+          "target_relative_direction": "down-left",
+          "angle_difference": "135°",
+          "reasoning": "The arrow is pointing right and target is down-left, so move right-backward to go towards the target.",
+          "action": "right-backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with phone screen showing a red arrow pointing to the right.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing to the right.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6117.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 7.589557647705078,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.0940492153167725,
+        "stage2_time": 4.494505405426025,
+        "total_time": 7.589557647705078,
+        "arrow_direction": "right",
+        "action": "left-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with phone attached. The phone shows a red arrow pointing to the right.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The red arrow's pointed tip is facing toward the right side of the screen.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (red arrow) and blue triangle on the table.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue triangle is located above the car.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points right, target is up-right, so we need to move left-forward.",
+          "action": "left-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with phone attached. The phone shows a red arrow pointing to the right.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The red arrow's pointed tip is facing toward the right side of the screen.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6118.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.762744665145874,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.9355251789093018,
+        "stage2_time": 3.8272194862365723,
+        "total_time": 7.762744665145874,
+        "arrow_direction": "up",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "A red arrow is displayed on the phone screen atop an RC car on a gray mat.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing directly towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) is pointing up. The target is a blue star to the left of the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star target on the left side of the RC car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow is pointing up, the target is to the left. Therefore, we need to turn left.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "A red arrow is displayed on the phone screen atop an RC car on a gray mat.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing directly towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6118.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 7.5317628383636475,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.452141284942627,
+        "stage2_time": 4.0796215534210205,
+        "total_time": 7.5317628383636475,
+        "arrow_direction": "right",
+        "action": "right-backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone on top with a red arrow displayed on the screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is oriented towards the right side of the screen.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car on a track. Mission: go to the blue square.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue square is located on the bottom left of the car.",
+          "target_relative_direction": "down-left",
+          "angle_difference": "135°",
+          "reasoning": "Car facing right, target is down-left. Need to move left-backward.",
+          "action": "right-backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone on top with a red arrow displayed on the screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is oriented towards the right side of the screen.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6118.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.087193489074707,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.306847095489502,
+        "stage2_time": 3.780346393585205,
+        "total_time": 7.087193489074707,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with phone screen showing a red arrow. The arrow represents the direction of the car.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces toward the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) faces up. A blue triangle is located in the upper right corner.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle in the top-right quadrant.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow faces up, target is up-right, so move right-forward to reach the target.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with phone screen showing a red arrow. The arrow represents the direction of the car.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces toward the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6119.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.218893766403198,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5510525703430176,
+        "stage2_time": 3.6678411960601807,
+        "total_time": 7.218893766403198,
+        "arrow_direction": "right",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone attached, showing a red arrow on the screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing right.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) needs to go to the blue star.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "The blue star is on the left side of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "180°",
+          "reasoning": "The car is facing right, but the target (blue star) is on the left. Therefore, we need to go backward.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone attached, showing a red arrow on the screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen is facing right.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6119.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 9.392135858535767,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 4.680881977081299,
+        "stage2_time": 4.711253881454468,
+        "total_time": 9.392135858535767,
+        "arrow_direction": "right",
+        "action": "right",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached to it. The phone displays a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the right side of the screen.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car (red arrow) and a blue square are on the table. The arrow points right.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue square is located below the RC car.",
+          "target_relative_direction": "down",
+          "angle_difference": "90°",
+          "reasoning": "Arrow points right, target is down. Therefore action should be 'right'.",
+          "action": "right",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached to it. The phone displays a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the right side of the screen.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6119.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 7.41199803352356,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.5393521785736084,
+        "stage2_time": 3.872645854949951,
+        "total_time": 7.41199803352356,
+        "arrow_direction": "right",
+        "action": "left-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone attached, showing a RED ARROW on screen. The arrow indicates the direction.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The POINTED tip of the red arrow on the phone screen points towards the right.",
+          "arrow_direction": "right",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing right. Blue triangle target is located to the top right of the car.",
+          "stage1_arrow_direction": "right",
+          "target_analysis": "Blue triangle is at top right of car.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "The arrow points right. The target is up-right of the car. The action should be left-forward.",
+          "action": "left-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone attached, showing a RED ARROW on screen. The arrow indicates the direction.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The POINTED tip of the red arrow on the phone screen points towards the right.",
+            "arrow_direction": "right",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6120.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 7.60224175453186,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.782597780227661,
+        "stage2_time": 3.819643974304199,
+        "total_time": 7.60224175453186,
+        "arrow_direction": "up",
+        "action": "left",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone attached showing a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow facing up. Target is blue star to the left.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star on paper, to the left of the car.",
+          "target_relative_direction": "left",
+          "angle_difference": "90°",
+          "reasoning": "Arrow is facing up. Target is to the left. So action is to turn left.",
+          "action": "left",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone attached showing a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow faces towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6120.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.141523838043213,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.3043758869171143,
+        "stage2_time": 3.836627244949341,
+        "total_time": 7.141523838043213,
+        "arrow_direction": "up",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone screen showing a red arrow pointing up.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces up.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "The RC car (red arrow) is facing up. The blue square is located below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue square at the bottom of the image.",
+          "target_relative_direction": "down",
+          "angle_difference": "180°",
+          "reasoning": "Car is facing up. The target is down. Therefore, the car needs to move backward to reach the target.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone screen showing a red arrow pointing up.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone screen faces up.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6120.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 7.234941482543945,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.6117348670959473,
+        "stage2_time": 3.623206615447998,
+        "total_time": 7.234941482543945,
+        "arrow_direction": "up",
+        "action": "right-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car with a phone attached, displaying a red arrow.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing up.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up. The blue triangle is located above and slightly to the right.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle is located up and to the right of the car.",
+          "target_relative_direction": "up-right",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up, target is up-right. Best action is right-forward to align the car with the target.",
+          "action": "right-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car with a phone attached, displaying a red arrow.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing up.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6121.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 7.637404203414917,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.826834201812744,
+        "stage2_time": 3.810570001602173,
+        "total_time": 7.637404203414917,
+        "arrow_direction": "up",
+        "action": "left-forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached to it, showing a red arrow pointing UP on the screen.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow on the phone's screen is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up. Blue star target is located on the left side of the RC car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue star on the left side.",
+          "target_relative_direction": "up-left",
+          "angle_difference": "45°",
+          "reasoning": "Arrow points up, target is up-left. According to the table, the action should be left-forward.",
+          "action": "left-forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached to it, showing a red arrow pointing UP on the screen.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow on the phone's screen is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6121.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 7.495326280593872,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.4233345985412598,
+        "stage2_time": 4.070990562438965,
+        "total_time": 7.495326280593872,
+        "arrow_direction": "up",
+        "action": "backward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "The RC car has a phone attached showing a red arrow pointing up. The RC car is also pointing up.",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is pointing towards the top of the phone screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car facing up, target (blue square) located below the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Target is the blue square, located below the car.",
+          "target_relative_direction": "down",
+          "angle_difference": "180°",
+          "reasoning": "Arrow is up, target is down. The car needs to move backward to reach the target.",
+          "action": "backward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "The RC car has a phone attached showing a red arrow pointing up. The RC car is also pointing up.",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is pointing towards the top of the phone screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    {
+      "image_path": "test\\IMG_6121.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 7.424288749694824,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "two_stage_analysis": true,
+        "stage1_time": 3.1856987476348877,
+        "stage2_time": 4.237591505050659,
+        "total_time": 7.424288749694824,
+        "arrow_direction": "up",
+        "action": "forward",
+        "confidence": "high",
+        "stage1_result": {
+          "observation": "RC car has a phone screen attached showing a RED ARROW pointing UP. ",
+          "arrow_found": true,
+          "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+          "arrow_direction": "up",
+          "confidence": "high"
+        },
+        "stage2_result": {
+          "observation": "RC car with arrow pointing up. Blue triangle is located above the car.",
+          "stage1_arrow_direction": "up",
+          "target_analysis": "Blue triangle is at the top of the image.",
+          "target_relative_direction": "up",
+          "angle_difference": "0°",
+          "reasoning": "Arrow is pointing up. The target is up. Therefore, move forward.",
+          "action": "forward",
+          "confidence": "high",
+          "stage1_analysis": {
+            "observation": "RC car has a phone screen attached showing a RED ARROW pointing UP. ",
+            "arrow_found": true,
+            "arrow_tip_analysis": "The pointed tip of the red arrow is facing towards the top of the screen.",
+            "arrow_direction": "up",
+            "confidence": "high"
+          }
+        }
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 17:18:22"
+}

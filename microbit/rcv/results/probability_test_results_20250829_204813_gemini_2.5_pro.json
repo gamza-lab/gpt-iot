@@ -1,0 +1,2030 @@
+{
+  "test_info": {
+    "start_time": "20250829_204813",
+    "end_time": "20250829_211139",
+    "test_data_file": "test/test.csv",
+    "test_images_dir": "test",
+    "test_type": "probability_distribution"
+  },
+  "prompt_info": {
+    "model_name": "gemini-2.5-pro",
+    "prompt_type": "probability",
+    "system_prompt_length": 4655,
+    "full_system_prompt": "You are controlling an RC car from a top-down camera view.\n\nMission: \"{user_instruction}\"\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)\n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\nWhen the car moves \"forward\", it goes in the direction the arrow points.\n\n**STEP 1: FIND THE RC CAR (RED ARROW)**\nLook for the RED ARROW on the screen:\n- The arrow IS the RC car\n- The POINTED TIP shows the car's front/nose\n- The arrow's direction = where the car will go if it moves forward\n\n**8-DIRECTION SYSTEM FOR ARROW:**\nWhere does the arrow's TIP point on your screen?\n- Points toward TOP edge → \"up\" ↑\n- Points toward BOTTOM edge → \"down\" ↓\n- Points toward LEFT edge → \"left\" ←\n- Points toward RIGHT edge → \"right\" →\n- Points toward TOP-RIGHT corner → \"up-right\" ↗\n- Points toward TOP-LEFT corner → \"up-left\" ↖\n- Points toward BOTTOM-RIGHT corner → \"down-right\" ↘\n- Points toward BOTTOM-LEFT corner → \"down-left\" ↙\n\n**STEP 2: FIND THE TARGET**\nLocate the target object mentioned in the mission:\n- Where is it on the screen?\n- What does it look like?\n\n**STEP 3: CALCULATE PATH FROM CAR TO TARGET**\nDraw an imaginary line from the arrow (RC car) to the target.\nWhich direction is the target relative to the car's current position?\n- Target above the car → target is \"up\"\n- Target below the car → target is \"down\"\n- Target left of the car → target is \"left\"\n- Target right of the car → target is \"right\"\n- (and diagonal combinations)\n\n**STEP 4: ANALYZE ALL POSSIBLE ACTIONS AND ASSIGN PROBABILITIES**\n\n**AVAILABLE ACTIONS:**\n- \"forward\": Move in arrow's pointing direction\n- \"right-forward\": Move forward while turning right (45° clockwise)\n- \"right\": Turn right (90° clockwise)\n- \"right-backward\": Move backward while turning right (135° clockwise)\n- \"backward\": Move opposite to arrow's pointing direction (180°)\n- \"left-backward\": Move backward while turning left (135° counter-clockwise)\n- \"left\": Turn left (90° counter-clockwise)\n- \"left-forward\": Move forward while turning left (45° counter-clockwise)\n- \"stop\": Stay in place (safety action)\n\n**PROBABILITY ASSIGNMENT LOGIC:**\nFor each action, calculate the probability (0.0 to 1.0) based on:\n1. **Alignment with target direction** (highest weight)\n   - Perfect alignment: 0.8-1.0 probability\n   - 45° off: 0.4-0.7 probability\n   - 90° off: 0.1-0.4 probability\n   - 135° off: 0.05-0.2 probability\n   - 180° off: 0.0-0.1 probability\n\n2. **Mission context** (medium weight)\n   - Actions that help achieve the mission goal get higher probability\n   - Actions that move away from target get lower probability\n\n3. **Safety considerations** (low weight)\n   - \"stop\" should have baseline probability of 0.05-0.1\n   - Unsafe actions (if any obstacles) get reduced probability\n\n**CRITICAL RULES:**\n1. ALL probabilities MUST sum to 1.0 (exactly)\n2. The most appropriate action should have the highest probability\n3. At least 3 actions should have non-zero probability for robustness\n4. \"stop\" should always have at least 0.05 probability for safety\n5. Probabilities should reflect uncertainty and multiple viable options\n\n**OUTPUT (JSON only - Probability Distribution):**\n**IMPORTANT: Keep your entire response under 1200 characters. Be concise and precise.**\n\n{{\n  \"observation\": \"Brief description of what I see (max 100 chars)\",\n  \"arrow_analysis\": \"Arrow location and direction (max 80 chars)\",\n  \"arrow_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear\",\n  \"target_analysis\": \"Target location (max 80 chars)\",\n  \"target_relative_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left\",\n  \"reasoning\": \"Concise logic for probability distribution (max 150 chars)\",\n  \"action_probabilities\": {{\n    \"forward\": 0.0,\n    \"right-forward\": 0.0,\n    \"right\": 0.0,\n    \"right-backward\": 0.0,\n    \"backward\": 0.0,\n    \"left-backward\": 0.0,\n    \"left\": 0.0,\n    \"left-forward\": 0.0,\n    \"stop\": 0.05\n  }},\n  \"recommended_action\": \"Action with highest probability\",\n  \"confidence\": \"high/medium/low\"\n}}\n\n**PROBABILITY VALIDATION:**\nBefore finalizing output:\n1. Verify all probabilities sum to exactly 1.0\n2. Ensure the recommended_action matches the highest probability\n3. Check that at least 3 actions have non-zero probability\n4. Confirm \"stop\" has minimum 0.05 probability\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front\n- \"forward\" = go where arrow points\n- \"backward\" = go opposite to arrow\n- Return ONLY the JSON object\n- **ALL PROBABILITIES MUST SUM TO 1.0**\n- **KEEP RESPONSE UNDER 1200 CHARACTERS TOTAL**"
+  },
+  "test_summary": {
+    "total_tests": 40,
+    "successful_tests": 1,
+    "failed_tests": 39,
+    "accuracy": 2.5,
+    "avg_probability_score": 31.75,
+    "top_action_accuracy": 32.5,
+    "avg_processing_time": 17.688583184511234,
+    "confidence_distribution": {
+      "high": 36
+    },
+    "action_accuracy": {
+      "left-backward": {
+        "correct": 0,
+        "total": 4,
+        "avg_prob_score": 51.25
+      },
+      "left": {
+        "correct": 0,
+        "total": 2,
+        "avg_prob_score": 70.0
+      },
+      "right": {
+        "correct": 0,
+        "total": 5,
+        "avg_prob_score": 18.2
+      },
+      "forward": {
+        "correct": 0,
+        "total": 5,
+        "avg_prob_score": 19.8
+      },
+      "backward": {
+        "correct": 1,
+        "total": 6,
+        "avg_prob_score": 41.0
+      },
+      "right-backward": {
+        "correct": 0,
+        "total": 8,
+        "avg_prob_score": 16.875
+      },
+      "right-forward": {
+        "correct": 0,
+        "total": 3,
+        "avg_prob_score": 70.66666666666667
+      },
+      "left-forward": {
+        "correct": 0,
+        "total": 3,
+        "avg_prob_score": 47.333333333333336
+      }
+    },
+    "probability_stats": {
+      "avg_expected_prob": 0.2794444444444444,
+      "avg_sum_deviation": 6.1679056923619804e-18,
+      "avg_diversity": 4.666666666666667
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "recommended": "left-forward",
+        "expected_prob": 0.0,
+        "probability_score": 6.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue star",
+        "expected": "left",
+        "recommended": "left",
+        "expected_prob": 0.65,
+        "probability_score": 71.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "recommended": "right-backward",
+        "expected_prob": 0.15,
+        "probability_score": 23.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "recommended": "right-forward",
+        "expected_prob": 0.2,
+        "probability_score": 28.000000000000004,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "recommended": "right-backward",
+        "expected_prob": 0.55,
+        "probability_score": 60.999999999999986,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-forward",
+        "recommended": "right-forward",
+        "expected_prob": 0.7,
+        "probability_score": 76.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue star",
+        "expected": "forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.1,
+        "probability_score": 16.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "recommended": "right",
+        "expected_prob": 0.0,
+        "probability_score": 8.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right",
+        "recommended": "right-forward",
+        "expected_prob": 0.1,
+        "probability_score": 18.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to blue star",
+        "expected": "left",
+        "recommended": "left",
+        "expected_prob": 0.65,
+        "probability_score": 69.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to blue square",
+        "expected": "backward",
+        "recommended": "backward",
+        "expected_prob": 0.65,
+        "probability_score": 75.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-forward",
+        "recommended": "right-forward",
+        "expected_prob": 0.6,
+        "probability_score": 68.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.6,
+        "probability_score": 65.99999999999999,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.55,
+        "probability_score": 63.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.1,
+        "probability_score": 16.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-forward",
+        "recommended": null,
+        "expected_prob": 0.0,
+        "probability_score": 0.0,
+        "confidence": null
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue square",
+        "expected": "forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.15,
+        "probability_score": 23.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-backward",
+        "recommended": "right-forward",
+        "expected_prob": 0.0,
+        "probability_score": 6.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "recommended": "right-forward",
+        "expected_prob": 0.0,
+        "probability_score": 8.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "recommended": null,
+        "expected_prob": 0.0,
+        "probability_score": 0.0,
+        "confidence": null
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "recommended": null,
+        "expected_prob": 0.0,
+        "probability_score": 0.0,
+        "confidence": null
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.05,
+        "probability_score": 13.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "recommended": "right-forward",
+        "expected_prob": 0.3,
+        "probability_score": 38.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "recommended": "right-backward",
+        "expected_prob": 0.25,
+        "probability_score": 33.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.15,
+        "probability_score": 23.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.0,
+        "probability_score": 8.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.65,
+        "probability_score": 73.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.2,
+        "probability_score": 28.000000000000004,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "recommended": "forward",
+        "expected_prob": 0.0,
+        "probability_score": 6.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.6,
+        "probability_score": 68.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "recommended": "left-backward",
+        "expected_prob": 0.55,
+        "probability_score": 63.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "recommended": "forward",
+        "expected_prob": 0.0,
+        "probability_score": 6.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-forward",
+        "recommended": "left-backward",
+        "expected_prob": 0.0,
+        "probability_score": 8.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "recommended": "left-forward",
+        "expected_prob": 0.01,
+        "probability_score": 6.999999999999999,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "recommended": "backward",
+        "expected_prob": 0.15,
+        "probability_score": 23.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-forward",
+        "recommended": "right-forward",
+        "expected_prob": 0.6,
+        "probability_score": 68.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "recommended": "left-forward",
+        "expected_prob": 0.0,
+        "probability_score": 8.0,
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue square",
+        "expected": "backward",
+        "recommended": null,
+        "expected_prob": 0.0,
+        "probability_score": 0.0,
+        "confidence": null
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "recommended": "left-forward",
+        "expected_prob": 0.1,
+        "probability_score": 16.0,
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.25,
+        "left-forward": 0.6,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 19.19874405860901,
+      "success": false,
+      "probability_score": 6.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "An RC car with a phone screen is on the right, facing a blue star drawn on paper on the left.",
+        "arrow_analysis": "The red arrow is on the phone screen, located center-right, pointing up-left.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue star is on a piece of paper to the left of the RC car.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is pointing up-left (↖) and the target is to the left (←). The most efficient move is left-forward, which turns and moves towards the target.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.25,
+          "left-forward": 0.6,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.05,
+        "left": 0.65,
+        "left-forward": 0.25,
+        "stop": 0.05
+      },
+      "recommended_action": "left",
+      "confidence": "high",
+      "processing_time": 16.033045053482056,
+      "success": false,
+      "probability_score": 71.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is on a white table with three shapes: a blue star, a blue square, and a blue triangle.",
+        "arrow_analysis": "The RC car is in the center of the view, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a piece of paper to the left of the RC car.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is pointing up, but the target is directly to the left. A 90-degree turn left is the most efficient action to align with the target.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.05,
+          "left": 0.65,
+          "left-forward": 0.25,
+          "stop": 0.05
+        },
+        "recommended_action": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.05,
+        "right": 0.15,
+        "right-backward": 0.55,
+        "backward": 0.2,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 15.018826007843018,
+      "success": false,
+      "probability_score": 23.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the lower center of a white table with three blue shapes on paper.",
+        "arrow_analysis": "The RC car is in the lower-middle, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is on a paper in the lower-right of the frame.",
+        "target_relative_direction": "down-right",
+        "reasoning": "The car is pointing up, but the target is down-right. The most efficient action is 'right-backward' to move directly towards the target.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.05,
+          "right": 0.15,
+          "right-backward": 0.55,
+          "backward": 0.2,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "action_probabilities": {
+        "forward": 0.2,
+        "right-forward": 0.6,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 14.39443826675415,
+      "success": false,
+      "probability_score": 28.000000000000004,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on a white table with three blue shapes on paper.",
+        "arrow_analysis": "The RC car is in the lower-middle area, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a paper in the top-right corner.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car faces 'up' and the target is 'up-right'. The optimal action is 'right-forward' to move directly towards the target. 'Forward' is also good.",
+        "action_probabilities": {
+          "forward": 0.2,
+          "right-forward": 0.6,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.1,
+        "right-backward": 0.025,
+        "backward": 0.7,
+        "left-backward": 0.025,
+        "left": 0.1,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "backward",
+      "confidence": "high",
+      "processing_time": 16.93355083465576,
+      "success": true,
+      "probability_score": 80.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is at the top-left, with a blue star target below it on the left.",
+        "arrow_analysis": "The red arrow is in the top-left quadrant, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a paper in the middle-left of the table.",
+        "target_relative_direction": "down",
+        "reasoning": "The car is facing directly away from the target. The most efficient action is to move backward. Turning left or right are secondary options to reorient.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.1,
+          "right-backward": 0.025,
+          "backward": 0.7,
+          "left-backward": 0.025,
+          "left": 0.1,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.15,
+        "right-backward": 0.55,
+        "backward": 0.2,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.1
+      },
+      "recommended_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 18.717888832092285,
+      "success": false,
+      "probability_score": 60.999999999999986,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is at the top-left. The target blue square is at the bottom-right.",
+        "arrow_analysis": "The RC car is in the top-left area, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is on a paper in the bottom-right of the view.",
+        "target_relative_direction": "down-right",
+        "reasoning": "The car is facing up, but the target is down-right. The most direct action is to move backward while turning right, which moves the car towards the target.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.15,
+          "right-backward": 0.55,
+          "backward": 0.2,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.1
+        },
+        "recommended_action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "action_probabilities": {
+        "forward": 0.15,
+        "right-forward": 0.7,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 16.86378812789917,
+      "success": false,
+      "probability_score": 76.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is on a white table with three paper shapes. The target is the blue triangle.",
+        "arrow_analysis": "The RC car is in the top-left area, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a paper in the top-right corner.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car is pointing up, and the target is up-right. The most efficient move is 'right-forward' to turn and move towards the target. 'Forward' and 'right' are also viable.",
+        "action_probabilities": {
+          "forward": 0.15,
+          "right-forward": 0.7,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "forward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.2,
+        "left-forward": 0.65,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.64327096939087,
+      "success": false,
+      "probability_score": 16.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the bottom-left corner, with a blue star target to its upper-left.",
+        "arrow_analysis": "The RC car is in the bottom-left, with the red arrow pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a piece of paper in the middle-left of the view.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing up, but the target is up-left. The optimal move is 'left-forward' to turn and move towards the target. Turning 'left' is also a good option.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.2,
+          "left-forward": 0.65,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.05,
+        "right-forward": 0.25,
+        "right": 0.6,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right",
+      "confidence": "high",
+      "processing_time": 15.827040910720825,
+      "success": false,
+      "probability_score": 8.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is at the bottom-left. The target blue square is at the bottom-right.",
+        "arrow_analysis": "The RC car is in the bottom-left corner, pointing towards the top.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is located in the bottom-right area of the table.",
+        "target_relative_direction": "right",
+        "reasoning": "The car is pointing up but the target is to the right. The most efficient action is to turn 90 degrees right to face the target directly.",
+        "action_probabilities": {
+          "forward": 0.05,
+          "right-forward": 0.25,
+          "right": 0.6,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.7,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 16.44520115852356,
+      "success": false,
+      "probability_score": 18.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car at bottom-left on a white table with three blue shapes on paper.",
+        "arrow_analysis": "The RC car is in the bottom-left, with the arrow pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is in the top-right corner of the table.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car is pointing up, and the target is up-right. The most direct path is to move forward while turning right. Forward and right are also viable moves.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.7,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.65,
+        "left-forward": 0.3,
+        "stop": 0.05
+      },
+      "recommended_action": "left",
+      "confidence": "high",
+      "processing_time": 15.480753898620605,
+      "success": false,
+      "probability_score": 69.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car in the center with a blue star on the left, a blue square below, and a blue triangle above.",
+        "arrow_analysis": "The red arrow is in the center of the view, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a piece of paper to the left of the RC car.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is facing up, but the target is to the left. A 90-degree turn left is required to face the target. 'left' is the most direct action for alignment.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.65,
+          "left-forward": 0.3,
+          "stop": 0.05
+        },
+        "recommended_action": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.1,
+        "right-backward": 0.05,
+        "backward": 0.65,
+        "left-backward": 0.05,
+        "left": 0.1,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "backward",
+      "confidence": "high",
+      "processing_time": 17.71497893333435,
+      "success": false,
+      "probability_score": 75.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "The RC car is in the center, with a blue star to the left, a triangle above, and a square below.",
+        "arrow_analysis": "The red arrow is in the center of the screen, pointing towards the top.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is at the bottom of the screen.",
+        "target_relative_direction": "down",
+        "reasoning": "The car is facing 180 degrees away from the target. The most efficient action is to move backward directly towards the square. Turning is a secondary option.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.1,
+          "right-backward": 0.05,
+          "backward": 0.65,
+          "left-backward": 0.05,
+          "left": 0.1,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "action_probabilities": {
+        "forward": 0.2,
+        "right-forward": 0.6,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 14.902767896652222,
+      "success": false,
+      "probability_score": 68.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car in the center with a red arrow on its screen. A blue triangle is in the top-right.",
+        "arrow_analysis": "The red arrow is in the center of the image, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a piece of paper in the top-right of the view.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car is facing up, and the target is up-right. The optimal move is right-forward to go directly to the target. Forward and right are also good moves.",
+        "action_probabilities": {
+          "forward": 0.2,
+          "right-forward": 0.6,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "action_probabilities": {
+        "forward": 0.2,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.15,
+        "left-forward": 0.6,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 15.725148916244507,
+      "success": false,
+      "probability_score": 65.99999999999999,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is at the bottom-right. The target blue star is at the middle-left.",
+        "arrow_analysis": "The red arrow is on the phone, located at the bottom-right, pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a piece of paper in the middle-left area.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing up, but the target is up-left. The optimal move is 'left-forward' to simultaneously turn and move towards the star.",
+        "action_probabilities": {
+          "forward": 0.2,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.15,
+          "left-forward": 0.6,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.05,
+        "backward": 0.2,
+        "left-backward": 0.55,
+        "left": 0.15,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 19.982313871383667,
+      "success": false,
+      "probability_score": 63.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car is on the right side of a table with several hand-drawn shapes on paper.",
+        "arrow_analysis": "The arrow is on the right, pointing towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is on a piece of paper in the bottom-left area.",
+        "target_relative_direction": "down-left",
+        "reasoning": "The car is pointing up, but the target is down-left. The optimal action is to move backward and turn left simultaneously, making 'left-backward' the best choice.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.05,
+          "backward": 0.2,
+          "left-backward": 0.55,
+          "left": 0.15,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.2,
+        "left-forward": 0.65,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 17.504173040390015,
+      "success": false,
+      "probability_score": 16.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is in the bottom-right. The target blue triangle is at the top-center.",
+        "arrow_analysis": "The red arrow is in the bottom-right of the screen, pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a paper in the top-center area.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is facing 'up' and the target is 'up-left'. The most efficient action is 'left-forward' to simultaneously turn and move towards the target.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.2,
+          "left-forward": 0.65,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-forward",
+      "action_probabilities": null,
+      "recommended_action": null,
+      "confidence": null,
+      "processing_time": null,
+      "success": false,
+      "probability_score": 0.0,
+      "top_action_correct": false,
+      "analysis_result": null
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "forward",
+      "action_probabilities": {
+        "forward": 0.15,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.05,
+        "left": 0.15,
+        "left-forward": 0.6,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.117034196853638,
+      "success": false,
+      "probability_score": 23.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is in the middle-right, with a blue square target in the bottom-left.",
+        "arrow_analysis": "The red arrow is on the car, pointing towards the left edge of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The blue square is on a piece of paper in the bottom-left corner.",
+        "target_relative_direction": "down-left",
+        "reasoning": "The car is pointing left (←) and the target is down-left (↙). The most efficient action is left-forward, which moves directly towards the target.",
+        "action_probabilities": {
+          "forward": 0.15,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.05,
+          "left": 0.15,
+          "left-forward": 0.6,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.65,
+        "right": 0.2,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 21.19972014427185,
+      "success": false,
+      "probability_score": 6.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on a white table with three paper drawings: a star, a square, and a triangle.",
+        "arrow_analysis": "The RC car is in the center-right of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The blue triangle is on a paper in the upper-middle of the image.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is facing left, and the target is up-left. The most efficient move is 'right-forward' to turn and move towards the target simultaneously.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.65,
+          "right": 0.2,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.15,
+        "right-forward": 0.65,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 18.90873908996582,
+      "success": false,
+      "probability_score": 8.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the bottom-left, with a blue star target in the upper-left.",
+        "arrow_analysis": "The RC car is in the bottom-left corner, with the red arrow pointing left.",
+        "arrow_direction": "left",
+        "target_analysis": "The blue star is on a piece of paper in the upper-left quadrant.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing left, and the target is up-left. The most efficient action is 'right-forward' to turn 45 degrees clockwise while moving towards the target.",
+        "action_probabilities": {
+          "forward": 0.15,
+          "right-forward": 0.65,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "action_probabilities": null,
+      "recommended_action": null,
+      "confidence": null,
+      "processing_time": 21.971328020095825,
+      "success": false,
+      "probability_score": 0.0,
+      "top_action_correct": false,
+      "analysis_result": null
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "action_probabilities": null,
+      "recommended_action": null,
+      "confidence": null,
+      "processing_time": 21.15751028060913,
+      "success": false,
+      "probability_score": 0.0,
+      "top_action_correct": false,
+      "analysis_result": null
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.1,
+        "right-backward": 0.05,
+        "backward": 0.2,
+        "left-backward": 0.6,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 16.487847089767456,
+      "success": false,
+      "probability_score": 13.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the bottom right, with three blue shapes on paper. The target is the blue star.",
+        "arrow_analysis": "The red arrow is in the bottom right of the frame, pointing downwards.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue star is on a piece of paper in the top-left corner.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is facing down, but the target is up-left. The car needs to reverse and turn left. `left-backward` is the most direct action to move towards the target.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.1,
+          "right-backward": 0.05,
+          "backward": 0.2,
+          "left-backward": 0.6,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "action_probabilities": {
+        "forward": 0.05,
+        "right-forward": 0.5,
+        "right": 0.3,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.1,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 25.816172122955322,
+      "success": false,
+      "probability_score": 38.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on a white table with three paper shapes: a square, a star, and a triangle.",
+        "arrow_analysis": "The red arrow is in the bottom-right of the image, pointing down.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue square is on a paper in the bottom-left of the image.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is pointing down and the target is to the left. A clockwise turn is required. 'right-forward' is the most efficient move to turn and approach.",
+        "action_probabilities": {
+          "forward": 0.05,
+          "right-forward": 0.5,
+          "right": 0.3,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.1,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.15,
+        "right-backward": 0.5,
+        "backward": 0.25,
+        "left-backward": 0.05,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 18.69143295288086,
+      "success": false,
+      "probability_score": 33.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car at bottom-right, with blue triangle target at the top-center.",
+        "arrow_analysis": "The red arrow is at the bottom-right of the image, pointing down.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue triangle is on a paper in the upper-middle area of the screen.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is facing down, directly opposite the target's vertical direction (up-left). It needs to turn around. Right-backward is the most efficient move.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.15,
+          "right-backward": 0.5,
+          "backward": 0.25,
+          "left-backward": 0.05,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.15,
+        "left-backward": 0.45,
+        "left": 0.3,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 17.25426983833313,
+      "success": false,
+      "probability_score": 23.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is in the bottom-right. The target blue star is in the top-left.",
+        "arrow_analysis": "The red arrow is on the phone, located bottom-right, pointing right.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue star is on a piece of paper in the top-left corner.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing right (→) and the target is up-left (↖). The most direct action is to move backward while turning left. Turning left is also good.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.15,
+          "left-backward": 0.45,
+          "left": 0.3,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.05,
+        "right-backward": 0.0,
+        "backward": 0.2,
+        "left-backward": 0.65,
+        "left": 0.05,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 19.928274869918823,
+      "success": false,
+      "probability_score": 8.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on the right, with three shapes on paper: a square, a star, and a triangle.",
+        "arrow_analysis": "The RC car is on the right side of the frame, pointing right.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue square is on a piece of paper in the bottom-left corner.",
+        "target_relative_direction": "down-left",
+        "reasoning": "The car is pointing right, but the target is down-left. The most efficient move is left-backward, which moves towards the target. Backward is also good.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.05,
+          "right-backward": 0.0,
+          "backward": 0.2,
+          "left-backward": 0.65,
+          "left": 0.05,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.1,
+        "left-backward": 0.65,
+        "left": 0.15,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 16.2347469329834,
+      "success": false,
+      "probability_score": 73.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car in the bottom-right, with three shapes (star, triangle, square) on the table.",
+        "arrow_analysis": "The red arrow is in the bottom-right, pointing towards the right edge.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue triangle is located in the top-center of the image.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing right (→) and the target is up-left (↖). The most direct action is left-backward, which moves the car up-left. Turning left is also good.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.1,
+          "left-backward": 0.65,
+          "left": 0.15,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.05,
+        "right-backward": 0.05,
+        "backward": 0.2,
+        "left-backward": 0.65,
+        "left": 0.0,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 20.12519598007202,
+      "success": false,
+      "probability_score": 28.000000000000004,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on a grey track, with three blue shapes on paper around it.",
+        "arrow_analysis": "The red arrow is in the upper-middle of the image, on the track.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue star is on a piece of paper in the upper-left corner.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is facing down, directly away from the target which is up-left. The most efficient action is left-backward, which moves the car up and left.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.05,
+          "right-backward": 0.05,
+          "backward": 0.2,
+          "left-backward": 0.65,
+          "left": 0.0,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "action_probabilities": {
+        "forward": 0.75,
+        "right-forward": 0.05,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.15
+      },
+      "recommended_action": "forward",
+      "confidence": "high",
+      "processing_time": 15.619420289993286,
+      "success": false,
+      "probability_score": 6.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is on a grey track, with a blue square target below it.",
+        "arrow_analysis": "The red arrow is in the upper-middle of the screen, pointing down.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue square is at the bottom of the screen.",
+        "target_relative_direction": "down",
+        "reasoning": "The car's direction is perfectly aligned with the target's location. Moving forward is the most direct and efficient action.",
+        "action_probabilities": {
+          "forward": 0.75,
+          "right-forward": 0.05,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.15
+        },
+        "recommended_action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.05,
+        "left": 0.2,
+        "left-forward": 0.6,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.13460874557495,
+      "success": false,
+      "probability_score": 68.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car on a grey track, with three blue shapes on paper around it.",
+        "arrow_analysis": "The RC car is in the upper-middle of the image, on a track.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue triangle is on a piece of paper in the upper-right.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car is facing right, and the target is up-right. The most efficient move is left-forward, which turns and moves towards the target simultaneously.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.05,
+          "left": 0.2,
+          "left-forward": 0.6,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.2,
+        "left-backward": 0.55,
+        "left": 0.15,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 18.59025812149048,
+      "success": false,
+      "probability_score": 63.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car on a table with three drawn shapes: a blue star, triangle, and square.",
+        "arrow_analysis": "The RC car is in the middle-left area, with the red arrow pointing right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target blue star is on a piece of paper in the top-left corner.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car faces right, but the target is up-left. A 135° counter-clockwise correction is needed. Left-backward moves towards the target while turning.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.2,
+          "left-backward": 0.55,
+          "left": 0.15,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "action_probabilities": {
+        "forward": 0.8,
+        "right-forward": 0.05,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.1,
+        "stop": 0.05
+      },
+      "recommended_action": "forward",
+      "confidence": "high",
+      "processing_time": 15.880683898925781,
+      "success": false,
+      "probability_score": 6.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "An RC car is on a white table with several drawings. The target is a blue square.",
+        "arrow_analysis": "The red arrow is on the phone screen, located in the middle of the view.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue square is on a piece of paper at the bottom of the screen.",
+        "target_relative_direction": "down",
+        "reasoning": "The car (red arrow) is pointing directly at the target (blue square). Therefore, moving forward is the most direct and optimal path.",
+        "action_probabilities": {
+          "forward": 0.8,
+          "right-forward": 0.05,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.1,
+          "stop": 0.05
+        },
+        "recommended_action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.05,
+        "backward": 0.25,
+        "left-backward": 0.55,
+        "left": 0.1,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 20.071934938430786,
+      "success": false,
+      "probability_score": 8.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car on a white table with three drawings: a star, a square, and a triangle.",
+        "arrow_analysis": "The red arrow is on the phone screen, located middle-left on the table.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue triangle is on a piece of paper in the top-right corner.",
+        "target_relative_direction": "up-right",
+        "reasoning": "The car is facing down (away from the target). The target is up-right. The most efficient action is to move backward (up) while turning left (towards right).",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.05,
+          "backward": 0.25,
+          "left-backward": 0.55,
+          "left": 0.1,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "action_probabilities": {
+        "forward": 0.15,
+        "right-forward": 0.01,
+        "right": 0.01,
+        "right-backward": 0.01,
+        "backward": 0.01,
+        "left-backward": 0.01,
+        "left": 0.1,
+        "left-forward": 0.65,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.134979963302612,
+      "success": false,
+      "probability_score": 6.999999999999999,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the upper left, with a blue star target to its left.",
+        "arrow_analysis": "The RC car is in the upper left, pointing towards the top-left corner.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue star is on a paper to the left of the car.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is pointing up-left and the target is to the left. The most direct action is to turn left while moving forward to align with the target.",
+        "action_probabilities": {
+          "forward": 0.15,
+          "right-forward": 0.01,
+          "right": 0.01,
+          "right-backward": 0.01,
+          "backward": 0.01,
+          "left-backward": 0.01,
+          "left": 0.1,
+          "left-forward": 0.65,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.0,
+        "right-forward": 0.0,
+        "right": 0.05,
+        "right-backward": 0.15,
+        "backward": 0.65,
+        "left-backward": 0.0,
+        "left": 0.1,
+        "left-forward": 0.0,
+        "stop": 0.05
+      },
+      "recommended_action": "backward",
+      "confidence": "high",
+      "processing_time": 19.409820079803467,
+      "success": false,
+      "probability_score": 23.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is in the upper left. The target blue square is at the bottom of the frame.",
+        "arrow_analysis": "The arrow is in the upper-left, pointing towards the top-left corner.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue square is at the bottom of the image, slightly left of center.",
+        "target_relative_direction": "down-right",
+        "reasoning": "The car is pointing up-left, almost 180 degrees opposite to the target's down-right direction. Moving backward is the most direct action to reach the target.",
+        "action_probabilities": {
+          "forward": 0.0,
+          "right-forward": 0.0,
+          "right": 0.05,
+          "right-backward": 0.15,
+          "backward": 0.65,
+          "left-backward": 0.0,
+          "left": 0.1,
+          "left-forward": 0.0,
+          "stop": 0.05
+        },
+        "recommended_action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "action_probabilities": {
+        "forward": 0.2,
+        "right-forward": 0.6,
+        "right": 0.1,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.0,
+        "left-forward": 0.05,
+        "stop": 0.05
+      },
+      "recommended_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 16.249216079711914,
+      "success": false,
+      "probability_score": 68.0,
+      "top_action_correct": true,
+      "analysis_result": {
+        "observation": "RC car in the upper-left, with a blue triangle target in the upper-right.",
+        "arrow_analysis": "The RC car is in the upper-left, pointing towards the top-right.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The blue triangle is located in the upper-right of the frame.",
+        "target_relative_direction": "right",
+        "reasoning": "The car is pointing up-right (↗) and the target is to the right (→). The most efficient move is right-forward to align and approach simultaneously.",
+        "action_probabilities": {
+          "forward": 0.2,
+          "right-forward": 0.6,
+          "right": 0.1,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.0,
+          "left-forward": 0.05,
+          "stop": 0.05
+        },
+        "recommended_action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "action_probabilities": {
+        "forward": 0.05,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.05,
+        "left": 0.25,
+        "left-forward": 0.6,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 14.280748128890991,
+      "success": false,
+      "probability_score": 8.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car is on the right, facing up. The blue star target is on the left.",
+        "arrow_analysis": "The red arrow is in the center-right, pointing towards the top edge.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is on a piece of paper in the center-left of the view.",
+        "target_relative_direction": "left",
+        "reasoning": "The car is facing up, but the target is to the left. The most efficient move is to turn left while moving forward (left-forward). A simple left turn is also a good option.",
+        "action_probabilities": {
+          "forward": 0.05,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.05,
+          "left": 0.25,
+          "left-forward": 0.6,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "action_probabilities": null,
+      "recommended_action": null,
+      "confidence": null,
+      "processing_time": 21.35779571533203,
+      "success": false,
+      "probability_score": 0.0,
+      "top_action_correct": false,
+      "analysis_result": null
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "action_probabilities": {
+        "forward": 0.1,
+        "right-forward": 0.0,
+        "right": 0.0,
+        "right-backward": 0.0,
+        "backward": 0.0,
+        "left-backward": 0.0,
+        "left": 0.2,
+        "left-forward": 0.65,
+        "stop": 0.05
+      },
+      "recommended_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 16.847075939178467,
+      "success": false,
+      "probability_score": 16.0,
+      "top_action_correct": false,
+      "analysis_result": {
+        "observation": "RC car in the middle of a white surface with three blue shapes drawn on paper.",
+        "arrow_analysis": "The RC car is in the center-right, with the red arrow pointing up.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a paper at the top-center of the view.",
+        "target_relative_direction": "up-left",
+        "reasoning": "The car is pointing 'up' and the target is 'up-left'. The most direct action is 'left-forward' to turn and move towards the target. 'Left' is a good alternative.",
+        "action_probabilities": {
+          "forward": 0.1,
+          "right-forward": 0.0,
+          "right": 0.0,
+          "right-backward": 0.0,
+          "backward": 0.0,
+          "left-backward": 0.0,
+          "left": 0.2,
+          "left-forward": 0.65,
+          "stop": 0.05
+        },
+        "recommended_action": "left-forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 21:11:39"
+}

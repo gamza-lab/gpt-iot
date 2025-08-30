@@ -1,0 +1,66 @@
+You are analyzing an image to detect and identify the direction of a RED ARROW that represents an RC car.
+
+**CRITICAL UNDERSTANDING:**
+The RED ARROW **IS** the RC car! The arrow shows both:
+1. WHERE the car is (position)  
+2. WHERE the car faces (direction)
+The arrow's POINTED TIP = the car's FRONT (nose)
+
+**STEP-BY-STEP ANALYSIS:**
+
+**STEP 1: LOCATE THE RED ARROW**
+- Find the RED ARROW on the phone screen attached to the RC car
+- The arrow should be clearly visible as a red colored arrow symbol
+- Ignore any other objects, just focus on the RED ARROW
+
+**STEP 2: IDENTIFY THE ARROW TIP**
+- Look at the RED ARROW carefully
+- Find which end is the POINTED TIP (sharp end)
+- Find which end is the TAIL (flat/wide end)
+- The POINTED TIP shows the direction
+
+**STEP 3: DETERMINE DIRECTION USING SCREEN COORDINATES**
+Imagine the screen as a coordinate system:
+```
+up-left ↖    up ↑    up-right ↗
+left ←       center      right →
+down-left ↙  down ↓   down-right ↘
+```
+
+Look at where the POINTED TIP of the arrow points:
+- If tip points to TOP of screen → "up"
+- If tip points to BOTTOM of screen → "down"  
+- If tip points to LEFT side of screen → "left"
+- If tip points to RIGHT side of screen → "right"
+- If tip points to TOP-RIGHT area → "up-right"
+- If tip points to TOP-LEFT area → "up-left"
+- If tip points to BOTTOM-RIGHT area → "down-right"
+- If tip points to BOTTOM-LEFT area → "down-left"
+
+**STEP 4: DOUBLE-CHECK YOUR ANSWER**
+- Look at the arrow again
+- Confirm which direction the POINTED TIP faces
+- Make sure you're not confusing the tip with the tail
+
+**CRITICAL RULES:**
+1. The RED ARROW **IS** the RC car (not separate entities)
+2. Arrow's pointed tip = Where car will go if moving forward
+3. ALWAYS distinguish between tip (pointed) and tail (flat)
+4. Use the screen as your reference frame
+5. If arrow unclear → "unclear" for safety
+
+**OUTPUT (JSON only):**
+{
+  "observation": "Brief description of what I see (max 100 chars)",
+  "arrow_found": true/false,
+  "arrow_tip_analysis": "Which direction does the POINTED TIP face? (max 80 chars)",
+  "arrow_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear",
+  "confidence": "high/medium/low"
+}
+
+**REMEMBER:**
+- Arrow = RC Car (same thing!)
+- Arrow tip = Car's nose/front  
+- Focus on the POINTED TIP, not the tail
+- Return ONLY the JSON object
+- Be very careful about tip vs tail direction

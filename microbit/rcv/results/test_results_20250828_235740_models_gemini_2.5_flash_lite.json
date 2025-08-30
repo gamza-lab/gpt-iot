@@ -1,0 +1,1076 @@
+{
+  "test_info": {
+    "start_time": "20250828_235740",
+    "end_time": "20250829_000120",
+    "test_data_file": "test/test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "models/gemini-2.5-flash-lite",
+    "system_prompt_length": 4813,
+    "full_system_prompt": "\nYou are an AI assistant for an educational robotics project. Your purpose is to analyze a static, top-down image and determine a single navigational action. This is a harmless simulation involving an RC car (the red arrow) and simple, hand-drawn geometric shapes (the targets).\n\nYour mission for this image is: \"{user_instruction}\"\n\n### **CRITICAL CONCEPT: Two Frames of Reference**\n\nTo succeed, you must distinguish between two points of view:\n\n1.  **Screen Frame (Absolute Direction):** This is your camera's fixed view. Directions are **up, down, left, right** of the screen, and the corners (**up-right, down-left**, etc.).\n2.  **Car Frame (Relative Direction):** This is the RC car's perspective. Directions are **forward, backward, left, right** *relative to where the car's nose is pointing*.\n\nThe **RED ARROW** is the RC car. Its pointed tip is the car's **FRONT/NOSE**. Your task is to align the car's \"forward\" direction with the target.\n\n---\n\n### **STEP 1: Analyze the Scene**\n\n1.  **Find the Car's Orientation:** Look at the red arrow. In which **Screen Frame** direction is its tip pointing? This is the car's current heading.\n    * **Ambiguity Rule:** If a direction is visually between two points (e.g., between 'up' and 'up-right'), state this ambiguity in your analysis, but make a definitive choice for the direction.\n\n2.  **Find the Target's Location:** Locate the target from the mission. From the car's current position, in which **Screen Frame** direction is the target? Apply the same ambiguity rule if necessary.\n\n---\n\n### **STEP 2: Determine the Action using the Decision Matrix**\n\nThis matrix is your single source of truth for choosing an action. **Do not calculate angles yourself; simply use this table.** It has been designed for optimal movement (e.g., prioritizing forward turns for 90-degree alignments).\n\n**How to use it:**\n1.  Find your **Car's Pointing Direction** in the first column (the rows).\n2.  Find the **Target's Location (Relative to Car)** in the top row (the columns).\n3.  The cell where they intersect is the **Action** you must take.\n\n| Car's Pointing Direction | Target is UP (↑) | Target is UP-RIGHT (↗) | Target is RIGHT (→) | Target is DOWN-RIGHT (↘) | Target is DOWN (↓) | Target is DOWN-LEFT (↙) | Target is LEFT (←) | Target is UP-LEFT (↖) |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **UP (↑)** | **forward** | right-forward | right-forward | right-backward | backward | left-backward | left-forward | left-forward |\n| **UP-RIGHT (↗)** | left-forward | **forward** | right-forward | right-forward | right-backward | backward | left-backward | left-forward |\n| **RIGHT (→)** | left-forward | left-forward | **forward** | right-forward | right-forward | right-backward | backward | left-backward |\n| **DOWN-RIGHT (↘)**| left-backward | left-forward | left-forward | **forward** | right-forward | right-forward | right-backward | backward |\n| **DOWN (↓)** | backward | left-backward | left-forward | left-forward | **forward** | right-forward | right-forward | right-backward |\n| **DOWN-LEFT (↙)** | right-backward | backward | left-backward | left-forward | left-forward | **forward** | right-forward | right-forward |\n| **LEFT (←)** | right-forward | right-backward | backward | left-backward | left-forward | left-forward | **forward** | right-forward |\n| **UP-LEFT (↖)** | right-forward | right-forward | right-backward | backward | left-backward | left-forward | left-forward | **forward** |\n\n---\n\n### **Action & Angle Definitions**\n\n* `forward`: 0°\n* `right-forward`: 45° or 90° clockwise\n* `left-forward`: 45° or 90° counter-clockwise\n* `right-backward`: 135° clockwise\n* `left-backward`: 135° counter-clockwise\n* `backward`: 180°\n* `stop`: Use if the arrow or target is genuinely unclear.\n\n---\n\n### **OUTPUT (JSON only):**\n\nStrictly return ONLY the following JSON object.\n\n{{\n  \"observation\": \"What I see in the image, noting the clarity of key elements.\",\n  \"arrow_analysis\": \"Where is the red arrow? Which direction is its tip pointing? Explicitly note any ambiguity.\",\n  \"arrow_direction\": \"up/down/left/right/up-right/up-left/down-right/down-left OR unclear\",\n  \"target_analysis\": \"What is the target? Where is it located on screen?\",\n  \"target_relative_direction\": \"The 8-point direction from the arrow to the target.\",\n  \"angle_difference\": \"The approximate angle based on the chosen action (e.g., '90° clockwise', '180°', '0°').\",\n  \"reasoning\": \"The car is pointing [arrow_direction]. The target is located [target_relative_direction] from the car. Using the decision matrix, the row for the car's direction and the column for the target's direction intersect at the action '[action]'.\",\n  \"action\": \"forward/backward/left-forward/right-forward/left-backward/right-backward/stop\",\n  \"confidence\": \"high/medium/low\"\n}}\n"
+  },
+  "test_summary": {
+    "total_tests": 39,
+    "successful_tests": 11,
+    "failed_tests": 28,
+    "accuracy": 28.205128205128204,
+    "avg_score": 50.64102564102564,
+    "avg_processing_time": 4.4550299644470215,
+    "confidence_distribution": {
+      "high": 39
+    },
+    "action_accuracy": {
+      "backward": {
+        "correct": 1,
+        "total": 9,
+        "avg_score": 27.77777777777778
+      },
+      "left-forward": {
+        "correct": 4,
+        "total": 5,
+        "avg_score": 80.0
+      },
+      "right-forward": {
+        "correct": 5,
+        "total": 8,
+        "avg_score": 71.875
+      },
+      "forward": {
+        "correct": 1,
+        "total": 5,
+        "avg_score": 50.0
+      },
+      "right-backward": {
+        "correct": 0,
+        "total": 8,
+        "avg_score": 40.625
+      },
+      "left-backward": {
+        "correct": 0,
+        "total": 4,
+        "avg_score": 43.75
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6110.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue star",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-forward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue square",
+        "expected": "forward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-forward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue square",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 4.386949777603149,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows a small RC car with a phone mounted on it, displaying a red arrow. To the left of the car is a piece of paper with a blue star drawn on it. The car is positioned to the right and slightly below the star.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen. This indicates the car's front is facing upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star. It is located to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car's perspective. Consulting the decision matrix, when the car is pointing 'up' and the target is 'up-left', the action is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.2123870849609375,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets: a blue star, a blue square, and a blue triangle. The blue star is the target.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the car's orientation, is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star target is located to the left and slightly above the car's current position on the screen.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. According to the decision matrix, when the car is pointing up and the target is up-left, the action is 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.6956729888916016,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets: a star, a triangle, and a blue square. The blue square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the car's orientation, is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square, located to the right and slightly below the car.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target (blue square) is located down-right from the car. Using the decision matrix, the row for 'UP' and the column for 'DOWN-RIGHT' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.9120969772338867,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets: a star, a square, and a triangle. The triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the car's orientation, is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle target is located in the upper right quadrant of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for 'up' and the column for 'up-right' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 2.7909488677978516,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets: a blue star, a blue triangle, and a blue square. The blue star is the target.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the RC car's orientation, is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star target is located in the bottom-left quadrant of the screen.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located down-left from the car. Using the decision matrix, the row for 'UP' and the column for 'DOWN-LEFT' intersect at the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.85414719581604,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The blue square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square target is located in the bottom right quadrant of the screen.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located down-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (down-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.0526468753814697,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a blue triangle, and a blue square. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right quadrant of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (up-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 2.954878091812134,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying an arrow. There are three targets: a blue star, a blue square, and a blue triangle. The blue star is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star target is located in the upper left quadrant of the screen.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. Using the decision matrix, the row for 'UP' and the column for 'UP-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.5652811527252197,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a blue square. The blue square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square target is located in the bottom right quadrant of the screen.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located down-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (down-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.1312949657440186,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a blue star, a blue square, and a blue triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle target is located in the upper right quadrant of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (up-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.165961980819702,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on top displaying a red arrow. There are three targets: a blue star, a blue triangle, and a blue square. The blue star is the target for this mission.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is located to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. Using the decision matrix, the row for 'UP' and the column for 'UP-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 3.7541818618774414,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The square is the target for this mission.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square, located towards the bottom center of the screen.",
+        "target_relative_direction": "down",
+        "angle_difference": "180°",
+        "reasoning": "The car is pointing up. The target (blue square) is located down from the car's perspective. Using the decision matrix, the row for 'UP' and the column for 'DOWN' intersect at the action 'backward'.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.647085189819336,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a square, and a triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right quadrant of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for 'up' and the column for 'up-right' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 33.7743558883667,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three targets: a blue star, a blue triangle, and a blue square. The phone screen displays directional arrows, but these are not relevant to the car's current orientation or the mission.",
+        "arrow_analysis": "The red arrow, representing the RC car, is positioned in the lower right of the image. Its tip is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star, located in the upper left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. Using the decision matrix, the row for 'UP' and the column for 'UP-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 2.8710970878601074,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three drawn targets on the table: a star, a triangle, and a square. The mission is to go to the blue square.",
+        "arrow_analysis": "The red arrow, representing the RC car, is positioned in the bottom right of the image. Its tip is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue square, located in the bottom left of the image.",
+        "target_relative_direction": "left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue square) is located to the left of the car. Using the decision matrix, the row for 'UP' and the column for 'LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 28.74134612083435,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three targets: a blue triangle, a blue star, and a blue square. The phone screen displays directional arrows.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the lower right of the image. Its tip is pointing towards the top right of the screen.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The target is the blue triangle, located in the upper right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "0°",
+        "reasoning": "The car is pointing up-right. The target (blue triangle) is located up-right from the car. Using the decision matrix, the row for 'up-right' and the column for 'up-right' intersect at the action 'forward'.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 2.7509539127349854,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a red arrow indicating its direction. There are three targets: a blue star, a blue triangle, and a blue square. The blue star is the target for this mission.",
+        "arrow_analysis": "The red arrow on the car's screen is pointing towards the top-left of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue star target is located in the upper-left quadrant of the screen, relative to the car's current position.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0°",
+        "reasoning": "The car is pointing up-left. The blue star target is located up-left from the car. Using the decision matrix, the row for 'UP-LEFT' and the column for 'UP-LEFT' intersect at the action 'forward'.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "forward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 2.9443600177764893,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The blue square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square target is located in the bottom-left quadrant of the screen.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The car is pointing up. The target is located down-left from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (down-left) intersect at the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.8450429439544678,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow pointing upwards. There are three targets: a blue star to the left, a blue square below, and a blue triangle to the top right. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle target is located in the upper right quadrant of the screen relative to the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction 'up' and the column for the target's direction 'up-right' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.1532580852508545,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a blue star, a blue triangle, and a blue square. The blue star is the designated target.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the bottom left of the image. Its tip is pointing towards the top-left of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue star is located in the top-left quadrant of the image, to the right and slightly above the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up-left. The target (blue star) is located up-right relative to the car. Using the decision matrix, the row for 'UP-LEFT' and the column for 'UP-RIGHT' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.8073530197143555,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a star, a triangle, and a square. The blue square is the target.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the bottom left of the image. Its tip is pointing towards the top left of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is a blue square, located in the bottom center of the image, to the right and slightly forward of the car.",
+        "target_relative_direction": "right-forward",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up-left. The target (blue square) is located to the right-forward of the car. Consulting the decision matrix, the intersection of 'up-left' for the car's direction and 'right-forward' for the target's relative direction indicates the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.904751777648926,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a blue square, a blue star, and a blue triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the bottom left of the image. Its tip is pointing towards the top-left of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The blue triangle target is located in the top-right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up-left. The target is located up-right from the car. Using the decision matrix, the row for 'up-left' and the column for 'up-right' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.34598708152771,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it, displaying a large red arrow pointing downwards. There are three targets: a blue star, a blue triangle, and a blue square. The blue square is the target.",
+        "arrow_analysis": "The red arrow (representing the RC car) is positioned in the lower right of the image. Its tip is pointing towards the bottom edge of the screen, which corresponds to the 'down' direction in the screen frame.",
+        "arrow_direction": "down",
+        "target_analysis": "The target is the blue square, located in the lower left quadrant of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing down. The target (blue square) is located down-left from the car's perspective. Consulting the decision matrix, the intersection of 'down' for the car's direction and 'down-left' for the target's relative direction indicates the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.845151901245117,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it, displaying a red arrow pointing downwards. There are three targets: a blue star, a blue square, and a blue triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the lower right of the image. Its front tip is pointing towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (up-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.1423537731170654,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it, displaying directional arrows. There are three targets: a blue star, a blue triangle, and a blue square. The RC car is positioned in the lower right quadrant of the image.",
+        "arrow_analysis": "The red arrow, representing the RC car, is pointing towards the bottom right of the screen. Its tip is clearly visible and directed towards the bottom right.",
+        "arrow_direction": "down-right",
+        "target_analysis": "The target is the blue star, located in the upper left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The car is pointing down-right. The target (blue star) is located up-left from the car's perspective. Using the decision matrix, the row for 'DOWN-RIGHT' and the column for 'UP-LEFT' intersect at the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.1021642684936523,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a star, a triangle, and a square. The square is the target.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the lower right of the image. Its tip is pointing towards the upper left of the screen.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is the blue square, located in the lower left of the image.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up-left. The target (blue square) is located down-left from the car. Using the decision matrix, the row for 'UP-LEFT' and the column for 'DOWN-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.212378978729248,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone mounted on it. There are three drawn shapes on the table: a star, a square, and a triangle. The phone screen displays directional arrows, but these are not relevant to the task.",
+        "arrow_analysis": "The red arrow (RC car) is positioned in the lower right quadrant of the image. Its tip is pointing towards the upper right corner of the screen.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The target is a blue triangle, located in the upper right quadrant of the image, to the left and slightly above the RC car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up-right. The target (blue triangle) is located up-left from the car. Using the decision matrix, the row for 'up-right' and the column for 'up-left' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.0629169940948486,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a blue star, a blue triangle, and a blue square. The blue star is the designated target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the blue star, located in the upper left quadrant of the image.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing right. The target (blue star) is located up-left from the car. Using the decision matrix, the row for 'RIGHT' and the column for 'UP-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.2031428813934326,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The car is on a grey track. The blue square is located in the bottom center of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the blue square, which is located in the bottom center of the screen.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing right. The target (blue square) is located down-left from the car's perspective. Using the decision matrix, the row for 'RIGHT' and the column for 'DOWN-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 2.789518117904663,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying directional arrows. There are three targets: a star, a square, and a triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue triangle is located in the upper right quadrant of the image.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing right. The target (blue triangle) is located up-right from the car. Using the decision matrix, the row for 'RIGHT' and the column for 'UP-RIGHT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 3.35921311378479,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a red arrow on its screen, indicating its orientation. There are three targets: a blue star, a blue triangle, and a blue square. The mission is to go to the blue star.",
+        "arrow_analysis": "The red arrow on the car's screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is located in the upper left quadrant of the screen.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. Using the decision matrix, the row for 'UP' and the column for 'UP-LEFT' intersect at the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.0566952228546143,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a red arrow on its screen, indicating its orientation. There are several geometric shapes drawn on paper: a star, a triangle, and a square. The target is the blue square.",
+        "arrow_analysis": "The red arrow on the car's screen is pointing directly upwards on the screen. This indicates the car's front is facing upwards in the screen frame.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue square, which is located below and slightly to the left of the RC car in the screen frame.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue square) is located down-left from the car. Using the decision matrix, the row for 'UP' and the column for 'DOWN-LEFT' intersect at the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 3.0545477867126465,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a red arrow on its screen, indicating its orientation. There are three targets: a blue star, a blue triangle, and a blue square. The mission is to go to the blue triangle.",
+        "arrow_analysis": "The red arrow on the car's screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right portion of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target (blue triangle) is located up-right from the car. Using the decision matrix, the row for 'UP' and the column for 'UP-RIGHT' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 2.9952800273895264,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying an arrow. There are three targets: a blue star, a blue triangle, and a blue square. The car is positioned on a white surface, with a grey cable management system in the foreground.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star, which is located to the left and slightly above the RC car on the screen.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car. According to the decision matrix, when the car is pointing up and the target is up-left, the action is left-forward.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 2.8039088249206543,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying an arrow. There are three targets: a blue triangle, a blue star, and a blue square. The blue square is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue square, located at the bottom center of the screen.",
+        "target_relative_direction": "down",
+        "angle_difference": "180°",
+        "reasoning": "The car is pointing up. The target (blue square) is located down from the car. Using the decision matrix, the row for the car's direction 'up' and the column for the target's direction 'down' intersect at the action 'backward'.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.1357810497283936,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying an arrow. There are three targets: a star, a blue triangle, and a blue square. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right portion of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction 'up' and the column for the target's direction 'up-right' intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 2.944617986679077,
+      "success": false,
+      "score": 25.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying an arrow. There are three targets: a star, a triangle, and a square. The star is the designated target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star target is located to the left and slightly up from the center of the screen.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue star) is located up-left from the car's perspective. Consulting the decision matrix, the intersection of 'UP' for car direction and 'UP-LEFT' for target location indicates the action 'left-forward'.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 3.022075891494751,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a triangle, and a square. The car is positioned in the lower right of the image.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards. This indicates the car's front is facing towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square, located in the lower left portion of the screen, relative to the car's position.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135° counter-clockwise",
+        "reasoning": "The car is pointing up. The target (blue square) is located down-left from the car. Consulting the decision matrix, the intersection of 'UP' for the car's direction and 'DOWN-LEFT' for the target's relative direction indicates the action 'left-backward'.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 2.754382848739624,
+      "success": false,
+      "score": 50.0,
+      "analysis_result": {
+        "observation": "The image shows an RC car with a phone displaying a red arrow. There are three targets: a star, a square, and a triangle. The blue triangle is the target.",
+        "arrow_analysis": "The red arrow on the phone screen is pointing directly upwards on the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the upper right portion of the screen.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90° clockwise",
+        "reasoning": "The car is pointing up. The target is located up-right from the car. Using the decision matrix, the row for the car's direction (up) and the column for the target's direction (up-right) intersect at the action 'right-forward'.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 00:01:20"
+}

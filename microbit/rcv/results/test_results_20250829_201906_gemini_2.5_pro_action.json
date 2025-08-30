@@ -1,0 +1,1141 @@
+{
+  "test_info": {
+    "start_time": "20250829_201906",
+    "end_time": "20250829_204101",
+    "test_data_file": "test/test.csv",
+    "test_images_dir": "test"
+  },
+  "prompt_info": {
+    "model_name": "gemini-2.5-pro",
+    "prompt_type": "action",
+    "system_prompt_length": 3890,
+    "full_system_prompt": "You are controlling an RC car from a top-down camera view.\n\nMission: \"{user_instruction}\"\n\n---\n\n**CRITICAL UNDERSTANDING**  \n- The RED ARROW **IS the RC car** (arrow tip = car's front).  \n- The car moves relative to its facing, but you must think in terms of **navigating from start (car) to destination (target)** like a pathfinding problem.\n- Screen coordinates: TOP = up/north, BOTTOM = down/south, LEFT = left/west, RIGHT = right/east.\n\n---\n\n**STEP 1: IDENTIFY OBJECTS**  \n1. **Locate the RED ARROW (RC car)**: Look for a distinct red arrow shape. Note its position and orientation carefully.\n2. **Locate the target object**: Find the specific object mentioned in the mission (ball, cone, marker, etc.).\n3. **Note obstacles**: Identify walls, boundaries, markings, or other objects that could block the path.\n4. **Assess visibility**: If objects are unclear or partially hidden, note this in your analysis.\n\n---\n\n**STEP 2: DEFINE RELATIVE GRID**  \n- Divide the screen into a **3x3 or 4x4 grid** (top-left, top-center, top-right, center-left, center, center-right, bottom-left, bottom-center, bottom-right).  \n- Assign the car to one zone and the target to another zone.  \n- Map obstacles to their respective zones and note blocked paths.\n- Consider zone transitions as movement steps.\n\n---\n\n**STEP 3: PLAN OPTIMAL PATH**  \n- **Distance calculation**: Measure the shortest path from car zone to target zone.\n- **Direction priority**: Prefer direct paths (straight lines) over diagonal or curved routes.\n- **Obstacle avoidance**: If direct path is blocked, plan detour routes (go around left or right).\n- **Path efficiency**: Choose the route with fewest turns and shortest distance.\n\n---\n\n**STEP 4: ALIGN CAR ORIENTATION TO PATH**  \n- **Orientation analysis**: Determine where the arrow tip points (car's front direction).\n- **Required direction**: Compare car's facing with the needed first step direction.\n- **Alignment strategy**:\n  - **Perfect alignment (0°)**: Use \"forward\" or \"backward\"\n  - **Slight misalignment (45°)**: Use curved motions (\"left-forward\", \"right-forward\", \"left-backward\", \"right-backward\")\n  - **Perpendicular (90°)**: Use side movements (\"left\", \"right\")\n  - **Opposite direction (180°)**: Use \"backward\" or plan turning maneuver\n\n---\n\n**STEP 5: SAFETY AND PRECISION CHECKS**\n- **Boundary awareness**: Ensure the chosen action won't drive the car out of bounds.\n- **Collision prevention**: Verify the path is clear of obstacles in the immediate next step.\n- **Progress validation**: Confirm the action moves the car closer to the target.\n- **Confidence assessment**: Rate your certainty based on image clarity and object visibility.\n\n---\n\n**STEP 6: OUTPUT DECISION**  \n- Select the single best action for the immediate next move.\n- Provide clear and concise reasoning for your choice.\n- **RESPOND WITH ONLY THE JSON OBJECT, NOTHING ELSE.**\n\n---\n\n**OUTPUT FORMAT (STRICT):**\nReturn exactly one JSON object with detailed analysis in the fields:\n\n{{\n  \"observation\": \"Detailed description of what you see in the image, including car position, target location, and obstacles\",\n  \"arrow_analysis\": \"Specific analysis of the red arrow's position, orientation, and direction it's pointing\",\n  \"arrow_direction\": \"up/up-right/right/down-right/down/down-left/left/up-left/unclear\",\n  \"target_analysis\": \"Analysis of target object location, distance, and relative position to the car\",\n  \"target_relative_direction\": \"up/up-right/right/down-right/down/down-left/left/up-left/unclear\",\n  \"angle_difference\": \"0°/45°/90°/135°/180°/unclear\",\n  \"path_planning\": \"Description of the planned route from car to target, including any obstacle avoidance\",\n  \"reasoning\": \"Step-by-step explanation of why this specific action was chosen\",\n  \"action\": \"forward/right-forward/right/right-backward/backward/left-backward/left/left-forward/stop\",\n  \"confidence\": \"high/medium/low\"\n}}"
+  },
+  "test_summary": {
+    "total_tests": 40,
+    "successful_tests": 13,
+    "failed_tests": 27,
+    "accuracy": 32.5,
+    "avg_score": 66.5,
+    "avg_processing_time": 19.38806245326996,
+    "confidence_distribution": {
+      "high": 40
+    },
+    "action_accuracy": {
+      "left-backward": {
+        "correct": 1,
+        "total": 5,
+        "avg_score": 52.0
+      },
+      "left": {
+        "correct": 0,
+        "total": 2,
+        "avg_score": 80.0
+      },
+      "right": {
+        "correct": 1,
+        "total": 5,
+        "avg_score": 84.0
+      },
+      "forward": {
+        "correct": 2,
+        "total": 5,
+        "avg_score": 72.0
+      },
+      "backward": {
+        "correct": 3,
+        "total": 8,
+        "avg_score": 77.5
+      },
+      "right-backward": {
+        "correct": 3,
+        "total": 8,
+        "avg_score": 47.5
+      },
+      "right-forward": {
+        "correct": 2,
+        "total": 4,
+        "avg_score": 50.0
+      },
+      "left-forward": {
+        "correct": 1,
+        "total": 3,
+        "avg_score": 86.66666666666667
+      }
+    },
+    "error_analysis": [
+      {
+        "image": "IMG_6108.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue star",
+        "expected": "left",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6109.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "right",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6111.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6112.jpg",
+        "prompt": "go to blue star",
+        "expected": "left",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-forward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue square",
+        "expected": "left-backward",
+        "actual": "backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6113.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "forward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue square",
+        "expected": "forward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6114.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-backward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6115.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6116.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "backward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6117.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6118.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "left-forward",
+        "actual": "forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue star",
+        "expected": "left-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6119.jpg",
+        "prompt": "go to blue square",
+        "expected": "right",
+        "actual": "right-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue star",
+        "expected": "backward",
+        "actual": "left",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue square",
+        "expected": "right-backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6120.jpg",
+        "prompt": "go to blue triangle",
+        "expected": "right-forward",
+        "actual": "right-backward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue star",
+        "expected": "right-backward",
+        "actual": "left-forward",
+        "confidence": "high"
+      },
+      {
+        "image": "IMG_6121.jpg",
+        "prompt": "go to blue square",
+        "expected": "backward",
+        "actual": "left-backward",
+        "confidence": "high"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "image_path": "test/IMG_6108.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 19.351770162582397,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a smartphone on top displaying a large red arrow, is positioned in the center-right area. The target is a blue star drawn on a white piece of paper, located in the center-left of the image. In the top-right corner, there is a grey desk grommet, and a small piece of white paper is in the bottom-right. The path between the car and the star is clear.",
+        "arrow_analysis": "The red arrow is on a smartphone mounted on the RC car. The car is physically located in the center-right of the frame. The tip of the arrow is pointing towards the top-left of the screen, indicating the car's forward direction.",
+        "arrow_direction": "up-left",
+        "target_analysis": "The target is a blue star on a piece of paper, located to the left of the RC car. The path is direct and unobstructed.",
+        "target_relative_direction": "left",
+        "angle_difference": "45°",
+        "path_planning": "The optimal path is a straight line from the car's current position to the blue star. Since the car is not perfectly aligned with this path, a slight turn is required. The plan is to execute a curved movement that both moves the car forward and turns it left to align with the target.",
+        "reasoning": "The car is pointing up-left, while the target is directly to the left. To close the distance and correct the heading simultaneously, a combined motion is most efficient. The 'left-forward' action will move the car forward while turning it to the left, creating a smooth arc towards the blue star. This is more efficient than turning in place and then moving forward.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 17.465838193893433,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the lower-center area of a white table. The mission target, a blue star drawn on paper, is located to the left and slightly above the car. Other objects on the table include a blue square to the bottom-right, a blue triangle in the top-right, and a grey cable management tray to the right. The path to the star is clear.",
+        "arrow_analysis": "The red arrow on the phone screen, which represents the RC car's orientation, is located in the center of the frame. The arrow's tip is pointing directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is located to the left and slightly up from the car's current position. It is the closest of the three drawn shapes.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45°",
+        "path_planning": "The optimal path is a direct, slightly curved route from the car's current position to the blue star. No obstacles are present on this path, so no detours are necessary.",
+        "reasoning": "The car's front is facing 'up', but the target is in the 'up-left' direction relative to the car. This creates a 45° angle between the car's orientation and the target's location. The 'left-forward' command is the most efficient action as it will simultaneously turn the car towards the target and move it forward, closing the distance on the correct trajectory.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 28.915263891220093,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center-left area of a white table. On the table, there are three pieces of paper with blue drawings: a star to the left of the car, a triangle in the top-right corner, and the target square in the bottom-right corner. There is also a grey rectangular cable management port in the center-right area of the table.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is displayed on a phone mounted on the car. The car is in the center-left of the image, and the arrow is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a piece of paper, located in the bottom-right quadrant of the view. It is diagonally across the table from the car's current position.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135°",
+        "path_planning": "The car needs to execute a significant clockwise turn of about 135 degrees to face the target, and then move towards it. The most efficient path starts with a maneuver that combines turning and positioning. The plan is to turn right while moving backward to orient the car towards the target and create space from the star object on the left. Subsequent moves will involve driving towards the now-aligned target.",
+        "reasoning": "The car is facing 'up' while the target is 'down-right'. This represents a 135-degree misalignment. To correct this, the car must turn clockwise. The 'right-backward' command is the optimal choice for the first move. It accomplishes two key objectives simultaneously: 1) It initiates the necessary clockwise turn to align with the target. 2) It moves the car backward, which is generally in the correct direction towards the bottom half of the table where the target is, and also creates more space for future maneuvers away from the star object.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6109.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 14.723718166351318,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a phone displaying a large red arrow, is positioned in the center-left area. There are three pieces of paper with blue shapes: a star to the left of the car, a square to the bottom-right, and the target triangle in the top-right corner. A grey rectangular cable management port is located in the center-right, between the car and the target.",
+        "arrow_analysis": "The RC car is in the center-left of the frame. The red arrow on the phone screen, which indicates the car's front, is pointing directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a piece of paper, located in the top-right corner of the table. It is diagonally positioned from the car, up and to the right.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45°",
+        "path_planning": "The most direct path to the target is diagonally up and to the right. This path is clear of immediate obstacles, but will require navigating around the grey cable port further along. The optimal first step is to start moving in that general direction.",
+        "reasoning": "The car is facing 'up', but the target is 'up-right'. To move towards the target, the car needs to both turn right and move forward. The 'right-forward' command will initiate a curved turn towards the target, which is the most efficient first step to align with the required path.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 16.235761880874634,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the top-left quadrant. The target, a blue star drawn on paper, is in the center-left quadrant, below the car. Other objects include a blue triangle in the top-right, a blue square in the bottom-right, and a grey rectangular object in the center-right. The path between the car and the star is clear.",
+        "arrow_analysis": "The red arrow, representing the RC car's front, is located in the top-left of the image. It is pointing directly up, towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star on a piece of paper. It is located in the center-left area of the table, directly below the current position of the RC car.",
+        "target_relative_direction": "down",
+        "angle_difference": "180°",
+        "path_planning": "The most direct and optimal path to the blue star is a straight line directly backward from the car's current position. There are no obstacles along this path.",
+        "reasoning": "The car is pointing up (north), but the target blue star is located directly down (south) relative to the car. To move towards the target, the car must move in the opposite direction of its orientation. Therefore, the correct action is to move backward.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 14.396239757537842,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of an RC car on a white table. The car is on the left side of the frame. There are three pieces of paper with blue shapes on them: a star in the bottom-left, a triangle in the top-right, and the target square in the bottom-right. There is also a grey rectangular object in the center-right area.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the center-left portion of the image. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a piece of paper, located in the bottom-right corner of the table. It is diagonally across the table from the car's current position.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "135°",
+        "path_planning": "The optimal path is a diagonal line from the car's current position to the target in the bottom-right. The path is clear of any immediate obstacles. The car needs to turn significantly and move towards the target.",
+        "reasoning": "The car is currently facing 'up'. The target is located 'down-right' relative to the car. To begin moving towards the target, the car must both reverse and turn right. The 'right-backward' action is the most efficient single command to reorient the car and move it closer to the target simultaneously.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6110.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 19.512932777404785,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a smartphone with a red arrow, is in the top-left quadrant. The mission target, a blue triangle on a piece of paper, is in the top-right quadrant. Other objects include a blue star on paper in the center-left, a blue square on paper in the bottom-right, and a grey rectangular cable management cover in the center-right. The path between the car and the triangle is clear.",
+        "arrow_analysis": "The red arrow is on the smartphone mounted on the RC car, located in the top-left of the image. The arrow's tip is pointing directly towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a white piece of paper, located in the top-right quadrant of the image. It is positioned to the right of the RC car.",
+        "target_relative_direction": "right",
+        "angle_difference": "90°",
+        "path_planning": "The most direct path is to move from the car's current position in the top-left to the target's position in the top-right. This requires the car to turn 90 degrees to its right and then move forward. The path is clear of any obstacles.",
+        "reasoning": "The car is currently facing 'up', but the target is to the 'right'. Therefore, the car needs to change its orientation by 90 degrees to the right. The 'right-forward' action is the most efficient first move as it will both turn the car towards the target and move it closer simultaneously, initiating a curved path towards the destination.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 15.216181993484497,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a smartphone displaying a red arrow, is in the bottom-left quadrant. There are three pieces of paper with blue shapes: a star in the center-left, a square in the bottom-right, and a triangle in the top-right. A grey power outlet cover is located in the center-right area.",
+        "arrow_analysis": "The RC car is positioned in the bottom-left section of the table. The red arrow on its screen is pointing directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star, located on a piece of paper in the center-left area of the table. It is directly above the car's current position.",
+        "target_relative_direction": "up",
+        "angle_difference": "0°",
+        "path_planning": "The optimal path is a straight line directly forward from the car's current position to the blue star. The path is clear of any obstacles.",
+        "reasoning": "The mission is to go to the blue star. The car is located in the bottom-left and the star is in the center-left, directly above the car. The car's orientation (red arrow) is already pointing straight up, perfectly aligned with the target's direction. Therefore, the most direct and efficient action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 15.546212911605835,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a phone screen showing a red arrow, is in the bottom-left quadrant. The mission target, a blue square drawn on paper, is in the bottom-right quadrant. Other objects on the table include a blue star on paper to the left, a blue triangle on paper in the top-right, and a grey rectangular cable management box in the center-right. The path between the car and the blue square is clear.",
+        "arrow_analysis": "The red arrow is on the phone screen mounted on the RC car, which is located in the bottom-left of the frame. The arrow's tip is pointing directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square on a white piece of paper, located in the bottom-right quadrant of the image. It is directly to the right of the RC car's current position.",
+        "target_relative_direction": "right",
+        "angle_difference": "90°",
+        "path_planning": "The most efficient path is a straight line directly to the right, moving from the bottom-left zone to the bottom-right zone. This path is unobstructed.",
+        "reasoning": "The car is in the bottom-left and the target is in the bottom-right. The car's current orientation is 'up'. To move towards the target, which is to its right, the car must perform a sideways movement to the right. Therefore, the 'right' action is the most direct and logical first step.",
+        "action": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6111.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 18.47067403793335,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car, represented by the red arrow on a phone, is in the bottom-left quadrant. The target, a blue triangle on a piece of paper, is in the top-right corner. There are other objects on the table: a blue star in the center-left, a blue square in the bottom-right, and a grey rectangular power outlet cover in the center-right.",
+        "arrow_analysis": "The red arrow is on the phone screen mounted on the RC car, located in the bottom-left of the frame. The arrow's tip is pointing straight towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is located in the top-right corner of the table, diagonally across from the RC car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45°",
+        "path_planning": "The optimal path is a direct diagonal line from the car's current position in the bottom-left to the target in the top-right. This path is clear of all identified obstacles. The first step is to orient the car towards the target.",
+        "reasoning": "The car is currently facing 'up', but the target is located 'up-right' relative to the car. Therefore, there is a 45° angle difference between the car's orientation and the desired path. The 'right-forward' command will simultaneously turn the car to the right and move it forward, efficiently aligning it with the target while making progress.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 12.652370929718018,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center of the frame. There are three pieces of paper with blue shapes around it: a star to the left, a triangle to the top-right, and a square at the bottom. The car is on a white surface, with a grey rectangular object directly behind it.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the center of the image. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue star drawn on a piece of paper. It is located to the left of the RC car, and slightly above it.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45°",
+        "path_planning": "The most direct path to the blue star is a diagonal move towards the top-left. There are no obstacles blocking this path. The car needs to turn left and move forward simultaneously.",
+        "reasoning": "The car is currently facing 'up'. The target, the blue star, is located in the 'up-left' direction relative to the car. To move towards the target, the car needs to both turn left and move forward. The 'left-forward' action accomplishes this in a single, efficient step, closing the distance to the target without needing to stop and turn first.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 15.825012922286987,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center of the image. The target, a blue square drawn on a piece of paper, is located at the bottom of the frame. There are two other non-target shapes: a blue star to the left and a blue triangle to the top-right.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is displayed on the phone screen mounted on the car. It is pointing directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue square is located in the bottom-center of the frame, directly south of the RC car. The path between the car and the square is clear.",
+        "target_relative_direction": "down",
+        "angle_difference": "180°",
+        "path_planning": "The most direct and optimal path to the blue square is a straight line directly backward from the car's current position. There are no obstacles blocking this path.",
+        "reasoning": "The car is in the center of the frame and its front (red arrow) is pointing up. The target blue square is at the bottom of the frame. Since the car is facing the exact opposite direction of the target, the most direct action to move towards it is to go backward.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6112.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 19.4220871925354,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center of a white surface. There are three pieces of paper with blue shapes around it. The target, a blue triangle, is in the top-right area. A blue star is to the left, and a blue square is at the bottom. A grey rectangular object is directly behind the car.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the center of the frame. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle drawn on a white piece of paper, located in the top-right quadrant of the view, relatively close to the car.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "45°",
+        "path_planning": "The most direct path to the blue triangle is a diagonal move towards the top-right. This path is clear of any obstacles.",
+        "reasoning": "The car is currently facing 'up', but the target is located 'up-right'. To move towards the target efficiently, the car needs to move both forward and to the right simultaneously. The 'right-forward' command will execute this diagonal movement, closing the distance to the target while correcting the angle.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 14.497114181518555,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identifiable by the smartphone mounted on it displaying a red arrow, is in the bottom-right quadrant. The mission target is a blue star drawn on a piece of paper, located in the center-left quadrant. Between the car and the star, there is a large grey rectangular obstacle (a desk cable port). There are also other drawings on paper: a blue triangle in the top-center and a blue square in the bottom-left.",
+        "arrow_analysis": "The red arrow is on the smartphone screen mounted on the RC car. The car is positioned in the bottom-right of the frame. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue star is located to the left and slightly up from the car's current position. A direct path is blocked by a grey rectangular object.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45°",
+        "path_planning": "The direct path to the blue star is obstructed by the grey cable port. The optimal path is to first move forward to get past the top edge of the obstacle, then turn left and proceed towards the star. This avoids collision and positions the car for a clear approach.",
+        "reasoning": "The car is currently pointing up. The target is up-left, but a direct move is blocked. The first step of the planned path is to move forward to clear the obstacle. Since the car is already pointing up, the correct action is 'forward'. This will move the car parallel to the obstacle, setting it up for a left turn in the next step.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 13.46301794052124,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by the phone screen showing a large red arrow, is on the right side. The mission target, a blue square drawn on a piece of paper, is in the bottom-left corner. Other objects include a blue star on paper in the center-left, a blue triangle on paper in the top-center, and a grey rectangular desk port in the center which acts as a major obstacle.",
+        "arrow_analysis": "The red arrow is on the phone screen mounted on the RC car, located in the center-right of the image. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is the blue square on a piece of paper. It is located in the bottom-left quadrant of the view, diagonally opposite the car's starting position.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135°",
+        "path_planning": "The direct path from the car to the blue square is blocked by the grey desk port in the center. The optimal path is to first move down (south) to clear the obstacle, and then move left (west) towards the target. The first required move is downwards.",
+        "reasoning": "The car needs to reach the blue square in the bottom-left. The car is currently facing up. The planned path requires an initial move downwards to bypass the central obstacle. Since the car is facing up, the correct action to move down is 'backward'.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6113.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 18.273268938064575,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identifiable by the phone mounted on it displaying a red arrow, is in the center-right portion of the image. The mission target, a blue triangle drawn on a white paper, is located in the top-center. A large grey rectangular object, likely a desk cable port, is positioned in the center of the table, acting as an obstacle between the car and the target. There are also papers with a blue star (center-left) and a blue square (bottom-left).",
+        "arrow_analysis": "The red arrow is displayed on the phone screen mounted on the RC car. The arrow's tip is pointing directly towards the top of the screen, indicating the car's forward direction is 'up'.",
+        "arrow_direction": "up",
+        "target_analysis": "The blue triangle is on a piece of paper located in the top-center of the frame. From the car's position, the target is in the up-left direction.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "90°",
+        "path_planning": "The direct path from the car to the blue triangle is obstructed by the grey rectangular object. The optimal path requires maneuvering around this obstacle. The plan is to first move left to get into a clear path, then move forward (up) to pass the obstacle, and finally move towards the target.",
+        "reasoning": "The car is facing 'up', but the direct path is blocked. To begin navigating around the central obstacle, the car needs to move sideways to the left. Since the car's front is facing up, the 'left' command will cause it to strafe directly to the left, which is the necessary first step to get into a clear lane to approach the target.",
+        "action": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 15.637959003448486,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center-right area of a white surface. The mission target, a blue star drawn on a piece of paper, is in the top-left quadrant. Other objects include a blue square in the bottom-left, a blue triangle in the top-center, and a grey rectangular object (likely a desk port) also in the top-center.",
+        "arrow_analysis": "The red arrow, representing the RC car, is on a screen mounted on the vehicle. The arrow's tip is pointing directly towards the left side of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The blue star is located in the top-left quadrant of the image, making its position relative to the car up and to the left.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "45°",
+        "path_planning": "The most efficient path to the blue star is a direct diagonal line towards the top-left. This path is clear of any immediate obstacles. The car needs to adjust its current leftward trajectory to move diagonally.",
+        "reasoning": "The car is currently facing left. The target is located up-left. To move towards the target, the car needs to turn slightly while moving forward. A 'left-forward' command will cause the car to curve towards its left side while moving forward, which corresponds to the up-left direction in the screen's coordinate system. This is the most direct action to approach the target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 24.59657096862793,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identified by a red arrow on its screen, is in the center-right area. There are three pieces of paper with blue drawings: a square in the bottom-left, a star in the top-left, and a triangle in the top-right. A grey rectangular object, likely a desk port, is located in the top-center.",
+        "arrow_analysis": "The red arrow on the RC car's screen is large and clear. It is positioned in the center-right of the image and is pointing horizontally towards the left side of the screen.",
+        "arrow_direction": "left",
+        "target_analysis": "The target is the blue square on a piece of paper, located in the bottom-left quadrant of the image. It is relatively close to the car, positioned diagonally down and to the left from the car's current location.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "45°",
+        "path_planning": "The most efficient path to the blue square is a direct diagonal line from the car's current position to the target. The path is completely clear of any obstacles.",
+        "reasoning": "The car is facing left, as indicated by the red arrow. The target blue square is located in the down-left direction relative to the car. To move diagonally towards the target, a combined motion is needed. The 'left-forward' command will move the car forward (in the direction it's facing, which is left) and simultaneously strafe to its left (which is down, relative to the screen). This combination results in a diagonal movement directly towards the down-left target.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6114.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-backward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 16.793827056884766,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the center-right of the image. The target, a blue triangle on a piece of paper, is in the top-center. A large gray rectangular object is located directly between the car and the target, acting as an obstacle. There are other shapes on paper: a blue star to the left and a blue square below the car.",
+        "arrow_analysis": "The red arrow on the phone screen, representing the RC car's orientation, is pointing horizontally towards the left side of the image.",
+        "arrow_direction": "left",
+        "target_analysis": "The blue triangle is located in the top-center of the frame. From the car's perspective, the target is in the up-left direction.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "0°",
+        "path_planning": "A direct path to the target is blocked by the gray rectangular object. The optimal path is to first move left to get around the obstacle, and then move up towards the target. The first step is to move left.",
+        "reasoning": "The mission is to go to the blue triangle. The target is up-left from the car, but a gray obstacle is directly above the car. To navigate around this obstacle, the car must first move to the left. Since the car's front (the red arrow) is already pointing to the left, the correct action is 'forward' to execute this first step of the path.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 23.81432604789734,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the bottom-left quadrant. The mission target, a blue star on a piece of paper, is in the center-left area, directly above the car. Other objects include a blue square in the bottom-center, a blue triangle in the top-right, and a grey rectangular cable port in the center. The path from the car to the star is clear of obstacles.",
+        "arrow_analysis": "The red arrow, representing the RC car's front, is on the phone screen mounted on the vehicle. It is located in the bottom-left of the image and is pointing towards the bottom-left corner.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The blue star is located directly above (north of) the RC car. The distance is relatively short, requiring a few forward movements after proper alignment.",
+        "target_relative_direction": "up",
+        "angle_difference": "135°",
+        "path_planning": "The car is facing away from the target. The optimal path requires the car to turn around to face the blue star and then move forward. The most efficient initial move is to turn and move closer simultaneously. A backward motion combined with a right turn will achieve this.",
+        "reasoning": "The car's front (red arrow) is pointing down-left, while the target (blue star) is directly up. This is a 135-degree misalignment. A simple 'forward' or 'left' command would move the car further from the target. A 'backward' command would move the car closer but wouldn't correct the orientation efficiently. The 'right-backward' command is optimal because it moves the car's body in the correct general direction (up and to the right, which is closer to the target) while simultaneously turning the front of the car clockwise, preparing it for a future 'forward' move towards the star.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 19.414170265197754,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the bottom-left quadrant. The target, a blue square drawn on paper, is in the bottom-center/right area. Other objects include a blue star on paper (center-left), a blue triangle on paper (top-right), and a grey rectangular object (center-right). The path between the car and the target is clear.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-left of the image. The arrow's tip is pointing towards the bottom-left corner of the screen.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The target is the blue square on a piece of paper, located to the right of the RC car's current position.",
+        "target_relative_direction": "right",
+        "angle_difference": "135°",
+        "path_planning": "The optimal path is a direct move to the right to approach the blue square. Since the car is facing down-left, a turning maneuver is required to achieve this rightward movement.",
+        "reasoning": "The car is facing down-left, and the target is directly to its right. A 'forward' move would take it further away. A 'backward' move would take it up-right, which is closer but not optimal. The 'left-backward' command combines a backward motion with a left turn of the front wheels. This results in the car's body moving sideways to the right across the screen, which is the most direct and efficient single action to get closer to the blue square.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6115.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 24.56025004386902,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the bottom-left quadrant. The target, a blue triangle on a piece of paper, is in the top-right quadrant. There are several obstacles: a blue star on paper in the center-left, a blue square on paper in the bottom-center, and a large grey rectangular object (a desk port) in the center-right, blocking the direct path to the target.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the bottom-left of the image. The arrow's tip is pointing towards the bottom-left corner of the screen.",
+        "arrow_direction": "down-left",
+        "target_analysis": "The blue triangle is located in the top-right quadrant, diagonally opposite the car's current position. The distance is significant, and the path is obstructed.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "180°",
+        "path_planning": "The direct path from the car to the target is blocked by the blue star and the grey rectangular object. The optimal path is to first move backward and turn to face the open space, then navigate around the left side of the blue star and the grey object, and finally approach the triangle.",
+        "reasoning": "The car is facing down-left, which is the opposite direction of the target (up-right). A simple 'forward' or 'left/right' turn would move the car further away or into an obstacle. A 'backward' move would bring it closer, but a combined move is more efficient. The 'right-backward' action moves the car in the correct general direction (up-right) while simultaneously turning it clockwise. This turn is ideal for starting the maneuver around the left side of the obstacles.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 23.17094612121582,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the bottom-right quadrant. The target, a blue star on a piece of paper, is in the top-left quadrant. There are several obstacles: a blue square on paper in the bottom-left, a blue triangle on paper in the top-center, and a gray rectangular cable port in the center of the table.",
+        "arrow_analysis": "The red arrow is displayed on a phone mounted on the RC car. It is large, clear, and points directly towards the bottom of the image frame, indicating the car's forward direction.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue star is located diagonally across the table from the car, in the top-left corner. It is the furthest object from the car's current position.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135°",
+        "path_planning": "The direct path from the car to the star is obstructed by the gray central port. The optimal path is to navigate around this obstacle. The first move should be to go up and left, initiating a wide arc around the left side of the port.",
+        "reasoning": "The car's front is facing 'down', while the target is 'up-left'. The car needs to move in the opposite direction of its orientation and also turn towards the target. The 'backward' component of a move will propel the car 'up'. The car's right side is facing the 'left' of the image. Therefore, a 'right-backward' command will move the car backward (up) while turning it to its right (left in the image frame), which is the most efficient initial maneuver to get closer to the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right",
+      "confidence": "high",
+      "processing_time": 18.79770803451538,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, identifiable by the phone mounted on it displaying a large red arrow, is in the bottom-right quadrant. The mission target, a blue square drawn on a piece of paper, is in the bottom-left quadrant. Other non-target shapes (a blue star and a blue triangle) and a grey desk cable port are located in the upper half of the image, not obstructing the path.",
+        "arrow_analysis": "The red arrow is displayed on the phone screen attached to the RC car. The car is positioned in the bottom-right of the frame. The arrow's tip is pointing directly towards the bottom of the screen.",
+        "arrow_direction": "down",
+        "target_analysis": "The target is a blue square on a white paper, located in the bottom-left quadrant of the image. It is horizontally aligned with the RC car, positioned directly to its left.",
+        "target_relative_direction": "left",
+        "angle_difference": "90°",
+        "path_planning": "The most efficient path from the car's current position to the target is a straight line directly to the left. There are no obstacles along this path.",
+        "reasoning": "The car is in the bottom-right and the target is in the bottom-left. The car needs to move left. The car's orientation (red arrow) is pointing down. From the car's perspective (facing down), its right side is towards the left of the screen. Therefore, to move left across the screen towards the target, the car must execute a sideways 'right' movement.",
+        "action": "right",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6116.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 23.816984176635742,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car, identified by the red arrow on its mounted phone, is in the bottom-right quadrant. The target is a blue triangle drawn on a piece of paper, located in the top-center of the image. Between the car and the target is a large gray rectangular object (a desk cable port) that acts as an obstacle. There are also papers with a blue star (center-left) and a blue square (bottom-left).",
+        "arrow_analysis": "The red arrow is on the phone screen attached to the RC car. The car is positioned in the bottom-right of the frame. The arrow's tip is pointing directly towards the bottom of the screen.",
+        "arrow_direction": "down",
+        "target_analysis": "The blue triangle is located in the top-center of the image, significantly distant from the car. The direct path to the target is blocked by the gray rectangular object in the center.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135°",
+        "path_planning": "The direct path to the blue triangle is obstructed by the gray object. The optimal path is to maneuver around this obstacle to the left. The first step is to move the car backward (up on the screen) and begin turning it to face the left side of the frame to initiate this detour.",
+        "reasoning": "The car is facing down, while the target is up-left. The car needs to reverse its direction and turn about 135 degrees. The most efficient initial move is to go backward, which moves the car up toward the target, while also turning. A 'right-backward' command will move the car backward (up) and turn it clockwise. This turn will orient the car from facing 'down' to 'down-left', which is the correct initial rotation to begin navigating around the central obstacle towards the target.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 20.965479135513306,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned on the center-right side of a white table. The mission target, a blue star drawn on paper, is in the top-left corner. Between the car and the target is a large, gray rectangular object (a cable port) that acts as a major obstacle. There are also two other drawings on paper: a blue triangle in the top-center and a blue square in the bottom-left.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is on a phone screen mounted on the car. The arrow is pointing horizontally towards the right edge of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue star is located in the top-left quadrant of the view, diagonally opposite the car's starting position.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135°",
+        "path_planning": "A direct path to the star is blocked by the gray rectangular object. The car must navigate around it. The most efficient initial maneuver is to move leftwards while turning to face the target. The plan is to move left and up, circumnavigating the gray obstacle.",
+        "reasoning": "The car is facing right, while the target is up-left. A significant turn is required. The `left-backward` action is optimal because it accomplishes two goals at once: 1) It moves the car backward relative to its orientation, which translates to moving left on the screen, bringing it closer to the target's vertical alignment. 2) It simultaneously turns the car to the left (counter-clockwise), starting the process of aligning it with the target for future forward movement. This is more efficient than turning in place or moving straight backward.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 19.60089683532715,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned on the center-right of a white table. The mission target, a blue square on a piece of paper, is in the bottom-left corner. A large, grey rectangular object (a cable port) is located in the center of the table, directly between the car and the target, acting as an obstacle. There are other drawings (a blue star and a blue triangle) in the upper portion of the image.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the center-right of the frame. The arrow's tip is pointing directly towards the right edge of the screen.",
+        "arrow_direction": "right",
+        "target_analysis": "The target blue square is located in the bottom-left quadrant of the view. It is diagonally across from the car, with a significant obstacle blocking the direct line of sight.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135°",
+        "path_planning": "The direct path to the blue square is blocked by the grey central port. The optimal path is to navigate around this obstacle. The most efficient detour is to move downwards first, then turn left to approach the target. The first step is to initiate a turn towards the bottom of the screen.",
+        "reasoning": "The car is currently facing right, while the target is down and to the left. To begin the planned path of going around the central obstacle from the bottom, the car needs to turn clockwise (towards the bottom of the screen) and move forward. The 'right-forward' command will execute a forward-right turn, moving the car in a 'down-right' direction relative to the screen, which is the correct first step for the planned detour.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6117.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 21.977477073669434,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is positioned in the center-right area. The mission target, a blue triangle drawn on a piece of paper, is located in the top-center of the frame. A large, grey rectangular object, possibly a cable port, is situated in the center of the table, directly between the car and the target, acting as an obstacle. There are two other drawings: a blue star to the top-left and a blue square to the bottom-left.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is displayed on a phone screen mounted on the car. The car is in the center-right of the image, and the arrow's tip is pointing directly towards the right edge of the screen.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the blue triangle on a white paper, located in the top-center of the image. It is positioned up and to the left relative to the car's current location.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135°",
+        "path_planning": "The direct path to the blue triangle is obstructed by the central grey object. The optimal path is to navigate around this obstacle. The plan is to first turn the car to face upwards, then move forward to pass the obstacle on its right side, and finally turn left again to approach the target.",
+        "reasoning": "The car is currently facing right, while the target is in the up-left direction. To begin executing the planned path, the car must first reorient itself. The immediate goal is to align with the first leg of the path, which is to move upwards. A 90-degree counter-clockwise turn is required. The 'left' action will pivot the car on the spot, changing its heading from 'right' to 'up', which is the correct alignment for the next forward movement.",
+        "action": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "backward",
+      "confidence": "high",
+      "processing_time": 18.286264181137085,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the upper-center of the frame, on a grey track-like object. There are three pieces of paper with blue drawings around it: a star to the left, a triangle to the top-right, and a square to the bottom-center. The mission target is the blue star.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is displayed on the phone screen mounted on the car. The arrow is pointing clearly and directly to the right side of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the blue star drawn on a white piece of paper, located in the top-left quadrant of the image, to the immediate left of the RC car.",
+        "target_relative_direction": "left",
+        "angle_difference": "180°",
+        "path_planning": "The most direct path to the blue star is to move the car to the left. Since the car is currently on a grey track, it will need to drive off it onto the white surface to reach the target. The path is clear of obstacles.",
+        "reasoning": "The goal is to reach the blue star, which is located to the left of the car. The car's front, indicated by the red arrow, is pointing to the right. This is the opposite direction of the target. Therefore, the most efficient immediate action to move towards the target is to drive in reverse, which will move the car's body to the left.",
+        "action": "backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 26.98887801170349,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the upper-center of the image, situated on a grey track. The mission target is a blue square drawn on a piece of paper, located in the bottom-center of the frame. Other objects include a blue star on paper to the left and a blue triangle on paper to the top-right.",
+        "arrow_analysis": "The red arrow, representing the RC car's front, is clearly visible on the phone screen mounted on the car. It is pointing horizontally to the right side of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue square is located in the bottom-center of the image, significantly south of the car's current position.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135°",
+        "path_planning": "The optimal path requires the car to first move off the grey track and then align itself to drive towards the blue square. The car's rear is positioned towards the open area where the target is. Therefore, a backward motion is necessary to get off the track. Combining this backward movement with a turn towards the target is the most efficient strategy.",
+        "reasoning": "The car is facing right, while the target is located down and to the left relative to the car's front. The car needs to get off the track it's on. A 'right-backward' action is the most efficient first move. This will cause the car to move backward (to the left in the image frame), getting it off the track, while simultaneously turning its front clockwise (to the right), which begins the process of aligning it towards the target in the bottom of the frame.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6118.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 14.153310298919678,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the upper-center of the image, on a grey track. The target, a blue triangle on a piece of paper, is located in the top-right corner. There are other non-target shapes: a blue star to the left and a blue square at the bottom.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the top-center of the frame. The arrow's tip is pointing directly towards the right side of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue triangle is located in the top-right quadrant of the image. It is positioned directly to the right of the RC car.",
+        "target_relative_direction": "right",
+        "angle_difference": "0°",
+        "path_planning": "The optimal path is a straight line directly to the right, moving from the car's current position to the target's location. The path is clear of any obstacles.",
+        "reasoning": "The mission is to go to the blue triangle. The target is located directly to the right of the car. The car's front, indicated by the red arrow, is already pointing to the right, perfectly aligned with the target. Therefore, the most direct and efficient action is to move forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 18.56210708618164,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car is positioned in the center-left area. There are three pieces of paper with blue drawings: a star in the top-left, a triangle in the top-right, and a square in the bottom-center. A grey rectangular object, possibly a cable port, is located in the center-right to top-right area.",
+        "arrow_analysis": "The red arrow, representing the RC car's orientation, is on the phone screen mounted on the car. It is pointing horizontally towards the right side of the image.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is the blue star drawn on a piece of paper, located in the top-left corner of the image. It is positioned up and to the left relative to the car.",
+        "target_relative_direction": "up-left",
+        "angle_difference": "135°",
+        "path_planning": "The most direct path to the blue star is to move towards the top-left corner. The car needs to turn left and move forward. There are no obstacles directly on this path.",
+        "reasoning": "The car is currently facing right. The target (blue star) is located up and to the left. To move towards the target, the car must execute a turn to the left while moving forward. The 'left-forward' command will initiate this maneuver, causing the car to curve towards the target, which is the most efficient first step to align with the required path and make progress.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right",
+      "actual_action": "right-forward",
+      "confidence": "high",
+      "processing_time": 24.798748016357422,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of an RC car on a white table. The car is in the center-left area. The target is a blue square drawn on a piece of paper, located in the bottom-center of the frame. There are other drawings (a blue star, a blue triangle) and a grey rectangular desk port, but none of them obstruct the path from the car to the blue square.",
+        "arrow_analysis": "The red arrow, representing the RC car's front, is displayed on a phone mounted on the car. The car is positioned in the center-left of the image, and the arrow is pointing horizontally to the right.",
+        "arrow_direction": "right",
+        "target_analysis": "The target is a blue square on a white paper, located in the bottom-center of the image. It is relatively close to the car, positioned down and slightly to the right from the car's current location.",
+        "target_relative_direction": "down-right",
+        "angle_difference": "45°",
+        "path_planning": "The most efficient path is a gentle curve towards the target. The car needs to turn its orientation from right towards down-right while moving forward. A direct path is clear of any obstacles.",
+        "reasoning": "The car is currently facing right, while the target is located in the down-right direction relative to the car. This represents a slight misalignment of approximately 45 degrees. To correct this and make progress simultaneously, a curved motion is optimal. The 'right-forward' action will turn the car to the right (towards the target) while also moving it forward, initiating an efficient arcing path towards the blue square.",
+        "action": "right-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6119.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 24.64405608177185,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is positioned in the center-left area. The target, a blue triangle on a piece of paper, is in the top-right corner. A large grey rectangular object is in the center-right, acting as an obstacle between the car and the target. There is also a blue star in the top-left and a blue square in the bottom-center.",
+        "arrow_analysis": "The red arrow, representing the RC car, is on a phone screen mounted on the vehicle. It is located in the center-left of the image and is pointing horizontally towards the right edge of the screen.",
+        "arrow_direction": "right",
+        "target_analysis": "The blue triangle is located in the top-right quadrant of the view. It is diagonally positioned from the car, with an obstacle in the direct path.",
+        "target_relative_direction": "up-right",
+        "angle_difference": "90°",
+        "path_planning": "A direct path to the blue triangle is blocked by the grey rectangular object. The optimal path is to first move upwards to clear the obstacle, and then move to the right to approach the target. The first required movement is towards the top of the screen.",
+        "reasoning": "The car is currently facing right, but the immediate path to avoid the obstacle is upwards. The target is in the up-right direction. To align with the planned path, the car needs to turn left. The 'left-forward' action is the most efficient first move as it will initiate a left turn (towards 'up') while also moving the car forward, creating a curve that navigates around the obstacle and towards the target's general direction.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "actual_action": "left",
+      "confidence": "high",
+      "processing_time": 18.283623933792114,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car is in the top-left quadrant. There are three pieces of paper with blue shapes: a star to the left of the car, a triangle to the top-right, and a square at the bottom. A grey rectangular object, possibly a cable port, is in the center, to the right of the car's path to the star.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the top-left portion of the image. The arrow's tip is pointing towards the top-right corner of the frame.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The target is the blue star on a piece of paper, located to the left of the RC car. The path between the car and the star is clear of obstacles.",
+        "target_relative_direction": "left",
+        "angle_difference": "135°",
+        "path_planning": "The most direct path to the blue star requires the car to turn significantly to its left and then move forward. The first step is to align the car's orientation with the target's location.",
+        "reasoning": "The car is currently facing up-right, while the target blue star is located to the car's left. The angle difference is approximately 135 degrees. To begin moving towards the target, the car must first rotate counter-clockwise to face it. The 'left' command will initiate this turn, aligning the car for a subsequent forward movement.",
+        "action": "left",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 20.98690104484558,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. The RC car is in the top-left quadrant. The target, a blue square on a piece of paper, is in the bottom-center. There are other shapes on paper acting as potential obstacles: a blue star to the left of the car and a blue triangle to the top-right. A grey rectangular object, likely a desk cable port, is in the center of the table, to the right of the car's path to the target.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the top-left quadrant of the image. The arrow is pointing directly towards the top edge of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a piece of paper, located in the bottom-center of the frame. It is positioned directly south of the car's general area.",
+        "target_relative_direction": "down",
+        "angle_difference": "180°",
+        "path_planning": "The car needs to move from the top-left towards the bottom-center. Since the car is facing the opposite direction of the target, the primary movement must be backward. The path is mostly clear, but the car should aim to pass to the left of the central grey obstacle. A slight turn while reversing will help align the car for the final approach.",
+        "reasoning": "The car's orientation (up) is 180 degrees opposite to the target's location (down). Therefore, a backward movement is necessary to get closer. The target is slightly to the right of the car's direct backward path. A 'left-backward' action will cause the car to move backward while its rear swings to the right, effectively moving the car diagonally down and to the right, which is the correct vector towards the target.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6120.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "actual_action": "right-backward",
+      "confidence": "high",
+      "processing_time": 29.41334295272827,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The RC car is positioned in the top-left quadrant of the image. The target, a blue triangle on a piece of paper, is in the top-right quadrant. A large, grey rectangular object is located in the center of the frame, directly between the car and the target, acting as a major obstacle. There are also other non-target shapes: a blue star to the left of the car and a blue square at the bottom of the image.",
+        "arrow_analysis": "The red arrow, representing the RC car, is in the top-left area. Its tip is pointing towards the top-right corner of the image.",
+        "arrow_direction": "up-right",
+        "target_analysis": "The blue triangle is located to the right of the car. The direct path is obstructed by the grey rectangular object, requiring a detour.",
+        "target_relative_direction": "right",
+        "angle_difference": "135°",
+        "path_planning": "The direct path to the right is blocked by the grey obstacle. The optimal path is to maneuver around this obstacle by going below it. The plan is to first move down to clear the obstacle's vertical position, then move right to align with the target horizontally, and finally move up to reach the triangle.",
+        "reasoning": "The car is currently pointing up-right, but the first step of the optimal path is to move down to begin the detour around the central obstacle. A direct forward motion would lead to a collision. To initiate the turn and move downwards simultaneously, the `right-backward` command is the most effective. This action will cause the car to move backward relative to its orientation (down-left) while turning clockwise (right), resulting in a net movement that is primarily downwards. This perfectly sets up the car for the next step of the planned path.",
+        "action": "right-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "actual_action": "left-forward",
+      "confidence": "high",
+      "processing_time": 21.14879584312439,
+      "success": false,
+      "score": 0.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white surface with an RC car and three pieces of paper with blue drawings. The RC car is in the center-right area. The target, a blue star, is on a paper in the center-left. A blue square is on paper in the bottom-center, and a blue triangle is on paper in the top-center. A grey rectangular object is visible in the upper part of the image.",
+        "arrow_analysis": "The red arrow, representing the RC car, is displayed on a smartphone screen mounted on the vehicle. It is located in the center-right of the image and is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue star drawn on a white piece of paper. It is located to the left of the RC car's current position. The path to the target is clear of any immediate obstacles.",
+        "target_relative_direction": "left",
+        "angle_difference": "90°",
+        "path_planning": "The most direct path to the target is to move straight to the left. Since the car is currently facing up, it needs to turn 90 degrees to the left. The plan is to initiate a turn towards the target while simultaneously moving forward to cover distance efficiently.",
+        "reasoning": "The car is oriented upwards ('up'), while the target is located to the 'left'. This represents a 90° angle difference. To reach the target, the car must turn left and move forward. The 'left-forward' command is the most efficient single action as it combines the necessary turn with forward motion, moving the car in a curve towards the target and reducing the distance.",
+        "action": "left-forward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "actual_action": "left-backward",
+      "confidence": "high",
+      "processing_time": 14.394901037216187,
+      "success": false,
+      "score": 80.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of a white table. An RC car, represented by a physical vehicle with a phone displaying a red arrow, is in the center-right area. The mission target, a blue square drawn on paper, is in the bottom-left corner. Other objects include a blue star on paper to the left, a blue triangle on paper at the top, and a grey rectangular object with a black cable above the car.",
+        "arrow_analysis": "The red arrow is displayed on a phone mounted on the RC car. The arrow is large, clear, and points directly towards the top of the image.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue square drawn on a white piece of paper. It is located in the bottom-left quadrant of the image, relative to the overall scene. From the car's position, it is down and to the left.",
+        "target_relative_direction": "down-left",
+        "angle_difference": "135°",
+        "path_planning": "The car is in the center-right and needs to go to the bottom-left. The most direct path is a diagonal move. Since the car is facing up, it needs to reverse and turn towards its left to align with the target. The path is clear of any obstacles.",
+        "reasoning": "The car's front (arrow tip) is pointing 'up'. The target 'blue square' is located 'down-left' relative to the car. To move towards the target, the car must move in reverse and also turn towards its left. The 'left-backward' command combines these two movements into a single, efficient action that will reposition the car closer to the target and better align it for the next move.",
+        "action": "left-backward",
+        "confidence": "high"
+      }
+    },
+    {
+      "image_path": "test/IMG_6121.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "actual_action": "forward",
+      "confidence": "high",
+      "processing_time": 16.747509002685547,
+      "success": true,
+      "score": 100.0,
+      "analysis_result": {
+        "observation": "The scene is a top-down view of an RC car on a white surface. The car is in the center-right area. There are three pieces of paper with blue drawings: a triangle at the top-center (the target), a star to the left, and a square in the bottom-left. A grey rectangular object is located behind the target triangle.",
+        "arrow_analysis": "The red arrow, representing the RC car, is located in the center of the image. The arrow's tip is pointing directly towards the top of the screen.",
+        "arrow_direction": "up",
+        "target_analysis": "The target is a blue triangle on a piece of paper, located in the top-center of the view. It is directly in front of the car's current position and orientation.",
+        "target_relative_direction": "up",
+        "angle_difference": "0°",
+        "path_planning": "The most direct path to the target is a straight line forward. There are no obstacles between the car and the target paper. The grey object is behind the target and does not obstruct the path.",
+        "reasoning": "The car's orientation, indicated by the red arrow pointing 'up', is perfectly aligned with the location of the target blue triangle, which is also 'up' relative to the car. Therefore, the most efficient action to close the distance is to move straight forward.",
+        "action": "forward",
+        "confidence": "high"
+      }
+    }
+  ],
+  "timestamp": "2025-08-29 20:41:01"
+}

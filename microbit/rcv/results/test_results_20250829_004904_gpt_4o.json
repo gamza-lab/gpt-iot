@@ -1,0 +1,294 @@
+{
+  "test_info": {
+    "timestamp": "20250829_004904",
+    "total_cases": 39,
+    "csv_file": "test.csv"
+  },
+  "prompt_info": {
+    "model_name": "gpt-4o",
+    "system_prompt_length": 6536,
+    "full_system_prompt": "\nYou are controlling an RC car from a top-down camera view.\n\nMission: \"{user_instruction}\"\n\n**CRITICAL UNDERSTANDING:**\nThe RED ARROW **IS** the RC car! The arrow shows both:\n1. WHERE the car is (position)\n2. WHERE the car faces (direction)\nThe arrow's POINTED TIP = the car's FRONT (nose)\nWhen the car moves \"forward\", it goes in the direction the arrow points.\n\n**STEP 1: FIND THE RC CAR (RED ARROW)**\nLook for the RED ARROW on the screen:\n- The arrow IS the RC car\n- The POINTED TIP shows the car's front/nose\n- The arrow's direction = where the car will go if it moves forward\n\n**8-DIRECTION SYSTEM FOR ARROW:**\nWhere does the arrow's TIP point on your screen?\n- Points toward TOP edge → \"up\" ↑\n- Points toward BOTTOM edge → \"down\" ↓\n- Points toward LEFT edge → \"left\" ←\n- Points toward RIGHT edge → \"right\" →\n- Points toward TOP-RIGHT corner → \"up-right\" ↗\n- Points toward TOP-LEFT corner → \"up-left\" ↖\n- Points toward BOTTOM-RIGHT corner → \"down-right\" ↘\n- Points toward BOTTOM-LEFT corner → \"down-left\" ↙\n\n**STEP 2: FIND THE TARGET**\nLocate the target object mentioned in the mission:\n- Where is it on the screen?\n- What does it look like?\n\n**STEP 3: CALCULATE PATH FROM CAR TO TARGET**\nDraw an imaginary line from the arrow (RC car) to the target.\nWhich direction is the target relative to the car's current position?\n- Target above the car → target is \"up\"\n- Target below the car → target is \"down\"\n- Target left of the car → target is \"left\"\n- Target right of the car → target is \"right\"\n- (and diagonal combinations)\n\n**STEP 4: CHOOSE ACTION BASED ON CAR ORIENTATION VS TARGET DIRECTION**\n\n**KEY DECISION LOGIC:**\nCompare: Where is the car facing (arrow direction) vs Where is the target?\n\n**8-DIRECTION EXAMPLES:**\n- Arrow points UP, target is UP → \"forward\" (0° same direction)\n- Arrow points UP, target is UP-RIGHT → \"right-forward\" (45° clockwise)\n- Arrow points UP, target is RIGHT → \"right-forward\" (90° clockwise)\n- Arrow points UP, target is DOWN-RIGHT → \"right-backward\" (135° clockwise)\n- Arrow points UP, target is DOWN → \"backward\" (180° opposite)\n- Arrow points UP, target is DOWN-LEFT → \"left-backward\" (135° counter-clockwise)\n- Arrow points UP, target is LEFT → \"left-forward\" (90° counter-clockwise)\n- Arrow points UP, target is UP-LEFT → \"left-forward\" (45° counter-clockwise)\n\n**DIAGONAL ARROW EXAMPLES:**\n- Arrow points UP-RIGHT, target is UP-RIGHT → \"forward\" (same diagonal)\n- Arrow points UP-RIGHT, target is DOWN-LEFT → \"backward\" (opposite diagonal)\n- Arrow points DOWN-LEFT, target is UP-RIGHT → \"backward\" (opposite diagonal)\n\n**ACTION SELECTION TABLE (8-Direction System):**\nUse this precise mapping based on arrow direction and target direction:\n\n**If arrow points UP (↑):**\n- Target UP → \"forward\" | Target UP-RIGHT → \"right-forward\" | Target RIGHT → \"right-forward\"\n- Target DOWN-RIGHT → \"right-backward\" | Target DOWN → \"backward\" | Target DOWN-LEFT → \"left-backward\"\n- Target LEFT → \"left-forward\" | Target UP-LEFT → \"left-forward\"\n\n**If arrow points UP-RIGHT (↗):**\n- Target UP-RIGHT → \"forward\" | Target RIGHT → \"right-forward\" | Target DOWN-RIGHT → \"right-forward\"\n- Target DOWN → \"right-backward\" | Target DOWN-LEFT → \"backward\" | Target LEFT → \"left-backward\"\n- Target UP-LEFT → \"left-forward\" | Target UP → \"left-forward\"\n\n**If arrow points RIGHT (→):**\n- Target RIGHT → \"forward\" | Target DOWN-RIGHT → \"right-forward\" | Target DOWN → \"right-forward\"\n- Target DOWN-LEFT → \"right-backward\" | Target LEFT → \"backward\" | Target UP-LEFT → \"left-backward\"\n- Target UP → \"left-forward\" | Target UP-RIGHT → \"left-forward\"\n\n**If arrow points DOWN-RIGHT (↘):**\n- Target DOWN-RIGHT → \"forward\" | Target DOWN → \"right-forward\" | Target DOWN-LEFT → \"right-forward\"\n- Target LEFT → \"right-backward\" | Target UP-LEFT → \"backward\" | Target UP → \"left-backward\"\n- Target UP-RIGHT → \"left-forward\" | Target RIGHT → \"left-forward\"\n\n**If arrow points DOWN (↓):**\n- Target DOWN → \"forward\" | Target DOWN-LEFT → \"right-forward\" | Target LEFT → \"right-forward\"\n- Target UP-LEFT → \"right-backward\" | Target UP → \"backward\" | Target UP-RIGHT → \"left-backward\"\n- Target RIGHT → \"left-forward\" | Target DOWN-RIGHT → \"left-forward\"\n\n**If arrow points DOWN-LEFT (↙):**\n- Target DOWN-LEFT → \"forward\" | Target LEFT → \"right-forward\" | Target UP-LEFT → \"right-forward\"\n- Target UP → \"right-backward\" | Target UP-RIGHT → \"backward\" | Target RIGHT → \"left-backward\"\n- Target DOWN-RIGHT → \"left-forward\" | Target DOWN → \"left-forward\"\n\n**If arrow points LEFT (←):**\n- Target LEFT → \"forward\" | Target UP-LEFT → \"right-forward\" | Target UP → \"right-forward\"\n- Target UP-RIGHT → \"right-backward\" | Target RIGHT → \"backward\" | Target DOWN-RIGHT → \"left-backward\"\n- Target DOWN → \"left-forward\" | Target DOWN-LEFT → \"left-forward\"\n\n**If arrow points UP-LEFT (↖):**\n- Target UP-LEFT → \"forward\" | Target UP → \"right-forward\" | Target UP-RIGHT → \"right-forward\"\n- Target RIGHT → \"right-backward\" | Target DOWN-RIGHT → \"backward\" | Target DOWN → \"left-backward\"\n- Target DOWN-LEFT → \"left-forward\" | Target LEFT → \"left-forward\"\n\n**CRITICAL RULES:**\n1. The RED ARROW **IS** the RC car (not separate entities)\n2. Arrow's pointed tip = Where car will go if moving forward\n3. \"forward\" means moving in the arrow's direction\n4. \"backward\" means moving opposite to arrow's direction\n5. If arrow unclear → \"stop\" for safety\n\n**OUTPUT (JSON only - 8-Direction System):**\n{{\n  \"observation\": \"What I see in the image\",\n  \"arrow_analysis\": \"Where is the red arrow? Which 8-direction is its tip pointing?\",\n  \"arrow_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear\",\n  \"target_analysis\": \"What is the target? Where is it located on screen?\",\n  \"target_relative_direction\": \"MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left\",\n  \"angle_difference\": \"Angle between arrow direction and target direction (0°/45°/90°/135°/180°)\",\n  \"reasoning\": \"Step-by-step: Arrow points [8-direction], target is [8-direction] from car, using lookup table gives [action]\",\n  \"action\": \"forward/backward/left-forward/right-forward/left-backward/right-backward/stop\",\n  \"confidence\": \"high/medium/low\"\n}}\n\n**FINAL CHECK:**\nBefore choosing action, verify:\n1. Where is the arrow's tip pointing? (car's front)\n2. Where is the target relative to the car?\n3. What's the best way to align car's front with target?\n\n**REMEMBER:**\n- Arrow = RC Car (same thing!)\n- Arrow tip = Car's nose/front\n- \"forward\" = go where arrow points\n- \"backward\" = go opposite to arrow\n- Return ONLY the JSON object\n"
+  },
+  "summary": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "total": 39,
+    "avg_score": 0.0,
+    "total_time": 0.0005772113800048828,
+    "avg_processing_time": 1.4800291794996996e-05,
+    "action_accuracy": {
+      "backward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 9,
+        "avg_score": 0.0
+      },
+      "left-forward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 5,
+        "avg_score": 0.0
+      },
+      "right-forward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 8,
+        "avg_score": 0.0
+      },
+      "forward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 5,
+        "avg_score": 0.0
+      },
+      "right-backward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 8,
+        "avg_score": 0.0
+      },
+      "left-backward": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 4,
+        "avg_score": 0.0
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "path": "./IMG_6108.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6109.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6109.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6109.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6110.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6110.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6110.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6111.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6111.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6111.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6112.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6112.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6112.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6113.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6113.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6113.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6114.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6114.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6114.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6115.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6115.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "left-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6115.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6116.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6116.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6117.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6117.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6117.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6118.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6118.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6118.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6119.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "left-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6119.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6119.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "left-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6120.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6120.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6120.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "right-forward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6121.jpg",
+      "prompt": "go to blue star",
+      "expected_action": "right-backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6121.jpg",
+      "prompt": "go to blue square",
+      "expected_action": "backward",
+      "score": 0.0
+    },
+    {
+      "path": "./IMG_6121.jpg",
+      "prompt": "go to blue triangle",
+      "expected_action": "forward",
+      "score": 0.0
+    }
+  ]
+}
