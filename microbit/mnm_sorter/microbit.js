@@ -12,11 +12,11 @@ serial.onDataReceived(serial.delimiters(Delimiters.NewLine), function () {
 
 function moveAction(direction: string) {
   if (direction == "left") {
-    motor.servo(motor.Servos.S1, 0);
+    motor.servo(motor.Servos.S1, 180);
     basic.pause(700);
     motor.servo(motor.Servos.S1, 90);
   } else if (direction == "right") {
-    motor.servo(motor.Servos.S1, 180);
+    motor.servo(motor.Servos.S1, 0);
     basic.pause(700);
     motor.servo(motor.Servos.S1, 90);
   } else if (direction == "center") {
