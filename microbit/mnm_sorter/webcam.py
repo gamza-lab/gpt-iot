@@ -9,6 +9,8 @@ class WebCam:
         self.camera = None
         self.current_frame = None
         self.camera_running = False
+        self.initialize()
+        self.start_preview()
     
     def initialize(self):
         print("📸 카메라 초기화 중...")

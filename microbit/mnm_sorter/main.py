@@ -12,14 +12,6 @@ def main():
     analyzer = ImageAnalyzer()
     microbit = MicroBit()
     
-    # 카메라 초기화
-    if not camera.initialize():
-        print("❌ 카메라 초기화 실패. 프로그램을 종료합니다.")
-        return
-    
-    # 카메라 프리뷰 시작
-    camera.start_preview()
-    
     while True:
         user_input = input("\n명령 입력: ").strip()
         
