@@ -5,35 +5,56 @@ import serial
 import time
 import logging
 import threading
-from microbit.RCCarController import RCCarController
+from microbit.microbit import Microbit
 import sys
-import termios
-import tty
-import select
+import os
+
+# 윈도우/리눅스 호환성을 위한 키보드 입력 처리
+if os.name == 'nt':  # Windows
+    import msvcrt
+    class KeyboardController:
+        def __init__(self):
+            pass
+            
+        def __enter__(self):
+            return self
+            
+        def __exit__(self, type, value, traceback):
+            pass
+        
+        def getch(self):
+            """키 입력을 즉시 받는 함수 (Windows)"""
+            if msvcrt.kbhit():
+                return msvcrt.getch().decode('utf-8')
+            return None
+else:  # Linux/Mac
+    import termios
+    import tty
+    import select
+    
+    class KeyboardController:
+        def __init__(self):
+            self.old_settings = None
+            
+        def __enter__(self):
+            self.old_settings = termios.tcgetattr(sys.stdin)
+            tty.setcbreak(sys.stdin.fileno())
+            return self
+            
+        def __exit__(self, type, value, traceback):
+            if self.old_settings:
+                termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.old_settings)
+        
+        def getch(self):
+            """키 입력을 즉시 받는 함수 (Linux/Mac)"""
+            if select.select([sys.stdin], [], [], 0) == ([sys.stdin], [], []):
+                return sys.stdin.read(1)
+            return None
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
-
-class KeyboardController:
-    def __init__(self):
-        self.old_settings = None
-        
-    def __enter__(self):
-        self.old_settings = termios.tcgetattr(sys.stdin)
-        tty.setcbreak(sys.stdin.fileno())
-        return self
-        
-    def __exit__(self, type, value, traceback):
-        if self.old_settings:
-            termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.old_settings)
-    
-    def getch(self):
-        """키 입력을 즉시 받는 함수"""
-        if select.select([sys.stdin], [], [], 0) == ([sys.stdin], [], []):
-            return sys.stdin.read(1)
-        return None
 
 def print_help():
     print("\n=== RC카 조종 ===")
@@ -48,7 +69,7 @@ def print_help():
     print("================\n")
 
 def main():
-    controller = RCCarController()
+    controller = Microbit()
     
     print("🚗 RC카 컨트롤러 시작")
     

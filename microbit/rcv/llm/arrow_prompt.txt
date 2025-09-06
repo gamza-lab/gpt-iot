@@ -55,7 +55,8 @@ Look at where the POINTED TIP of the arrow points:
   "arrow_found": true/false,
   "arrow_tip_analysis": "Which direction does the POINTED TIP face? (max 80 chars)",
   "arrow_direction": "MUST BE ONE OF: up/up-right/right/down-right/down/down-left/left/up-left OR unclear",
-  "confidence": "high/medium/low"
+  "confidence": "high/medium/low",
+  "reason": "Brief explanation of why this direction was detected (max 100 chars)"
 }
 
 **REMEMBER:**

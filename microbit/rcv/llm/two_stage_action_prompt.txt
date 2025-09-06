@@ -99,7 +99,8 @@ Use this precise mapping based on the provided arrow direction and target direct
   "angle_difference": "Angle between arrow and target (0°/45°/90°/135°/180°)",
   "reasoning": "Concise logic: Arrow [direction], target [direction], action [result] (max 150 chars)",
   "action": "forward/right-forward/right/right-backward/backward/left-backward/left/left-forward/stop",
-  "confidence": "high/medium/low"
+  "confidence": "high/medium/low",
+  "reason": "Brief explanation of why this action was chosen (max 100 chars)"
 }}
 
 **FINAL CHECK:**
