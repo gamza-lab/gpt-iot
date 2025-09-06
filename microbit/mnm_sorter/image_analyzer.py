@@ -7,7 +7,7 @@ from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 import cv2
 
-SYSTEM_PROMPT_TEMPLATE = """
+SYSTEM_PROMPT = """
 이미지를 분석하여 M&M의 색상을 파악하고, 사용자 명령에 따라 적절한 액션을 결정하세요.
 
 가능한 색상: red, green, yellow, blue, orange, brown, unknown
@@ -20,9 +20,6 @@ JSON 형식으로 응답하세요:
 """
 
 class ImageAnalyzer:
-    # 시스템 프롬프트 템플릿
-    
-    
     def __init__(self, model="gpt-4o"):
         load_dotenv()
         self.llm = ChatOpenAI(
@@ -46,7 +43,7 @@ class ImageAnalyzer:
                     },
                     {
                         "type": "text",
-                        "text": self.SYSTEM_PROMPT_TEMPLATE.format(user_command=user_command),
+                        "text": self.SYSTEM_PROMPT.format(user_command=user_command),
                     },
                 ]
             )
