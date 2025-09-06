@@ -2,9 +2,9 @@
 
 import base64
 import json
+import os
 from dotenv import load_dotenv
-from langchain_core.messages import HumanMessage
-from langchain_openai import ChatOpenAI
+from openai import OpenAI
 import cv2
 
 SYSTEM_PROMPT = """
@@ -22,11 +22,8 @@ JSON 형식으로 응답하세요:
 class ImageAnalyzer:
     def __init__(self, model="gpt-4o"):
         load_dotenv()
-        self.llm = ChatOpenAI(
-            model=model, 
-            temperature=0,
-            model_kwargs={"response_format": {"type": "json_object"}}
-        )
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.model = model
     
     def analyze_frame(self, frame, user_command: str):
         """캡처된 프레임을 AI로 분석"""
@@ -35,21 +32,27 @@ class ImageAnalyzer:
         image_b64 = base64.b64encode(buffer).decode('utf-8')
         
         messages = [
-            HumanMessage(
-                content=[
+            {
+                "role": "user",
+                "content": [
                     {
                         "type": "image_url",
                         "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"},
                     },
                     {
                         "type": "text",
-                        "text": self.SYSTEM_PROMPT.format(user_command=user_command),
+                        "text": SYSTEM_PROMPT.format(user_command=user_command),
                     },
                 ]
-            )
+            }
         ]
         
         print("생각중...")
-        response = self.llm.invoke(messages)
-        result = json.loads(response.content.strip())
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=0,
+            response_format={"type": "json_object"}
+        )
+        result = json.loads(response.choices[0].message.content.strip())
         return result
