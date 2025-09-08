@@ -8,7 +8,7 @@
 import cv2
 import json
 import time
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Callable
 import google.generativeai as genai
 from dotenv import load_dotenv
 import os
@@ -21,10 +21,6 @@ DEFAULT_STAGE1_MODEL = "gemini-2.5-pro"
 DEFAULT_STAGE2_MODEL = "gemini-2.0-flash"
 DESTINATION_CHECK_MODEL = "gemini-2.5-flash-lite"
 
-# 이미지 전처리 설정
-IMAGE_WIDTH = 640
-IMAGE_HEIGHT = 480
-JPEG_QUALITY = 85
 
 # JSON 응답 정리 패턴
 JSON_CLEANUP_PATTERNS = [
@@ -43,11 +39,6 @@ class ImageAnalyzer:
     """
     
     def __init__(self):
-        """이미지 분석기 초기화"""
-        self._setup_models()
-        self._load_prompts()
-    
-    def _setup_models(self):
         """모델 초기화"""
         genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
         
@@ -55,11 +46,30 @@ class ImageAnalyzer:
         self.action_model = genai.GenerativeModel(DEFAULT_STAGE2_MODEL)
         self.destination_model = genai.GenerativeModel(DESTINATION_CHECK_MODEL)
     
-    def _load_prompts(self):
         """프롬프트 로드"""
         self.arrow_prompt = self._load_prompt_from_file("arrow")
         self.action_prompt = self._load_prompt_from_file("two_stage_action")
         self.destination_prompt = self._load_prompt_from_file("destination")
+        
+        """공통 실행 러너 구성"""
+        self.arrow_runner = LLMTaskRunner(
+            model=self.arrow_model,
+            prompt_template=self.arrow_prompt,
+            image_preparer=self._prepare_image,
+            response_parser=self._clean_json_response,
+        )
+        self.action_runner = LLMTaskRunner(
+            model=self.action_model,
+            prompt_template=self.action_prompt,
+            image_preparer=self._prepare_image,
+            response_parser=self._clean_json_response,
+        )
+        self.destination_runner = LLMTaskRunner(
+            model=self.destination_model,
+            prompt_template=self.destination_prompt,
+            image_preparer=self._prepare_image,
+            response_parser=self._clean_json_response,
+        )
         
     def _load_prompt_from_file(self, prompt_type: str) -> str:
         """프롬프트 파일 로드"""
@@ -70,47 +80,18 @@ class ImageAnalyzer:
         except FileNotFoundError:
             raise FileNotFoundError(f"Prompt file not found: {file_path}")
     
-    def _prepare_image(self, frame, for_destination_check: bool = False) -> Optional[bytes]:
-        """이미지를 Gemini API용으로 준비"""
-        try:
-            # 목적지 도달 판단용일 때만 전처리 적용
-            if for_destination_check:
-                processed_frame = self._preprocess_frame_for_api(frame)
-            else:
-                # 2단계 추론용은 원본 이미지 사용 (정확도 향상)
-                processed_frame = frame
-            
-            # JPEG 인코딩
-            encode_params = [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY]
-            success, buffer = cv2.imencode(".jpg", processed_frame, encode_params)
-            
-            if not success:
-                return None
-                
-            return buffer.tobytes()
-        except Exception as e:
+    def _prepare_image(self, frame) -> Optional[bytes]:
+        """이미지를 Gemini API용으로 준비 (원본 보존)
+
+        - 크기/색 보정 등 전처리 없이 원본 프레임을 그대로 JPEG 인코딩
+        """
+        if frame is None:
             return None
-    
-    def _preprocess_frame_for_api(self, frame: np.ndarray) -> np.ndarray:
-        """API 호출을 위한 프레임 전처리"""
-        try:
-            # 크기 조정
-            resized = cv2.resize(frame, (IMAGE_WIDTH, IMAGE_HEIGHT))
-            
-            # 노이즈 제거
-            denoised = cv2.medianBlur(resized, 3)
-            
-            # 대비 향상
-            lab = cv2.cvtColor(denoised, cv2.COLOR_BGR2LAB)
-            l, a, b = cv2.split(lab)
-            clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-            l = clahe.apply(l)
-            enhanced = cv2.merge([l, a, b])
-            enhanced = cv2.cvtColor(enhanced, cv2.COLOR_LAB2BGR)
-            
-            return enhanced
-        except Exception as e:
-            return frame
+        encode_params = [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY]
+        success, buffer = cv2.imencode(".jpg", frame, encode_params)
+        if not success:
+            return None
+        return buffer.tobytes()
     
     def _clean_json_response(self, response_text: str) -> str:
         """LLM 응답에서 JSON 추출 및 정리"""
@@ -135,12 +116,18 @@ class ImageAnalyzer:
     def analyze_two_stage(self, frame, user_instruction: str) -> Dict[str, Any]:
         """2단계 이미지 분석"""
         try:
-            # 1단계: 화살표 방향 감지
-            arrow_direction, arrow_reason = self._detect_arrow_direction(frame)
-            
-            # 2단계: 액션 결정
-            action, action_reason = self._decide_action(frame, user_instruction, arrow_direction)
-            
+            arrow_result = self.arrow_runner.run(frame)
+            if not arrow_result:
+                return {"arrow_direction": "unclear", "action": "stop", "confidence": "low", "reason": "화살표 감지 실패"}
+            arrow_direction = arrow_result.get("arrow_direction", "unclear")
+            arrow_reason = arrow_result.get("reason", "화살표 감지 완료")
+
+            action_result = self.action_runner.run(frame, {"user_instruction": user_instruction, "arrow_direction": arrow_direction})
+            if not action_result:
+                return {"arrow_direction": arrow_direction, "action": "stop", "confidence": "low", "reason": "액션 결정 실패", "arrow_reason": arrow_reason}
+            action = action_result.get("action", "stop")
+            action_reason = action_result.get("reason", "액션 결정 완료")
+
             return {
                 "arrow_direction": arrow_direction,
                 "action": action,
@@ -150,104 +137,46 @@ class ImageAnalyzer:
                 "reason": f"화살표: {arrow_reason} | 액션: {action_reason}"
             }
         except Exception as e:
-            return {
-                "arrow_direction": "unclear",
-                "action": "stop",
-                "confidence": "low",
-                "reason": f"분석 실패: {e}"
-            }
-    
-    def _detect_arrow_direction(self, frame) -> tuple[str, str]:
-        """화살표 방향 감지 (방향, 이유)"""
-        try:
-            image_data = self._prepare_image(frame)
-            if not image_data:
-                return "unclear", "이미지 준비 실패"
-            
-            response = self.arrow_model.generate_content([
-                self.arrow_prompt,
-                {"mime_type": "image/jpeg", "data": image_data}
-            ])
-            
-            if not response.text:
-                return "unclear", "응답 없음"
-            
-            result = json.loads(self._clean_json_response(response.text))
-            return (
-                result.get("arrow_direction", "unclear"),
-                result.get("reason", "화살표 감지 완료")
-            )
-        except Exception as e:
-            return "unclear", f"감지 실패: {e}"
-    
-    def _decide_action(self, frame, user_instruction: str, arrow_direction: str) -> tuple[str, str]:
-        """액션 결정 (액션, 이유)"""
-        try:
-            image_data = self._prepare_image(frame)
-            if not image_data:
-                return "stop", "이미지 준비 실패"
-            
-            prompt = self.action_prompt.format(
-                user_instruction=user_instruction,
-                arrow_direction=arrow_direction
-            )
-            
-            response = self.action_model.generate_content([
-                prompt,
-                {"mime_type": "image/jpeg", "data": image_data}
-            ])
-            
-            if not response.text:
-                return "stop", "응답 없음"
-            
-            result = json.loads(self._clean_json_response(response.text))
-            return (
-                result.get("action", "stop"),
-                result.get("reason", "액션 결정 완료")
-            )
-        except Exception as e:
-            return "stop", f"결정 실패: {e}"
+            return {"arrow_direction": "unclear", "action": "stop", "confidence": "low", "reason": f"분석 실패: {e}"}
     
     def check_destination_reached(self, previous_frame: Optional[np.ndarray], current_frame: np.ndarray, user_instruction: str) -> Dict[str, Any]:
-        """목적지 도달 여부 확인"""
-        try:
-            image_data = self._prepare_image(current_frame, for_destination_check=True)
-            if not image_data:
-                return {
-                    "destination_reached": False,
-                    "confidence": "low",
-                    "reason": "이미지 준비 실패"
-                }
-            
-            prompt = self.destination_prompt.format(user_instruction=user_instruction)
-            
-            response = self.destination_model.generate_content([
-                prompt,
-                {"mime_type": "image/jpeg", "data": image_data}
-            ])
-            
-            if not response.text:
-                return {
-                    "destination_reached": False,
-                    "confidence": "low",
-                    "reason": "응답 없음"
-                }
-            
-            result = json.loads(self._clean_json_response(response.text))
-            return result
-                
-        except Exception as e:
-            return {
-                "destination_reached": False,
-                "confidence": "low",
-                "reason": f"분석 실패: {e}"
-            }
+        """목적지 도달 여부 확인 (필수 로직만)"""
+        result = self.destination_runner.run(current_frame, {"user_instruction": user_instruction})
+        if not result:
+            return {"destination_reached": False, "confidence": "low", "reason": "이미지 준비 실패"}
+        return result
     
-    def get_model_info(self) -> Dict[str, Any]:
-        """분석기 정보 반환"""
-        return {
-            "arrow_model": DEFAULT_STAGE1_MODEL,
-            "action_model": DEFAULT_STAGE2_MODEL,
-            "destination_model": DESTINATION_CHECK_MODEL,
-            "analysis_type": "simple_two_stage_plus_destination"
-        }
+
+
+class LLMTaskRunner:
+    """프롬프트 포맷 → 이미지 인코딩 → LLM 호출 → JSON 파싱까지 담당"""
+    def __init__(self, model: Any, prompt_template: str, image_preparer: Callable[[np.ndarray], Optional[bytes]], response_parser: Callable[[str], str]):
+        self.model = model
+        self.prompt_template = prompt_template
+        self.image_preparer = image_preparer
+        self.response_parser = response_parser
+
+    def run(self, frame: np.ndarray, prompt_kwargs: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+        image_data = self.image_preparer(frame)
+        if not image_data:
+            return None
+        prompt_kwargs = prompt_kwargs or {}
+        # kwargs가 실제로 있을 때만 포맷 적용 (JSON 중괄호 오탐 방지)
+        if prompt_kwargs:
+            try:
+                prompt_text = self.prompt_template.format(**prompt_kwargs)
+            except Exception:
+                return None
+        else:
+            prompt_text = self.prompt_template
+
+        response = self.model.generate_content([
+            prompt_text,
+            {"mime_type": "image/jpeg", "data": image_data}
+        ])
+        if not getattr(response, "text", None):
+            return None
+        try:
+            return json.loads(self.response_parser(response.text))
+        except Exception:
+            return None
