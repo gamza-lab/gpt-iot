@@ -8,7 +8,6 @@
 import cv2
 import json
 import time
-from typing import Dict, Any, Optional, Callable
 import google.generativeai as genai
 from dotenv import load_dotenv
 import os
@@ -71,7 +70,7 @@ class ImageAnalyzer:
             response_parser=self._clean_json_response,
         )
         
-    def _load_prompt_from_file(self, prompt_type: str) -> str:
+    def _load_prompt_from_file(self, prompt_type):
         """프롬프트 파일 로드"""
         try:
             file_path = f"llm/{prompt_type}_prompt.txt"
@@ -80,7 +79,7 @@ class ImageAnalyzer:
         except FileNotFoundError:
             raise FileNotFoundError(f"Prompt file not found: {file_path}")
     
-    def _prepare_image(self, frame) -> Optional[bytes]:
+    def _prepare_image(self, frame):
         """이미지를 Gemini API용으로 준비 (원본 보존)
 
         - 크기/색 보정 등 전처리 없이 원본 프레임을 그대로 JPEG 인코딩
@@ -93,7 +92,7 @@ class ImageAnalyzer:
             return None
         return buffer.tobytes()
     
-    def _clean_json_response(self, response_text: str) -> str:
+    def _clean_json_response(self, response_text):
         """LLM 응답에서 JSON 추출 및 정리"""
         cleaned_text = response_text.strip()
         
@@ -113,7 +112,7 @@ class ImageAnalyzer:
         
         return cleaned_text.strip()
     
-    def analyze_two_stage(self, frame, user_instruction: str) -> Dict[str, Any]:
+    def analyze_two_stage(self, frame, user_instruction):
         """2단계 이미지 분석"""
         try:
             arrow_result = self.arrow_runner.run(frame)
@@ -139,7 +138,7 @@ class ImageAnalyzer:
         except Exception as e:
             return {"arrow_direction": "unclear", "action": "stop", "confidence": "low", "reason": f"분석 실패: {e}"}
     
-    def check_destination_reached(self, previous_frame: Optional[np.ndarray], current_frame: np.ndarray, user_instruction: str) -> Dict[str, Any]:
+    def check_destination_reached(self, previous_frame, current_frame, user_instruction):
         """목적지 도달 여부 확인 (필수 로직만)"""
         result = self.destination_runner.run(current_frame, {"user_instruction": user_instruction})
         if not result:
@@ -150,13 +149,13 @@ class ImageAnalyzer:
 
 class LLMTaskRunner:
     """프롬프트 포맷 → 이미지 인코딩 → LLM 호출 → JSON 파싱까지 담당"""
-    def __init__(self, model: Any, prompt_template: str, image_preparer: Callable[[np.ndarray], Optional[bytes]], response_parser: Callable[[str], str]):
+    def __init__(self, model, prompt_template, image_preparer, response_parser):
         self.model = model
         self.prompt_template = prompt_template
         self.image_preparer = image_preparer
         self.response_parser = response_parser
 
-    def run(self, frame: np.ndarray, prompt_kwargs: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    def run(self, frame, prompt_kwargs=None):
         image_data = self.image_preparer(frame)
         if not image_data:
             return None
