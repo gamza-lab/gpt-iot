@@ -15,19 +15,10 @@ import numpy as np
 
 load_dotenv()
 
-# 상수 정의
-DEFAULT_STAGE1_MODEL = "gemini-2.5-pro"
-DEFAULT_STAGE2_MODEL = "gemini-2.0-flash"
-DESTINATION_CHECK_MODEL = "gemini-2.5-flash-lite"
 
 
 # JSON 응답 정리 패턴
-JSON_CLEANUP_PATTERNS = [
-    ("```json", ""),
-    ("```", ""),
-    ("```json\n", ""),
-    ("\n```", "")
-]
+
 
 class ImageAnalyzer:
     """
@@ -41,9 +32,9 @@ class ImageAnalyzer:
         """모델 초기화"""
         genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
         
-        self.arrow_model = genai.GenerativeModel(DEFAULT_STAGE1_MODEL)
-        self.action_model = genai.GenerativeModel(DEFAULT_STAGE2_MODEL)
-        self.destination_model = genai.GenerativeModel(DESTINATION_CHECK_MODEL)
+        self.arrow_model = genai.GenerativeModel("gemini-2.5-pro")
+        self.action_model = genai.GenerativeModel("gemini-2.0-flash")
+        self.destination_model = genai.GenerativeModel("gemini-2.5-flash-lite")
     
         """프롬프트 로드"""
         self.arrow_prompt = self._load_prompt_from_file("arrow")
@@ -51,24 +42,9 @@ class ImageAnalyzer:
         self.destination_prompt = self._load_prompt_from_file("destination")
         
         """공통 실행 러너 구성"""
-        self.arrow_runner = LLMTaskRunner(
-            model=self.arrow_model,
-            prompt_template=self.arrow_prompt,
-            image_preparer=self._prepare_image,
-            response_parser=self._clean_json_response,
-        )
-        self.action_runner = LLMTaskRunner(
-            model=self.action_model,
-            prompt_template=self.action_prompt,
-            image_preparer=self._prepare_image,
-            response_parser=self._clean_json_response,
-        )
-        self.destination_runner = LLMTaskRunner(
-            model=self.destination_model,
-            prompt_template=self.destination_prompt,
-            image_preparer=self._prepare_image,
-            response_parser=self._clean_json_response,
-        )
+        self.arrow_runner = LLMTaskRunner(self.arrow_model, self.arrow_prompt)
+        self.action_runner = LLMTaskRunner(self.action_model, self.action_prompt)
+        self.destination_runner = LLMTaskRunner(self.destination_model, self.destination_prompt)
         
     def _load_prompt_from_file(self, prompt_type):
         """프롬프트 파일 로드"""
@@ -79,38 +55,7 @@ class ImageAnalyzer:
         except FileNotFoundError:
             raise FileNotFoundError(f"Prompt file not found: {file_path}")
     
-    def _prepare_image(self, frame):
-        """이미지를 Gemini API용으로 준비 (원본 보존)
-
-        - 크기/색 보정 등 전처리 없이 원본 프레임을 그대로 JPEG 인코딩
-        """
-        if frame is None:
-            return None
-        encode_params = [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY]
-        success, buffer = cv2.imencode(".jpg", frame, encode_params)
-        if not success:
-            return None
-        return buffer.tobytes()
     
-    def _clean_json_response(self, response_text):
-        """LLM 응답에서 JSON 추출 및 정리"""
-        cleaned_text = response_text.strip()
-        
-        # Remove markdown code blocks
-        for old_pattern, new_pattern in JSON_CLEANUP_PATTERNS:
-            cleaned_text = cleaned_text.replace(old_pattern, new_pattern)
-        
-        # Handle double curly braces
-        cleaned_text = cleaned_text.replace("{{", "{").replace("}}", "}")
-        
-        # Find JSON-like content
-        start_idx = cleaned_text.find('{')
-        end_idx = cleaned_text.rfind('}')
-        
-        if start_idx != -1 and end_idx != -1:
-            return cleaned_text[start_idx:end_idx + 1].strip()
-        
-        return cleaned_text.strip()
     
     def analyze_two_stage(self, frame, user_instruction):
         """2단계 이미지 분석"""
@@ -149,18 +94,22 @@ class ImageAnalyzer:
 
 class LLMTaskRunner:
     """프롬프트 포맷 → 이미지 인코딩 → LLM 호출 → JSON 파싱까지 담당"""
-    def __init__(self, model, prompt_template, image_preparer, response_parser):
+    def __init__(self, model, prompt_template):
         self.model = model
         self.prompt_template = prompt_template
-        self.image_preparer = image_preparer
-        self.response_parser = response_parser
 
     def run(self, frame, prompt_kwargs=None):
-        image_data = self.image_preparer(frame)
-        if not image_data:
+        # 이미지 준비
+        if frame is None:
             return None
+        encode_params = [cv2.IMWRITE_JPEG_QUALITY, 85]
+        success, buffer = cv2.imencode(".jpg", frame, encode_params)
+        if not success:
+            return None
+        image_data = buffer.tobytes()
+        
+        # 프롬프트 준비
         prompt_kwargs = prompt_kwargs or {}
-        # kwargs가 실제로 있을 때만 포맷 적용 (JSON 중괄호 오탐 방지)
         if prompt_kwargs:
             try:
                 prompt_text = self.prompt_template.format(**prompt_kwargs)
@@ -169,13 +118,29 @@ class LLMTaskRunner:
         else:
             prompt_text = self.prompt_template
 
+        # LLM 호출
         response = self.model.generate_content([
             prompt_text,
             {"mime_type": "image/jpeg", "data": image_data}
         ])
         if not getattr(response, "text", None):
             return None
+            
+        # JSON 파싱
         try:
-            return json.loads(self.response_parser(response.text))
+            cleaned_text = response.text.strip()
+            # 마크다운 코드 블록 제거
+            for pattern in ["```json", "```", "```json\n", "\n```"]:
+                cleaned_text = cleaned_text.replace(pattern, "")
+            # 중괄호 정리
+            cleaned_text = cleaned_text.replace("{{", "{").replace("}}", "}")
+            # JSON 추출
+            start_idx = cleaned_text.find('{')
+            end_idx = cleaned_text.rfind('}')
+            if start_idx != -1 and end_idx != -1:
+                json_text = cleaned_text[start_idx:end_idx + 1].strip()
+            else:
+                json_text = cleaned_text.strip()
+            return json.loads(json_text)
         except Exception:
             return None
