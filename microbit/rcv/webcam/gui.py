@@ -3,12 +3,12 @@ import queue
 
 
 class GUI:
-    def __init__(self, window_name: str = "RC Car Vision", queue_size: int = 5):
+    def __init__(self, window_name="RC Car Vision", queue_size=5):
         self.window_name = window_name
         self._frames = queue.Queue(maxsize=queue_size)
         cv2.namedWindow(self.window_name, cv2.WINDOW_AUTOSIZE)
 
-    def draw_overlay(self, frame, action: str, arrow_direction: str | None = None):
+    def draw_overlay(self, frame, action, arrow_direction=None):
         if frame is None:
             return None
         overlay = frame.copy()
@@ -20,7 +20,7 @@ class GUI:
             cv2.putText(overlay, f"Arrow: {arrow_direction.upper()}", (20, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
         return overlay
 
-    def add_frame(self, frame) -> None:
+    def add_frame(self, frame):
         if frame is None:
             return
         try:
@@ -32,7 +32,7 @@ class GUI:
             except queue.Empty:
                 pass
 
-    def process_events(self) -> bool:
+    def process_events(self):
         try:
             frame = self._frames.get_nowait()
             cv2.imshow(self.window_name, frame)
@@ -41,5 +41,5 @@ class GUI:
         key = cv2.waitKey(1) & 0xFF
         return key != 27  # ESC
 
-    def destroy(self) -> None:
+    def destroy(self):
         cv2.destroyAllWindows()

@@ -13,23 +13,10 @@ from dotenv import load_dotenv
 import os
 import numpy as np
 
-load_dotenv()
-
-
-
-# JSON 응답 정리 패턴
-
-
 class ImageAnalyzer:
-    """
-    간단한 2단계 이미지 분석 시스템:
-    1. 화살표 방향 감지
-    2. 액션 결정
-    3. 목적지 도달 확인
-    """
-    
     def __init__(self):
         """모델 초기화"""
+        load_dotenv()
         genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
         
         self.arrow_model = genai.GenerativeModel("gemini-2.5-pro")
@@ -66,9 +53,11 @@ class ImageAnalyzer:
             arrow_direction = arrow_result.get("arrow_direction", "unclear")
             arrow_reason = arrow_result.get("reason", "화살표 감지 완료")
 
-            action_result = self.action_runner.run(frame, {"user_instruction": user_instruction, "arrow_direction": arrow_direction})
+            action_result = self.action_runner.run(frame, {"user_instruction": user_instruction,
+                                                           "arrow_direction": arrow_direction})
             if not action_result:
-                return {"arrow_direction": arrow_direction, "action": "stop", "confidence": "low", "reason": "액션 결정 실패", "arrow_reason": arrow_reason}
+                return {"arrow_direction": arrow_direction, "action": "stop", "confidence": "low", 
+                        "reason": "액션 결정 실패", "arrow_reason": arrow_reason}
             action = action_result.get("action", "stop")
             action_reason = action_result.get("reason", "액션 결정 완료")
 
