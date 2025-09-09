@@ -68,9 +68,11 @@ def main():
                     )
 
                     confidence_level = destination_check.get("confidence", "low")
-                    reason = destination_check.get("reason", "목적지 도달" if destination_check.get("destination_reached", False) else "목적지 미도달")
+                    reached = destination_check.get("destination_reached", False)
+                    default_reason = "목적지 도달" if reached else "목적지 미도달"
+                    reason = destination_check.get("reason", default_reason)
                     
-                    if destination_check.get("destination_reached", False):
+                    if reached:
                         print(f"🎯 목적지 도달 완료! (신뢰도: {confidence_level}) - {reason}")
                         print("🏁 자율 주행을 완료합니다.")
                         break
