@@ -1,4 +1,3 @@
-# RC Car Vision Control - 교육용 간단 버전
 # AI를 사용한 자율 주행 RC카
 
 import time
@@ -68,19 +67,15 @@ def main():
                         user_prompt,
                     )
 
+                    confidence_level = destination_check.get("confidence", "low")
+                    reason = destination_check.get("reason", "목적지 도달" if destination_check.get("destination_reached", False) else "목적지 미도달")
+                    
                     if destination_check.get("destination_reached", False):
-                        confidence_level = destination_check.get("confidence", "low")
-                        reason = destination_check.get("reason", "목적지 도달")
-
-                        print(f"🎯 목적지 도달 완료! (신뢰도: {confidence_level})")
-                        print(f"📝 이유: {reason}")
+                        print(f"🎯 목적지 도달 완료! (신뢰도: {confidence_level}) - {reason}")
                         print("🏁 자율 주행을 완료합니다.")
                         break
                     else:
-                        confidence_level = destination_check.get("confidence", "low")
-                        reason = destination_check.get("reason", "목적지 미도달")
-                        print(f"🚗 목적지 미도달 (신뢰도: {confidence_level})")
-                        print(f"   이유: {reason}")
+                        print(f"🚗 목적지 미도달 (신뢰도: {confidence_level}) - {reason}")
 
                 # 3. AI 분석
                 analysis_result = analyzer.analyze_two_stage(frame, user_prompt)
