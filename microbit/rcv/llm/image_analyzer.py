@@ -102,45 +102,31 @@ class LLMTaskRunner:
         # 이미지 준비
         if frame is None:
             return None
-        encode_params = [cv2.IMWRITE_JPEG_QUALITY, 85]
-        success, buffer = cv2.imencode(".jpg", frame, encode_params)
+        success, buffer = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
         if not success:
             return None
-        image_data = buffer.tobytes()
         
         # 프롬프트 준비
         prompt_kwargs = prompt_kwargs or {}
-        if prompt_kwargs:
-            try:
-                prompt_text = self.prompt_template.format(**prompt_kwargs)
-            except Exception:
-                return None
-        else:
-            prompt_text = self.prompt_template
+        try:
+            prompt_text = self.prompt_template.format(**prompt_kwargs) if prompt_kwargs else self.prompt_template
+        except Exception:
+            return None
 
         # LLM 호출
-        response = self.model.generate_content([
-            prompt_text,
-            {"mime_type": "image/jpeg", "data": image_data}
-        ])
+        response = self.model.generate_content([prompt_text, {"mime_type": "image/jpeg", "data": buffer.tobytes()}])
         if not getattr(response, "text", None):
             return None
             
         # JSON 파싱
         try:
-            cleaned_text = response.text.strip()
-            # 마크다운 코드 블록 제거
-            for pattern in ["```json", "```", "```json\n", "\n```"]:
-                cleaned_text = cleaned_text.replace(pattern, "")
-            # 중괄호 정리
-            cleaned_text = cleaned_text.replace("{{", "{").replace("}}", "}")
-            # JSON 추출
-            start_idx = cleaned_text.find('{')
-            end_idx = cleaned_text.rfind('}')
-            if start_idx != -1 and end_idx != -1:
-                json_text = cleaned_text[start_idx:end_idx + 1].strip()
-            else:
-                json_text = cleaned_text.strip()
-            return json.loads(json_text)
+            text = response.text.strip()
+            # 마크다운 및 중괄호 정리
+            for pattern in ["```json", "```", "```json\n", "\n```", "{{", "}}"]:
+                text = text.replace(pattern, "{" if pattern == "{{" else "}" if pattern == "}}" else "")
+            # JSON 추출 및 파싱
+            start, end = text.find('{'), text.rfind('}')
+            json_text = text[start:end + 1] if start != -1 and end != -1 else text
+            return json.loads(json_text.strip())
         except Exception:
             return None
